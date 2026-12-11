@@ -22,7 +22,9 @@ npm install "https://github.com/shcallaway/gui/releases/download/v${VERSION}/shc
 ```
 
 Tarball installs pin an exact version. To upgrade, install the asset from a
-newer release.
+newer release. Commit the updated `package.json` and lockfile so teammates
+and CI install the same tarball. To verify which version is installed, run
+`npm ls @shcallaway/gui`.
 
 ### From GitHub Packages
 
