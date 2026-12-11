@@ -1,5 +1,11 @@
 # @shcallaway/gui
 
+## 2.0.1
+
+### Patch Changes
+
+- e30a358: Document how to verify and share a GitHub Release tarball install.
+
 ## 2.0.0
 
 ### Major Changes
