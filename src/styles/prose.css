@@ -1,0 +1,264 @@
+/*
+ * Long-form typography: the one look for rendered documents, shared by the
+ * React `Prose` composition and the /html renderers (which embed this file
+ * through `bun run tokens`). Plain CSS on tokens only: no Tailwind functions,
+ * so the same bytes work in both places. Parts: headings, paragraphs, lists,
+ * links, inline and block code, tables, quotes, `.gui-callout` and
+ * `.gui-steps`.
+ */
+.gui-prose {
+  min-width: 0;
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.gui-prose > :first-child {
+  margin-top: 0;
+}
+.gui-prose > :last-child {
+  margin-bottom: 0;
+}
+.gui-prose :is(h1, h2, h3, h4) {
+  color: var(--foreground);
+  font-weight: 600;
+  text-wrap: balance;
+  scroll-margin-top: 5rem;
+}
+.gui-prose h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  letter-spacing: -0.022em;
+}
+.gui-prose h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  letter-spacing: -0.014em;
+}
+.gui-prose h3 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  letter-spacing: -0.006em;
+}
+.gui-prose h4 {
+  margin: 1.5rem 0 0.375rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+.gui-prose
+  :where(
+    p,
+    ul,
+    ol,
+    pre:not(.gui-code pre, [data-slot="code-block"] pre),
+    table,
+    blockquote,
+    .gui-callout,
+    .gui-steps,
+    [data-slot="code-block"]
+  ) {
+  margin: 0 0 1rem;
+}
+.gui-prose p {
+  text-wrap: pretty;
+}
+.gui-prose :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.gui-prose ul {
+  list-style: disc;
+}
+.gui-prose ol {
+  list-style: decimal;
+}
+.gui-prose li {
+  margin: 0.25rem 0;
+  padding-left: 0.25rem;
+}
+.gui-prose li::marker {
+  color: var(--muted-foreground);
+}
+.gui-prose li > :is(ul, ol) {
+  margin: 0.25rem 0 0;
+}
+.gui-prose a {
+  color: var(--foreground);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--primary) 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--duration-fast) var(--ease-standard);
+}
+.gui-prose a:hover {
+  text-decoration-color: var(--primary);
+}
+.gui-prose a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: calc(var(--radius) - 4px);
+}
+.gui-prose strong {
+  font-weight: 600;
+}
+.gui-prose :is(code, kbd) {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+.gui-prose :not(pre) > code {
+  padding: 0.125rem 0.375rem;
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--muted);
+}
+.gui-prose kbd {
+  padding: 0.0625rem 0.375rem;
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+.gui-prose pre:not(.gui-code pre, [data-slot="code-block"] pre) {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  tab-size: 2;
+}
+.gui-prose pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+.gui-prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+.gui-prose :is(th, td) {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.gui-prose :is(th, td) code {
+  white-space: nowrap;
+}
+.gui-prose th {
+  color: var(--muted-foreground);
+  font-weight: 500;
+  white-space: nowrap;
+  border-bottom-color: var(--border);
+}
+.gui-prose blockquote {
+  padding-left: 1rem;
+  border-left: 2px solid var(--border);
+  color: var(--muted-foreground);
+}
+.gui-prose hr {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+.gui-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+/* Callout: a tinted block for guidance that must not be missed. */
+.gui-callout {
+  --gui-tone: var(--muted-foreground);
+  padding: 0.75rem 1rem;
+  border: 1px solid color-mix(in oklab, var(--gui-tone) 30%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--gui-tone) 8%, transparent);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+.gui-callout[data-tone="info"] {
+  --gui-tone: var(--info);
+}
+.gui-callout[data-tone="success"] {
+  --gui-tone: var(--success);
+}
+.gui-callout[data-tone="warning"] {
+  --gui-tone: var(--warning);
+}
+.gui-callout[data-tone="danger"] {
+  --gui-tone: var(--destructive);
+}
+.gui-callout > :is(p, ul, ol, pre),
+.gui-prose .gui-callout > :is(p, ul, ol, pre) {
+  margin: 0.25rem 0 0;
+}
+.gui-callout > :first-child,
+.gui-prose .gui-callout > :first-child {
+  margin-top: 0;
+}
+.gui-callout > strong:first-child,
+.gui-callout > [data-slot="callout-title"] {
+  display: block;
+  margin-bottom: 0.125rem;
+  font-weight: 600;
+}
+
+/* Steps: an ordered procedure with numbered markers, spacing not rules. */
+ol.gui-steps {
+  display: grid;
+  gap: 1.5rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: gui-step;
+}
+.gui-steps > li,
+.gui-prose .gui-steps > li {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 0 2.5rem;
+  counter-increment: gui-step;
+}
+.gui-steps > li::before {
+  content: counter(gui-step);
+  position: absolute;
+  left: 0;
+  top: 0.0625rem;
+  display: flex;
+  width: 1.5rem;
+  height: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.gui-steps > li > :is(h2, h3, h4) {
+  margin: 0 0 0.375rem;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  color: var(--foreground);
+}
+.gui-steps > li > :last-child {
+  margin-bottom: 0;
+}
+/* A copyable value followed by a code block: two siblings that are not prose, so no prose margin separates them. */
+.gui-steps > li > :is([data-slot="copy-field"], [data-slot="code-block"]) + :is([data-slot="copy-field"], [data-slot="code-block"]) {
+  margin-top: 0.75rem;
+}

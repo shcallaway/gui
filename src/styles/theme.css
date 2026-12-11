@@ -1,0 +1,440 @@
+/*
+ * Design tokens for @shcallaway/gui.
+ *
+ * Consumers import this once in their global CSS, after tailwindcss:
+ *
+ *   @import "tailwindcss";
+ *   @import "@shcallaway/gui/theme.css";
+ *
+ * The @source below is resolved relative to THIS file, so once it ships in
+ * dist/ it makes Tailwind scan the package's compiled JS automatically —
+ * consumers must not write their own @source path to node_modules (it
+ * silently no-ops when the package manager nests/hoists differently).
+ *
+ * Theme: with no class the page follows `prefers-color-scheme`; a `.dark` or
+ * `.light` class on the document root forces a mode. Colours, shadows and the
+ * scrim are declared once per mode: `:root` is the light ladder and `.dark` is
+ * the dark ladder. The `prefers-color-scheme` block below `.dark` is generated
+ * from it by `bun run tokens`; edit `.dark`, never that block.
+ */
+
+@import "./prose.css";
+
+@source "./";
+
+/*
+ * Touch ergonomics. `touch:` applies on coarse pointers (phones, tablets)
+ * only, so desktop density is untouched. `tap-target` grows an element's
+ * hit area to at least 44x44px with an invisible ::after, without changing
+ * its visual size; the element must be positioned (relative/absolute).
+ */
+@custom-variant touch (@media (pointer: coarse));
+
+@utility tap-target {
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+/*
+ * Vertical-only variant for controls that can sit flush against the edge of
+ * a horizontal scroll container (table headers, row actions): a hit area
+ * wider than the element would add a few px of sideways scroll there.
+ */
+@utility tap-target-y {
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: max(100%, 44px);
+    transform: translateY(-50%);
+  }
+}
+
+:root {
+  /* Native controls (select popups, scrollbars, date pickers) follow the theme. */
+  color-scheme: light;
+  /* Light: cool off-white canvas, white surfaces, hairline borders. */
+  --background: #f7f8f8;
+  --foreground: #0f1011;
+  --card: #ffffff;
+  --card-foreground: #0f1011;
+  --popover: #ffffff;
+  --popover-foreground: #0f1011;
+  /* Single restrained accent: Linear-style indigo. */
+  --primary: #5e6ad2;
+  --primary-foreground: #ffffff;
+  --secondary: oklch(0.15 0.005 265 / 0.05);
+  --secondary-foreground: #1c1d21;
+  --muted: oklch(0.15 0.005 265 / 0.045);
+  --muted-foreground: #5f636b;
+  --accent: oklch(0.15 0.005 265 / 0.06);
+  --accent-foreground: #0f1011;
+  --destructive: #cc3535;
+  --destructive-foreground: #ffffff;
+  /* Fill for solid destructive buttons (white text stays >= 4.5:1). */
+  --destructive-solid: var(--destructive);
+  --success: #1f8a3a;
+  --success-foreground: #ffffff;
+  --warning: #b26b00;
+  --warning-foreground: #ffffff;
+  --info: #3d6fd6;
+  --info-foreground: #ffffff;
+  --border: oklch(0.15 0.005 265 / 0.09);
+  --input: oklch(0.15 0.005 265 / 0.14);
+  /* Indigo focus ring, visible on canvas and surfaces. */
+  --ring: #5e6ad2;
+  /* Secondary text still meets WCAG AA at normal text sizes on background. */
+  --faint: #62666d;
+  --radius: 0.5rem;
+  /* Chrome: sidebar sits a half-step off the canvas; selected segments lift. */
+  --sidebar: #f3f4f5;
+  --surface-selected: #ffffff;
+  --border-subtle: oklch(0.15 0.005 265 / 0.06);
+  /* Backdrop behind dialogs and sheets. */
+  --scrim: oklch(0 0 0 / 0.4);
+  --shadow-selected: 0 0 0 1px oklch(0.15 0.005 265 / 0.08), 0 1px 2px 0 oklch(0 0 0 / 0.06);
+  --shadow-raised: 0 1px 0 0 oklch(0 0 0 / 0.03), 0 0 0 0.5px oklch(0 0 0 / 0.02);
+  --shadow-floating: 0 0 0 1px oklch(0 0 0 / 0.04), 0 4px 12px -2px oklch(0 0 0 / 0.08), 0 2px 4px -2px oklch(0 0 0 / 0.06);
+  --shadow-overlay: 0 0 0 1px oklch(0 0 0 / 0.05), 0 16px 40px -8px oklch(0 0 0 / 0.18), 0 6px 12px -6px oklch(0 0 0 / 0.1);
+}
+
+.dark {
+  color-scheme: dark;
+  /* Dark-first: near-black canvas, luminance-stepped surfaces. */
+  --background: #08090a;
+  --foreground: #f7f8f8;
+  --card: #0f1011;
+  --card-foreground: #f7f8f8;
+  --popover: #191a1b;
+  --popover-foreground: #f7f8f8;
+  --primary: #5e6ad2;
+  --primary-foreground: #ffffff;
+  --secondary: oklch(1 0 0 / 0.06);
+  --secondary-foreground: #e2e4e7;
+  --muted: oklch(1 0 0 / 0.04);
+  --muted-foreground: #8a8f98;
+  --accent: oklch(1 0 0 / 0.06);
+  --accent-foreground: #f7f8f8;
+  --destructive: #eb5757;
+  --destructive-foreground: #ffffff;
+  --destructive-solid: color-mix(in oklab, #eb5757 85%, black);
+  --success: #4cb782;
+  --success-foreground: #08090a;
+  --warning: #f2c94c;
+  --warning-foreground: #08090a;
+  --info: #7a9cff;
+  --info-foreground: #08090a;
+  --border: oklch(1 0 0 / 0.08);
+  --input: oklch(1 0 0 / 0.1);
+  --ring: #7170ff;
+  --faint: #9da2ab;
+  --sidebar: #0e0f10;
+  --surface-selected: oklch(1 0 0 / 0.09);
+  --border-subtle: oklch(1 0 0 / 0.05);
+  --scrim: oklch(0 0 0 / 0.7);
+  --shadow-selected: inset 0 0 0 1px oklch(1 0 0 / 0.06), 0 1px 2px 0 oklch(0 0 0 / 0.4);
+  --shadow-raised: 0 1px 0 0 oklch(0 0 0 / 0.2);
+  --shadow-floating: 0 0 0 1px oklch(0 0 0 / 0.2), 0 4px 16px -2px oklch(0 0 0 / 0.5);
+  --shadow-overlay: 0 0 0 1px oklch(0 0 0 / 0.3), 0 24px 48px -12px oklch(0 0 0 / 0.7), 0 8px 16px -8px oklch(0 0 0 / 0.5);
+}
+
+/* >>> generated by `bun run tokens` from the .dark block above: do not edit */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+    /* Dark-first: near-black canvas, luminance-stepped surfaces. */
+    --background: #08090a;
+    --foreground: #f7f8f8;
+    --card: #0f1011;
+    --card-foreground: #f7f8f8;
+    --popover: #191a1b;
+    --popover-foreground: #f7f8f8;
+    --primary: #5e6ad2;
+    --primary-foreground: #ffffff;
+    --secondary: oklch(1 0 0 / 0.06);
+    --secondary-foreground: #e2e4e7;
+    --muted: oklch(1 0 0 / 0.04);
+    --muted-foreground: #8a8f98;
+    --accent: oklch(1 0 0 / 0.06);
+    --accent-foreground: #f7f8f8;
+    --destructive: #eb5757;
+    --destructive-foreground: #ffffff;
+    --destructive-solid: color-mix(in oklab, #eb5757 85%, black);
+    --success: #4cb782;
+    --success-foreground: #08090a;
+    --warning: #f2c94c;
+    --warning-foreground: #08090a;
+    --info: #7a9cff;
+    --info-foreground: #08090a;
+    --border: oklch(1 0 0 / 0.08);
+    --input: oklch(1 0 0 / 0.1);
+    --ring: #7170ff;
+    --faint: #9da2ab;
+    --sidebar: #0e0f10;
+    --surface-selected: oklch(1 0 0 / 0.09);
+    --border-subtle: oklch(1 0 0 / 0.05);
+    --scrim: oklch(0 0 0 / 0.7);
+    --shadow-selected: inset 0 0 0 1px oklch(1 0 0 / 0.06), 0 1px 2px 0 oklch(0 0 0 / 0.4);
+    --shadow-raised: 0 1px 0 0 oklch(0 0 0 / 0.2);
+    --shadow-floating: 0 0 0 1px oklch(0 0 0 / 0.2), 0 4px 16px -2px oklch(0 0 0 / 0.5);
+    --shadow-overlay: 0 0 0 1px oklch(0 0 0 / 0.3), 0 24px 48px -12px oklch(0 0 0 / 0.7), 0 8px 16px -8px oklch(0 0 0 / 0.5);
+  }
+}
+/* <<< generated */
+
+/*
+ * Semantic ladder. Each name below is the stable contract (CSS, Tailwind and
+ * the `@shcallaway/gui/tokens` export); the shadcn-style names above remain
+ * as the values' source and keep working. Aliases are declared on `.dark` as
+ * well as `:root` so a nested `.dark` scope re-resolves them.
+ *
+ *   surface-*  fills, from the canvas up to floating layers
+ *   text-*     foreground roles
+ *   border-*   lines (border-subtle is declared above)
+ *   action-*   the single accent
+ *   status-*   success / warning / info / danger
+ *   focus-ring the keyboard focus colour
+ */
+:root,
+.dark {
+  --surface-default: var(--background);
+  --surface-raised: var(--card);
+  --surface-overlay: var(--popover);
+  --surface-sidebar: var(--sidebar);
+  --surface-muted: var(--muted);
+  --surface-secondary: var(--secondary);
+  --surface-accent: var(--accent);
+  --text-default: var(--foreground);
+  --text-muted: var(--muted-foreground);
+  --text-faint: var(--faint);
+  --text-on-secondary: var(--secondary-foreground);
+  --text-on-accent: var(--accent-foreground);
+  --border-default: var(--border);
+  --border-control: var(--input);
+  --action-primary: var(--primary);
+  --text-on-action: var(--primary-foreground);
+  --status-success: var(--success);
+  --status-success-foreground: var(--success-foreground);
+  --status-warning: var(--warning);
+  --status-warning-foreground: var(--warning-foreground);
+  --status-info: var(--info);
+  --status-info-foreground: var(--info-foreground);
+  --status-danger: var(--destructive);
+  --status-danger-foreground: var(--destructive-foreground);
+  --status-danger-solid: var(--destructive-solid);
+  --focus-ring: var(--ring);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-solid: var(--destructive-solid);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-faint: var(--faint);
+  --color-sidebar: var(--sidebar);
+  --color-surface-selected: var(--surface-selected);
+  --color-border-subtle: var(--border-subtle);
+  --color-scrim: var(--scrim);
+  --color-surface-default: var(--surface-default);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-overlay: var(--surface-overlay);
+  --color-surface-sidebar: var(--surface-sidebar);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-accent: var(--surface-accent);
+  --color-text-default: var(--text-default);
+  --color-text-muted: var(--text-muted);
+  --color-text-faint: var(--text-faint);
+  --color-text-on-secondary: var(--text-on-secondary);
+  --color-text-on-accent: var(--text-on-accent);
+  --color-border-default: var(--border-default);
+  --color-border-control: var(--border-control);
+  --color-action-primary: var(--action-primary);
+  --color-text-on-action: var(--text-on-action);
+  --color-status-success: var(--status-success);
+  --color-status-success-foreground: var(--status-success-foreground);
+  --color-status-warning: var(--status-warning);
+  --color-status-warning-foreground: var(--status-warning-foreground);
+  --color-status-info: var(--status-info);
+  --color-status-info-foreground: var(--status-info-foreground);
+  --color-status-danger: var(--status-danger);
+  --color-status-danger-foreground: var(--status-danger-foreground);
+  --color-status-danger-solid: var(--status-danger-solid);
+  --color-focus-ring: var(--focus-ring);
+  --shadow-selected: var(--shadow-selected);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --shadow-raised: var(--shadow-raised);
+  --shadow-floating: var(--shadow-floating);
+  --shadow-overlay: var(--shadow-overlay);
+}
+
+/*
+ * Quiet chevron for native <select>: replaces the platform arrow so selects
+ * match Input's chrome in both themes. Mid-gray reads on light and dark.
+ */
+@utility select-chevron {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238a8f98' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6.5 8 10l3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 0.875rem;
+
+  &[multiple],
+  &[size]:not([size="1"]) {
+    background-image: none;
+  }
+}
+
+/*
+ * House typefaces. The font files themselves are opt-in — add
+ * `@import "@shcallaway/gui/fonts.css";` above tailwindcss to load
+ * Inter Variable + JetBrains Mono; without it these stacks fall back to
+ * system fonts.
+ */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /*
+   * Type roles that sit between Tailwind's steps. Font size only (no paired
+   * line-height), so swapping a `text-[13px]` literal for `text-ui` renders
+   * the same pixels. The scale is 2xs 11 / xs 12 / ui 13 / sm 14 / ui-lg 15 /
+   * base 16; there is no 10px step (below the legible floor).
+   */
+  --text-2xs: 0.6875rem;
+  --text-ui: 0.8125rem;
+  --text-ui-lg: 0.9375rem;
+  --duration-fast: 120ms;
+  --duration-normal: 140ms;
+  --duration-slow: 200ms;
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --default-transition-duration: var(--duration-normal);
+  --default-transition-timing-function: var(--ease-standard);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/*
+ * Motion. Tailwind v4 has no `--duration-*` namespace, so the duration tokens
+ * above were declared but nothing read them. This utility resolves any
+ * `--duration-<name>` token (fast / normal / slow) the same way Tailwind's own
+ * `duration-<n>` does: it sets `--tw-duration` too, so it composes with
+ * `transition-*` in any order. Easing already has utilities (`ease-standard`,
+ * `ease-emphasized`) because `--ease-*` is a Tailwind namespace.
+ */
+@utility duration-* {
+  --tw-duration: --value(--duration-*);
+  transition-duration: --value(--duration-*);
+}
+
+/*
+ * Base polish shared by every consumer: 14px body on the house sans,
+ * inverted selection, tabular numerals wherever data is set in mono,
+ * pointer cursors on buttons, and quiet scrollbars.
+ */
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Inter alternates: single-storey a, cleaner geometric forms. */
+    font-feature-settings: "cv01", "ss03";
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    letter-spacing: -0.022em;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 35%, transparent);
+    color: inherit;
+  }
+
+  .font-mono,
+  code,
+  kbd,
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  /* iOS zooms the page when a focused control's text is under 16px. Raw
+     controls inherit 14px body text, so lift them on touch screens; the
+     library's own controls do the same via `touch:text-base`. */
+  @media (pointer: coarse) {
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]),
+    select,
+    textarea {
+      font-size: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 5px;
+    border: 2px solid var(--background);
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}

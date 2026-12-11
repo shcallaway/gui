@@ -1,0 +1,64 @@
+import * as React from "react";
+import { cva } from "class-variance-authority";
+
+import { cn } from "../lib/utils";
+import { SectionDescription } from "./section-description";
+
+/** The section heading's type. */
+const sectionTitleVariants = cva(
+  "min-w-0 text-base font-semibold tracking-tight [overflow-wrap:anywhere]",
+);
+
+type SectionHeaderProps = Omit<React.ComponentProps<"div">, "title"> & {
+  title?: React.ReactNode;
+  description?: React.ReactNode;
+  actions?: React.ReactNode;
+  /** Heading level of `title`. */
+  level?: 2 | 3 | 4;
+};
+
+/**
+ * Head of a PageSection: a heading, an optional description and actions on
+ * the right. Pass `title`/`description`/`actions`, or compose children.
+ */
+const SectionHeader = React.forwardRef<HTMLDivElement, SectionHeaderProps>(
+  (
+    { className, title, description, actions, level = 2, children, ...props },
+    ref,
+  ) => {
+    const Heading = `h${level}` as "h2" | "h3" | "h4";
+    return (
+      <div
+        ref={ref}
+        data-slot="section-header"
+        className={cn(
+          "flex min-w-0 flex-col gap-2 sm:flex-row sm:items-start sm:justify-between",
+          className,
+        )}
+        {...props}
+      >
+        <div data-slot="section-header-text" className="min-w-0 space-y-1">
+          {title != null ? (
+            <Heading className={sectionTitleVariants()}>{title}</Heading>
+          ) : null}
+          {description != null ? (
+            <SectionDescription>{description}</SectionDescription>
+          ) : null}
+          {children}
+        </div>
+        {actions ? (
+          <div
+            data-slot="section-header-actions"
+            className="flex shrink-0 flex-wrap items-center gap-2"
+          >
+            {actions}
+          </div>
+        ) : null}
+      </div>
+    );
+  },
+);
+SectionHeader.displayName = "SectionHeader";
+
+export { SectionHeader, sectionTitleVariants };
+export type { SectionHeaderProps };

@@ -1,0 +1,14 @@
+/*
+ * House typefaces: Inter Variable for UI, JetBrains Mono for data/code.
+ * Opt-in — import once in the consumer's global CSS, before tailwindcss:
+ *
+ *   @import "@shcallaway/gui/fonts.css";
+ *   @import "tailwindcss";
+ *   @import "@shcallaway/gui/theme.css";
+ *
+ * The font packages are dependencies of this library; the consumer's
+ * bundler resolves these imports through it.
+ */
+@import "@fontsource-variable/inter";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";

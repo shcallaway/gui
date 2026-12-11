@@ -1,0 +1,18 @@
+# Component docs (Storybook) as the tailnet node `gui`: built here, served as static files behind a
+# tailscale sidecar. Deploys from main with RAILWAY_DOCKERFILE_PATH=Dockerfile.storybook. The
+# Vercel project keeps serving the same build until it is retired.
+FROM oven/bun:1.4.4 AS build
+WORKDIR /app
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
+COPY . .
+RUN bun run build-storybook
+
+FROM oven/bun:1.4.4-slim
+WORKDIR /srv
+COPY --from=build /app/storybook-static ./dist
+COPY serve-static.ts ./serve.ts
+ENV NODE_ENV=production PORT=8080
+EXPOSE 8080
+USER bun
+CMD ["bun", "serve.ts"]

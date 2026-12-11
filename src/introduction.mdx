@@ -1,0 +1,131 @@
+import { Meta, Story } from "@storybook/addon-docs/blocks";
+
+import * as Landing from "./introduction.stories";
+
+<Meta title="Introduction" />
+
+<Story of={Landing.Overview} meta={Landing} inline />
+
+## Source layout
+
+GUI organizes its React modules by scope, from small controls to complete page
+layouts. Each layer builds on the ones below it.
+
+| Folder | What belongs here |
+|---|---|
+| `lib/` | Non-UI helpers such as class merging, theme synchronization and clipboard access. |
+| `primitives/` | Basic controls and visual elements such as Button, Badge and Dialog. They own their appearance and interaction states, not their position on a page. |
+| `components/` | Reusable UI for a specific task, such as copying a value, validating a field or showing tabular data. |
+| `compositions/` | Sections such as EmptyState or SettingsSection that combine several pieces of UI. The page supplies the data. |
+| `layouts/` | Application frames, page templates and their supporting parts. Layouts place sections, headers and navigation. |
+| `foundations/` | Storybook documentation for colour, typography, shape and icons. |
+| `styles/` | Theme tokens, base styles and font imports. `theme.css` and `fonts.css` have public package subpaths. |
+| `stories/` | Component examples grouped by layer, plus sample screens in `Golden/`. |
+
+`index.ts` defines the React API. The `/icons`, `/html` and `/tokens` subpaths
+expose icons, framework-free page renderers and theme values separately. The
+HTML stylesheet and token data are generated from the source stylesheets with
+`bun run tokens`.
+
+## One component per job
+
+Overlapping components were merged in 1.0 and the old names were removed in 2.0.0. If an app still has one, `bunx gui-codemod` rewrites the one-to-one cases and lists the rest.
+
+| Use | Instead of (removed) | How |
+|---|---|---|
+| `PageHeader` (`title`, `description`, `actions`) | `PageHeading` | Children still compose a custom header; the two-level markup renders only with `actions`. |
+| `SectionHeader` (`title`) | `SectionTitle` | One sans heading; there is no mono variant. |
+| `Dialog` with `title`, `description`, `footer` | `Modal` | Without `title`, `Dialog` is still the Radix root. `ConfirmDialog` is a recipe on it. |
+| `Toast` with `variant="pill"` | `StatusToast` | Same markup, live region included. |
+| `Page` with `archetype`, `size`, `layout`, `rhythm`, `width` | `CenteredPage`, `AuthPage`, `AppContainer` | Same classes and markup per archetype. `AppPage` and `MarketingPage` are templates. |
+| `AppFrame` with `nav` (`to`, `label`, `icon`, `badge`), `linkAs`, `isActive`, `navPlacement` | `AppShell`, a per-app Shell | `navigation`, `mobileNavigation` and `sidebar` nodes still work and win. |
+| `tone` (`neutral`, `info`, `success`, `warning`, `danger`) | `muted` and `destructive` on StatusDot | One vocabulary on Badge, Alert, StatusDot and Toast; `variant` still works on Badge and Alert. |
+
+Deleted in 2.0.0 because no app used them: `CommandPalette`, `CommandMenu`, `Popover`, `Switch`, `RadioGroup`, `Skeleton`. Add one back only when an app needs it, with a story, in the layer that matches its job.
+
+## Page templates and golden screens
+
+Pick the template by the page's job, then compose sections inside it; do not build a shell.
+
+| Page is | Template | Parts it composes |
+|---|---|---|
+| a landing, portfolio or product page | `MarketingPage` | hero props, then `PageSection` + `SectionHeader` |
+| a signed-in page (forms, settings) | `AppPage` | breadcrumb, `PageHeader`, tabs, `SettingsSection` |
+| a list of entities (files, links, releases) | `EntityListPage` | `FilterBar`, `Table` or `DataList`, `Pagination`, empty / no-results / loading / error states |
+| a report | `ReportPage` | window line, `StatStrip`, ranked tables and paged lists |
+| one entity | `DetailPage` | header, body, `Facts` column, related section |
+| prose (docs, setup) | `DocsPage` | `Prose`, `ProseSteps`, `CopyField` |
+| sign-in, status | `AuthScreen`, the `/html` status page | |
+
+The **Golden** stories are the reference implementations: sample screens (home, files, a release catalog, a usage report, an MCP setup guide) built only from the public API, at 390 and 1440, light and dark. An app migrates toward its golden screen; an agent writing a new page starts from the nearest one.
+
+Parts carry `data-slot` (and `data-state` where there is one) so an app styles a part with a selector instead of overriding its classes.
+
+## Rules
+
+- **Imports go down.** `lib` ← `primitives` ← `components` ← `compositions` ← `layouts`. A module imports only from its own layer
+  or a layer below. `foundations/` and `stories/` may import anything. (Checked by hand in the restructure: no upward import. Not yet
+  enforced in CI.)
+- **File = export name.** `primitives/button.tsx` exports `Button`. No per-component folders and no per-folder barrels:
+  `index.ts` is the only barrel.
+- **Every export has a story**, in `stories/<module>.stories.tsx`, titled by its layer. The story is the spec.
+- **Set spacing in the parent.** A page or section places its children. Avoid adding an outer margin to a reusable control.
+
+## Tokens
+
+- **Theme.** No class: the page follows `prefers-color-scheme`. `.dark` or `.light` on the root (or `.dark` on a subtree) forces a mode. Components never use `dark:`; they read tokens. The `prefers-color-scheme` block in `theme.css` is generated from `.dark`, so each value is written once.
+- **Ladder.** Use the names `surface-default|raised|overlay|sidebar|selected|muted|secondary|accent`, `text-default|muted|faint|on-action|on-secondary|on-accent`, `border-default|subtle|control`, `action-primary`, `status-success|warning|info|danger` (+ `-foreground`, `danger-solid`), `focus-ring` and `scrim` (Tailwind: `bg-surface-raised`, `text-text-muted`, `text-status-danger`). The shadcn-style names (`bg-card`, `text-muted-foreground`) alias the same values and keep working.
+- **Type.** `text-2xs` 11, `text-xs` 12, `text-ui` 13, `text-sm` 14, `text-ui-lg` 15, `text-base` 16. No 10px, and no `text-[Npx]` in gui's own code.
+- **Motion.** `duration-fast|normal|slow` and `ease-standard|emphasized` read the `--duration-*` and `--ease-*` tokens.
+- **Gate.** `bun run check` (`gui-check`) counts raw colour, size and motion literals (E1) against `.gui-check-baseline.json`. Report only; see Check kit below.
+
+## Check kit and agent instructions
+
+`gui-check` ships in the package (`bin`), one zero-dependency file, so every repo runs the same rules and none keeps a copy. By default it only prints counts and exits 0. `--ratchet` fails only when a count grew above the repo's committed baseline, and that is how every repo runs it in CI.
+
+```sh
+bunx gui-check                       # run every rule in the current repo, print counts (exit 0)
+bunx gui-codemod [dir] [--write]     # 1.x -> 2.0 renames (dry run unless --write)
+bunx gui-check --write-baseline      # record the counts in .gui-check-baseline.json; commit it
+bunx gui-check --ratchet             # exit 1 only if a count is above the baseline
+bunx gui-check --rules E1,E3 --top 10 --json
+bunx gui-check agents                # is the AGENTS.md block current?
+bunx gui-check agents --install      # write or update it (only between the gui:agents markers)
+bunx gui-check fleet --owner example-org  # E6 across one GitHub user or organization
+bunx gui-check fleet --config ./fleet.json # E6 across configured repositories
+```
+
+Fleet mode needs authenticated `gh` and access to the package. By default it
+searches the authenticated user's repositories. Use `--owner` for a different
+account, or add a repository list to `.gui-check.json` (or a file passed to
+`--config`):
+
+```json
+{ "fleet": { "repositories": ["example-org/web", "example-org/docs"] } }
+```
+
+| Rule | Counts | Where |
+|---|---|---|
+| E1 literals | hex/rgb/oklch, Tailwind palette and `white`/`black` classes, `text-[Npx]`, other arbitrary lengths, `duration-[..]` | everywhere; gui skips `styles/` and `foundations/` |
+| E2 duplicates | imports of `@deprecated` gui exports (read from the installed `index.d.ts`; none exist in 2.0, the rule is for the next deprecation), local components named like a gui export or ending in one (`StatusBadge`), vendored gui renderers or "copied from gui" headers, deep imports into the package | consumers |
+| E3 theme | `dark:` utilities, app CSS redeclaring a gui token or `color-scheme` | everywhere (token check: consumers) |
+| E4 surface | exports without a story, stories outside the layer order | gui |
+| E5 legibility | text below 11px | everywhere |
+| E6 pin | `@shcallaway/gui` pins that are a major, or on 0.x more than one minor, behind the latest published version (never gates `--ratchet`; it moves when gui publishes) | consumers |
+| E7 archetype | route files (`routes/`, `pages/`, `screens/`, `views/`, `app/**/page.tsx`) that render no page template; `eyebrow` outside `MarketingPage` | consumers |
+| V1 baselines | Golden Default stories without all four committed screenshots | gui |
+| A1 agents | `AGENTS.md` without the current gui block | consumers |
+
+`.gui-check.json` can list `{ "ignore": ["path/prefix"] }` for a documented exception (for example, generated code); say why in the PR. A consumer starts with `bunx gui-check --write-baseline`, commits the file and runs `bunx gui-check --ratchet` in CI: counts may only fall. After removing violations run `--write-baseline` again and commit it so the gain is locked in.
+
+**Golden screen screenshots.** `bun run check:visual` (`scripts/golden-shots.mjs`) renders each `Golden/*` Default story at 390 and 1440 px, dark and light, and diffs it against `baselines/golden/`. CI runs with `--strict` and uploads `visual-report/` (current renders and diff images) as an artifact. After an intended visual change run `node scripts/golden-shots.mjs --update` and commit the PNGs. `--strict` exits 1 on a diff (used when the ratchet turns on).
+
+**Agent instructions.** `AGENTS.md` (with `CLAUDE.md` importing it) tells coding agents how to work in this repo. `docs/consumer-agents.md` is the same for every app: canonical imports, nearest-template rule, forbidden raw literals, where tokens live, screenshots at 390 and 1440 in both themes for UI changes, no unit tests, how to bump gui. It ships as `@shcallaway/gui/consumer-agents.md`; `gui-check agents --install` copies it into a consumer's `AGENTS.md` between markers so a bump refreshes it.
+
+## Where a new thing goes
+
+- A new look for one element: a primitive.
+- A new way to show one kind of data, or one behaviour: a component.
+- A new section a page can show: a composition.
+- A new page type or app frame: a layout, with stories for its full, short and empty states.
+- A non-UI helper or a named value: `lib/` or `styles/`.

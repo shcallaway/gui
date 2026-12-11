@@ -1,0 +1,63 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency: release-${{ github.ref }}
+
+permissions:
+  contents: write
+  packages: write
+  pull-requests: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      # Node provides the registry auth (.npmrc) that `changeset publish` needs
+      # to publish to GitHub Packages.
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+
+      - run: bun install --frozen-lockfile
+
+      - name: Create release PR or publish
+        id: changesets
+        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
+        with:
+          version: bunx changeset version
+          publish: bun run release
+          createGithubReleases: false
+          title: "Release: version packages"
+          commit: "Release: version packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Attach package tarball to GitHub Release
+        if: steps.changesets.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISHED_PACKAGES: ${{ steps.changesets.outputs.publishedPackages }}
+        run: |
+          version=$(jq -er '.[] | select(.name == "@shcallaway/gui") | .version' <<< "$PUBLISHED_PACKAGES")
+          tag="v$version"
+          work=$(mktemp -d)
+          awk -v header="## $version" '
+            $0 == header { found=1; next }
+            /^## / && found { exit }
+            found { print }
+          ' CHANGELOG.md > "$work/notes.md"
+          grep -q '[^[:space:]]' "$work/notes.md"
+          asset=$(npm pack --pack-destination "$work" --json | jq -er '.[0].filename')
+          gh release create "$tag" "$work/$asset" --target "$GITHUB_SHA" \
+            --title "$tag" --notes-file "$work/notes.md"

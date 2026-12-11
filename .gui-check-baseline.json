@@ -1,0 +1,14 @@
+{
+  "guiCheck": "1.0.0",
+  "counts": {
+    "E1": 54,
+    "E1/leading/tracking-[length]": 12,
+    "E1/other arbitrary length": 37,
+    "E1/text-[length]": 1,
+    "E1/rgb/hsl/oklch/oklab()": 4,
+    "E3": 0,
+    "E4": 0,
+    "E5": 0,
+    "V1": 0
+  }
+}

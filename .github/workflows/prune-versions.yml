@@ -1,0 +1,21 @@
+name: Prune old package versions
+
+on:
+  workflow_dispatch:
+    inputs:
+      keep:
+        description: Number of newest versions to keep
+        default: "4"
+
+permissions:
+  packages: write
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/delete-package-versions@e5bc658cc4c965c472efe991f8beea3981499c55 # v5
+        with:
+          package-name: gui
+          package-type: npm
+          min-versions-to-keep: ${{ inputs.keep }}

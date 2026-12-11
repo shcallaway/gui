@@ -1,0 +1,85 @@
+import * as React from "react";
+
+import { cn } from "../lib/utils";
+import { Label } from "../primitives/label";
+import { FieldError } from "./field-error";
+
+type ControlProps = {
+  id?: string;
+  required?: boolean;
+  disabled?: boolean;
+  "aria-invalid"?: boolean;
+  "aria-describedby"?: string;
+};
+
+export interface FieldProps {
+  label?: React.ReactNode;
+  hint?: React.ReactNode;
+  error?: React.ReactNode;
+  required?: boolean;
+  /** Override the generated id wired to the label and control. */
+  htmlFor?: string;
+  className?: string;
+  /** A single form control (Input, Select, Textarea, …). */
+  children: React.ReactElement<ControlProps>;
+}
+
+/**
+ * Composes a Label + control + optional hint + error into one accessible field.
+ * Generates an id, wires `htmlFor`, and — when `error` is set — marks the control
+ * `aria-invalid` and points `aria-describedby` at the hint/error. Replaces the
+ * `<div><Label/><Input/></div>` boilerplate repeated across every app.
+ */
+const Field = React.forwardRef<HTMLDivElement, FieldProps>(
+  ({ label, hint, error, required, htmlFor, className, children }, ref) => {
+    const generatedId = React.useId();
+    const id = htmlFor ?? children.props.id ?? generatedId;
+    const isRequired = required ?? children.props.required;
+    const isDisabled = children.props.disabled;
+    const hintId = hint ? `${id}-hint` : undefined;
+    const errorId = error ? `${id}-error` : undefined;
+    const describedBy =
+      [children.props["aria-describedby"], hintId, errorId]
+        .filter(Boolean)
+        .join(" ") || undefined;
+
+    const control = React.cloneElement(children, {
+      id,
+      required: isRequired,
+      "aria-invalid": error ? true : children.props["aria-invalid"],
+      "aria-describedby": describedBy,
+    });
+
+    return (
+      <div ref={ref} className={cn("grid min-w-0 gap-1.5", className)}>
+        {label ? (
+          <Label
+            htmlFor={id}
+            className={isDisabled ? "cursor-not-allowed opacity-70" : undefined}
+          >
+            {label}
+            {isRequired ? (
+              <span aria-hidden="true" className="text-destructive">
+                {" "}
+                *
+              </span>
+            ) : null}
+          </Label>
+        ) : null}
+        {control}
+        {hint ? (
+          <p
+            id={hintId}
+            className="text-xs text-muted-foreground [overflow-wrap:anywhere]"
+          >
+            {hint}
+          </p>
+        ) : null}
+        <FieldError id={errorId}>{error}</FieldError>
+      </div>
+    );
+  },
+);
+Field.displayName = "Field";
+
+export { Field };

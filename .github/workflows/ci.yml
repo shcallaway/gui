@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - run: bun install --frozen-lockfile
+
+      # GHSA-fc5q-39xc-vjpf: picomatch ReDoS via build tooling only (never shipped or run on request input);
+      # no patched picomatch exists yet. Drop the --ignore once picomatch > 4.0.7 is released.
+      - run: bun audit --audit-level=high --ignore GHSA-fc5q-39xc-vjpf
+
+      - run: bun run lint
+
+      # gui-check --ratchet: literals (E1), dark: utilities (E3), exports without
+      # a story (E4), tiny text (E5), golden baselines (V1). Fails when a count
+      # grows above .gui-check-baseline.json.
+      - run: bun run check:ratchet
+
+      - run: bun run typecheck
+
+      - run: bun run build
+
+      - run: bun run build-storybook
+
+      # The optional self-hosted Storybook deployment uses this image.
+      - run: docker build -f Dockerfile.storybook -t gui-storybook-ci .
+
+      # Golden-screen screenshot diff (390/1440, dark/light) against baselines/golden.
+      # A diff fails the job; the renders and diffs are uploaded either way.
+      - run: bunx playwright-core install --with-deps chromium-headless-shell
+      - run: bun run check:visual --strict
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: visual-report
+          path: visual-report/
+          if-no-files-found: ignore

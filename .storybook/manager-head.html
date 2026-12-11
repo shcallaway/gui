@@ -1,0 +1,30 @@
+<style>
+  /* Inter alternates + tidier sidebar to match the library chrome. */
+  #storybook-explorer-tree {
+    font-feature-settings: "cv01", "ss03";
+  }
+  .sidebar-subheading {
+    letter-spacing: 0.08em;
+  }
+  /* Selected item: the library's indigo, not Storybook's saturated blue. */
+  #storybook-explorer-tree .sidebar-item[data-selected="true"] {
+    background: #5e6ad2 !important;
+    color: #ffffff !important;
+  }
+  #storybook-explorer-tree .sidebar-item[data-selected="true"] svg {
+    color: #ffffff !important;
+  }
+  #storybook-explorer-tree .sidebar-item:not([data-selected="true"]):hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+  }
+  /* Quiet story/doc glyphs; keep indigo for component/group nodes. */
+  #storybook-explorer-tree [data-nodetype="story"] svg,
+  #storybook-explorer-tree [data-nodetype="document"] svg,
+  #storybook-explorer-tree [data-nodetype="docs"] svg {
+    color: #8a8f98;
+  }
+  #storybook-explorer-tree [data-nodetype="component"] svg,
+  #storybook-explorer-tree [data-nodetype="group"] svg {
+    color: #7170ff;
+  }
+</style>
