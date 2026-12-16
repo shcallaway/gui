@@ -11,7 +11,7 @@ For projects using `@shcallaway/gui` (design system, Storybook at https://gui.sh
    - docs, setup guides, long text: `DocsPage` + `Prose` (`Golden/MCP setup`)
    - sign-in: `AuthScreen`
 2. Every route renders exactly one of those inside `AppFrame` (or the page's own frame). Give `AppFrame` one `nav` model; do not write `Shell` or nav-item wrappers.
-3. Server-rendered pages (MCP setup, status, consent, docs, portal) use `@shcallaway/gui/html` (`renderSetupPage`, `renderPortalPage`, `renderDocsPage`, `renderConsentPage`, `renderStatusPage`). Do not hand-write HTML or CSS for them and do not copy gui files into this repo.
+3. Server-rendered pages (MCP setup, status, consent, docs, portal) use `@shcallaway/gui/html` (`renderSetupPage`, `renderPortalPage`, `renderDocsPage`, `renderConsentPage`, `renderStatusPage`). The renderer embeds Inter by default; use `font: false` only when supplying the font separately or explicitly opting out. Do not hand-write HTML or CSS for them and do not copy gui files into this repo.
 
 **Imports**
 - Components: `import { ... } from "@shcallaway/gui"` only. Never import from `@shcallaway/gui/dist/*` or `/src/*`, and never copy a gui file.

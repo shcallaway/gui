@@ -57,7 +57,7 @@ const AppPage = React.forwardRef<HTMLElement, AppPageProps>(
       lead;
     if (!hasTop && !status) {
       return (
-        <Page ref={ref} {...props} rhythm={rhythm} archetype="app">
+        <Page ref={ref} {...props} rhythm={rhythm ?? "compact"} archetype="app">
           {children}
         </Page>
       );

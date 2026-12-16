@@ -79,6 +79,8 @@ complete document that inlines one stylesheet generated from `theme.css` and
 | `renderConsentPage` | OAuth consent: client id and destination always shown, Approve and Deny, optional server-token field |
 | `renderStatusPage` | One-screen message (callback result, error, next steps) |
 
+Standalone HTML pages embed Latin Inter Variable by default. Pass `font: false` to omit it, for example when `head` already loads Inter. If the server sets a Content Security Policy, allow `data:` in `font-src` for the embedded font; the existing `nonce` still applies to the style tag.
+
 ```ts
 import { renderSetupPage } from "@shcallaway/gui/html";
 
