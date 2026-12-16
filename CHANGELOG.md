@@ -1,5 +1,11 @@
 # @shcallaway/gui
 
+## 2.4.0
+
+### Minor Changes
+
+- 0c366cd: Align narrow React pages and HTML setup content to the shared header edge while retaining their reading measures. Add a page-root alignment ratchet and narrow/wide visual goldens. Document pending-first layouts with capped history previews.
+
 ## 2.3.0
 
 ### Minor Changes
