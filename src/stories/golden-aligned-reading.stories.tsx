@@ -8,6 +8,7 @@ function AlignedPage({ wide }: { wide?: boolean }) {
   return (
     <AppFrame brand={<AppHeaderBrand>Example</AppHeaderBrand>}>
       <AppPage
+        status="ready"
         layout={wide ? "canvas" : "reading"}
         title={wide ? "Projects" : "About"}
       >
