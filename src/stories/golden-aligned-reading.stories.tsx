@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AppFrame } from "../layouts/app-frame";
 import { AppHeaderBrand } from "../layouts/app-header";
 import { AppPage } from "../layouts/app-page";
-import { PageSection } from "../layouts/page-section";
+import { PageSection } from "../compositions/page-section";
 
 function AlignedPage({ wide }: { wide?: boolean }) {
   return (
