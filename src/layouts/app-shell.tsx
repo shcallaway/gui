@@ -23,6 +23,7 @@ const AppShellFrame = React.forwardRef<
     {header}
     <Page
       archetype="container"
+      data-slot="app-content-frame"
       className={cn("flex min-h-0 flex-1", width === "full" && "max-w-none")}
     >
       {sidebar ? (

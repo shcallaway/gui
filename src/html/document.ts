@@ -62,12 +62,9 @@ export function renderActions(actions: readonly HtmlAction[] | undefined) {
     .join("")}</div>`;
 }
 
-export function renderTopbar(
-  options: HtmlPageOptions,
-  width?: "narrow",
-): string {
+export function renderTopbar(options: HtmlPageOptions): string {
   if (!options.brand) return "";
-  return `<header class="gui-topbar"><div class="gui-topbar-in"${width ? ` data-width="${width}"` : ""}><a class="gui-brand" href="${escapeHtml(options.brandHref ?? "/")}">${escapeHtml(options.brand)}</a>${
+  return `<header class="gui-topbar"><div class="gui-topbar-in"><a class="gui-brand" href="${escapeHtml(options.brandHref ?? "/")}">${escapeHtml(options.brand)}</a>${
     options.nav?.length
       ? `<nav class="gui-nav" aria-label="Site">${options.nav
           .map((l) => {
@@ -79,12 +76,9 @@ export function renderTopbar(
   }</div></header>`;
 }
 
-export function renderFooter(
-  options: HtmlPageOptions,
-  width?: "narrow",
-): string {
+export function renderFooter(options: HtmlPageOptions): string {
   if (!options.footerText && !options.footerLinks?.length) return "";
-  return `<footer class="gui-footer"${width ? ` data-width="${width}"` : ""}>${options.footerText ? `<p>${renderInline(options.footerText)}</p>` : ""}${
+  return `<footer class="gui-footer">${options.footerText ? `<p>${renderInline(options.footerText)}</p>` : ""}${
     options.footerLinks?.length
       ? `<nav aria-label="Footer">${options.footerLinks
           .map((l) => {

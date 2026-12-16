@@ -468,3 +468,18 @@
     background: transparent;
   }
 }
+
+@layer base {
+  :root { --gui-frame-width: 1200px; }
+}
+
+@layer components {
+  /* A narrow route uses the same start as the frame, not its own center.
+     Inside AppShellFrame the parent already owns that inset (including full-width shells). */
+  .gui-page-aligned {
+    --gui-page-inset: max(0px, calc((100% - var(--gui-frame-width)) / 2));
+    width: calc(100% - var(--gui-page-inset));
+    margin-inline: var(--gui-page-inset) 0;
+  }
+  [data-slot="app-content-frame"] .gui-page-aligned { --gui-page-inset: 0px; }
+}
