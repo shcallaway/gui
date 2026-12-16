@@ -73,7 +73,7 @@
   --primary: #5e6ad2;
   --primary-foreground: #ffffff;
   /* Opaque hover fill: darker than --primary so white text gains contrast (>= 5.3:1). */
-  --primary-hover: color-mix(in oklab, var(--primary) 90%, black);
+  --primary-hover: #5360c9;
   --secondary: oklch(0.15 0.005 265 / 0.05);
   --secondary-foreground: #1c1d21;
   --muted: oklch(0.15 0.005 265 / 0.045);
@@ -84,7 +84,7 @@
   --destructive-foreground: #ffffff;
   /* Fill for solid destructive buttons (white text stays >= 4.5:1). */
   --destructive-solid: var(--destructive);
-  --destructive-solid-hover: color-mix(in oklab, var(--destructive-solid) 90%, black);
+  --destructive-solid-hover: #b82e2e;
   --success: #1f8a3a;
   --success-foreground: #ffffff;
   --warning: #b26b00;
@@ -121,7 +121,7 @@
   --popover-foreground: #f7f8f8;
   --primary: #5e6ad2;
   --primary-foreground: #ffffff;
-  --primary-hover: color-mix(in oklab, var(--primary) 90%, black);
+  --primary-hover: #5360c9;
   --secondary: oklch(1 0 0 / 0.06);
   --secondary-foreground: #e2e4e7;
   --muted: oklch(1 0 0 / 0.04);
@@ -131,7 +131,7 @@
   --destructive: #eb5757;
   --destructive-foreground: #ffffff;
   --destructive-solid: color-mix(in oklab, #eb5757 85%, black);
-  --destructive-solid-hover: color-mix(in oklab, var(--destructive-solid) 90%, black);
+  --destructive-solid-hover: color-mix(in oklab, #eb5757 76%, black);
   --success: #4cb782;
   --success-foreground: #08090a;
   --warning: #f2c94c;
@@ -165,6 +165,7 @@
     --popover-foreground: #f7f8f8;
     --primary: #5e6ad2;
     --primary-foreground: #ffffff;
+    --primary-hover: #5360c9;
     --secondary: oklch(1 0 0 / 0.06);
     --secondary-foreground: #e2e4e7;
     --muted: oklch(1 0 0 / 0.04);
@@ -174,6 +175,7 @@
     --destructive: #eb5757;
     --destructive-foreground: #ffffff;
     --destructive-solid: color-mix(in oklab, #eb5757 85%, black);
+    --destructive-solid-hover: color-mix(in oklab, #eb5757 76%, black);
     --success: #4cb782;
     --success-foreground: #08090a;
     --warning: #f2c94c;
