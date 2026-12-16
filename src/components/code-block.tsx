@@ -24,10 +24,7 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
       <div
         ref={ref}
         data-slot="code-block"
-        className={cn(
-          "overflow-hidden rounded-lg bg-muted",
-          className,
-        )}
+        className={cn("overflow-hidden rounded-lg bg-muted", className)}
         {...props}
       >
         <div className="flex items-center justify-between gap-3 px-3 pt-2">

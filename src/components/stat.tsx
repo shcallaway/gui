@@ -23,10 +23,7 @@ const Stat = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>(
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn(
-        "rounded-lg bg-muted px-4 py-3",
-        className,
-      )}
+      className={cn("rounded-lg bg-muted px-4 py-3", className)}
       {...props}
     />
   ),
