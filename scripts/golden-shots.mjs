@@ -72,7 +72,59 @@ if (!ids.length) {
 }
 
 const jobs = ids.flatMap((id) => viewports.flatMap((vp) => themes.map((theme) => ({ id, vp, theme, key: `${id}--${vp.name}-${theme}` }))));
-const browser = await chromium.launch();
+const browser = await chromium.launch({
+  ignoreDefaultArgs: ["--hide-scrollbars"],
+  args: ["--disable-features=OverlayScrollbar"],
+});
+const positions = new Map();
+const stableShort = "golden-stable-short--default";
+const stableLong = "golden-stable-long--default";
+
+async function geometry(page) {
+  return page.evaluate(() => ({
+    header: document.querySelector('[data-slot="app-frame"] > header > div').getBoundingClientRect().x,
+    title: document.querySelector('main h1').getBoundingClientRect().x,
+    y: document.querySelector('main h1').getBoundingClientRect().y,
+    content: document.querySelector('[data-slot="page-body"]').getBoundingClientRect().x,
+    width: document.documentElement.clientWidth,
+    gutter: innerWidth - document.documentElement.clientWidth,
+    scrolls: document.documentElement.scrollHeight > innerHeight,
+    crumbs: Boolean(document.querySelector('[aria-label="Breadcrumb"]')),
+  }));
+}
+
+function positionsMatch(a, b) {
+  return ["header", "title", "y", "content", "width", "gutter"].every((key) => a[key] === b[key]);
+}
+
+async function checkStablePage(page, job) {
+  const initial = await geometry(page);
+  if (initial.gutter <= 0 || initial.crumbs || initial.scrolls !== (job.id === stableLong)) {
+    throw new Error(`Invalid classic-scrollbar fixture: ${JSON.stringify(initial)}`);
+  }
+  await page.getByRole("button", { name: "About" }).click();
+  await page.waitForSelector('body[data-scroll-locked]', { state: "attached" });
+  if (!positionsMatch(initial, await geometry(page))) throw new Error("Dialog scroll lock moved the page");
+  await page.keyboard.press("Escape");
+  await page.waitForSelector('body[data-scroll-locked]', { state: "detached" });
+  if (job.id === stableShort) {
+    const toggle = page.getByRole("button", { name: "Toggle rows" });
+    await toggle.click();
+    const grown = await geometry(page);
+    if (!grown.scrolls || !positionsMatch(initial, grown)) throw new Error("Growing a short page moved its frame");
+    await toggle.click();
+    const change = page.getByRole("button", { name: "Change state" });
+    const body = page.locator('[data-slot="page-body"]');
+    const height = (await body.boundingBox()).height;
+    for (const state of ["loading", "error", "ready"]) {
+      await change.click();
+      if (!positionsMatch(initial, await geometry(page)) || (await body.boundingBox()).height !== height) {
+        throw new Error(`Switching the body to ${state} moved the page`);
+      }
+    }
+  }
+  positions.set(job.key, initial);
+}
 const results = [];
 const freeze = "*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}";
 
@@ -85,7 +137,9 @@ async function render(job) {
     await page.waitForFunction(() => document.querySelector("#storybook-root")?.children.length > 0, null, { timeout: 20000 });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(600);
-    return await page.screenshot({ fullPage: true, type: "png" });
+    const screenshot = await page.screenshot({ fullPage: true, type: "png" });
+    if (job.id === stableShort || job.id === stableLong) await checkStablePage(page, job);
+    return screenshot;
   } finally {
     await context.close();
   }
@@ -130,6 +184,15 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({ length: 4 }, worker));
+for (const job of jobs.filter((job) => job.id === stableShort)) {
+  const short = positions.get(job.key);
+  const longKey = job.key.replace(stableShort, stableLong);
+  const long = positions.get(longKey);
+  if (short && long && !positionsMatch(short, long)) {
+    results.push({ ...job, status: "render-failed", note: `Short and long page frames differ: ${JSON.stringify({ short, long })}` });
+  }
+}
+writeFileSync(join(reportDir, "layout.json"), `${JSON.stringify(Object.fromEntries(positions), null, 2)}\n`);
 await browser.close();
 served?.server.close();
 

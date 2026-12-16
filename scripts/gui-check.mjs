@@ -249,7 +249,7 @@ function ruleNavBreadcrumbs(sources) {
   const crumbPages = /<(?:AppPage|DetailPage|EntityListPage|ReportPage)\b[^>]*?\bbreadcrumbs\s*=/s;
   const normalize = (path) => path.replace(/\/+$/, "") || "/";
   for (const [file, text] of sources) {
-    if (/<AppFrame\b[^>]*?\bnav\s*=/s.test(text)) {
+    if (/<AppFrame\b/.test(text) && /\bnav\s*=/.test(text)) {
       for (const m of text.matchAll(/\b(?:to|href)\s*:\s*["'](\/(?!\/)[^"'?#]*)["']/g)) destinations.add(normalize(m[1]));
     }
     for (const m of text.matchAll(/<Route\b[^>]*?\bpath=["']([^"']+)["'][^>]*?\belement=\{\s*<([A-Z]\w*)\b([^>]*)/g)) {
