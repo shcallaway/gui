@@ -1,4 +1,5 @@
 import { htmlCss } from "./css";
+import { interFontFace } from "./font.generated";
 import { escapeHtml, linkAttrs, renderInline } from "./escape";
 import { PAGE_SCRIPT } from "./live-status";
 
@@ -44,6 +45,8 @@ export interface HtmlPageOptions {
   nonce?: string;
   /** Trusted markup appended to `<head>` (favicon, font stylesheet link). */
   head?: string;
+  /** Embed the house font (Inter Variable, latin). Default true; pass false when `head` loads it. */
+  font?: boolean;
 }
 
 export function renderActions(actions: readonly HtmlAction[] | undefined) {
@@ -122,7 +125,7 @@ export function renderDocument(
     description
       ? `<meta name="description" content="${escapeHtml(plainText(description))}">`
       : "",
-    `<style${nonce}>${htmlCss}</style>`,
+    `<style${nonce}>${options.font === false ? "" : interFontFace}${htmlCss}</style>`,
     options.head ?? "",
     "</head>",
     "<body>",

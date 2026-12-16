@@ -47,7 +47,7 @@ p{margin:0}
 .gui-btn{display:inline-flex;min-height:2rem;align-items:center;justify-content:center;gap:.375rem;padding:0 .75rem;border:1px solid transparent;border-radius:var(--radius);background:var(--secondary);color:var(--secondary-foreground);font:inherit;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard)}
 .gui-btn:hover{background:var(--accent)}
 .gui-btn[data-variant=primary]{background:var(--primary);color:var(--primary-foreground)}
-.gui-btn[data-variant=primary]:hover{background:color-mix(in oklab,var(--primary) 88%,var(--foreground))}
+.gui-btn[data-variant=primary]:hover{background:var(--primary-hover)}
 .gui-btn[data-variant=outline]{background:transparent;border-color:var(--input);color:var(--foreground)}
 .gui-btn[data-variant=outline]:hover{background:var(--accent)}
 .gui-btn[data-variant=ghost]{background:transparent;color:var(--muted-foreground)}
