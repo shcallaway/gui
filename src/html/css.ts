@@ -56,13 +56,13 @@ p{margin:0}
 .gui-link{color:var(--muted-foreground);font-weight:500;text-underline-offset:4px}
 .gui-link:hover{color:var(--foreground)}
 @media(pointer:coarse){.gui-btn{min-height:2.75rem}.gui-btn[data-size=sm]{min-height:2.25rem}}
-.gui-badge{display:inline-flex;max-width:100%;align-items:center;gap:.375rem;padding:.125rem .5rem;border:1px solid color-mix(in oklab,var(--gui-tone) 20%,transparent);border-radius:999px;background:color-mix(in oklab,var(--gui-tone) 10%,transparent);color:color-mix(in oklab,var(--gui-tone) 80%,var(--foreground));font-size:.75rem;font-weight:500;line-height:1rem;white-space:nowrap}
+.gui-badge{display:inline-flex;max-width:100%;align-items:center;gap:.375rem;padding:.125rem .5rem;border:1px solid transparent;border-radius:999px;background:color-mix(in oklab,var(--gui-tone) 10%,transparent);color:color-mix(in oklab,var(--gui-tone) 80%,var(--foreground));font-size:.75rem;font-weight:500;line-height:1rem;white-space:nowrap}
 .gui-badge [data-slot=label]{overflow:hidden;text-overflow:ellipsis}
 .gui-dot{width:.375rem;height:.375rem;flex-shrink:0;border-radius:999px;background:var(--gui-tone)}
 .gui-status-detail{color:var(--muted-foreground);font-size:.8125rem}
 .gui-status-detail[hidden]{display:none}
-.gui-code{display:flex;margin:0 0 1rem;min-width:0;flex-direction:column;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);background:var(--muted)}
-.gui-code-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.25rem .25rem .25rem .75rem;border-bottom:1px solid var(--border)}
+.gui-code{display:flex;margin:0 0 1rem;min-width:0;flex-direction:column;overflow:hidden;border-radius:var(--radius);background:var(--muted)}
+.gui-code-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.25rem .25rem .25rem .75rem}
 .gui-code-head span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted-foreground);font-size:.75rem;font-weight:500}
 .gui-code pre{margin:0;max-height:20rem;min-width:0;overflow:auto;padding:.75rem 1rem;border:0;border-radius:0;background:none;color:var(--foreground);font-family:var(--font-mono);font-size:.8125rem;line-height:1.6;white-space:pre;tab-size:2}
 .gui-code[data-bare]{flex-direction:row;align-items:center;gap:.5rem;padding-right:.25rem}
@@ -101,9 +101,8 @@ p{margin:0}
 .gui-item a{color:inherit;text-decoration:none}
 .gui-item a::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
 .gui-item:has(a):hover{background:var(--muted)}
-.gui-rows{display:grid;margin:0;padding:0;list-style:none}
+.gui-rows{display:grid;gap:.25rem;margin:0;padding:0;list-style:none}
 .gui-row{display:flex;min-width:0;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem .75rem;padding:.75rem 1rem}
-.gui-row+.gui-row{border-top:1px solid var(--border-subtle)}
 .gui-row-text{display:flex;min-width:0;flex:1 1 12rem;flex-direction:column;gap:.125rem}
 .gui-row-text strong{overflow-wrap:anywhere;font-weight:500}
 .gui-row-text span{overflow-wrap:anywhere;color:var(--muted-foreground);font-size:.8125rem}

@@ -11,17 +11,16 @@ const badgeVariants = cva(
       variant: {
         default: "border-transparent bg-secondary text-secondary-foreground",
         secondary: "border-transparent bg-secondary text-secondary-foreground",
-        outline: "border-border text-foreground",
-        // Quiet hairline pill for tags, filters and categories.
-        neutral: "border-border bg-transparent text-secondary-foreground",
+        outline: "border-transparent bg-secondary text-secondary-foreground",
+        neutral: "border-transparent bg-secondary text-secondary-foreground",
         // Status variants are soft tints so a row of them reads calm.
         destructive:
-          "border-destructive/20 bg-destructive/10 text-[color-mix(in_oklab,var(--destructive)_80%,var(--foreground))]",
+          "border-transparent bg-destructive/10 text-[color-mix(in_oklab,var(--destructive)_80%,var(--foreground))]",
         success:
-          "border-success/20 bg-success/10 text-[color-mix(in_oklab,var(--success)_80%,var(--foreground))]",
+          "border-transparent bg-success/10 text-[color-mix(in_oklab,var(--success)_80%,var(--foreground))]",
         warning:
-          "border-warning/20 bg-warning/10 text-[color-mix(in_oklab,var(--warning)_80%,var(--foreground))]",
-        info: "border-info/20 bg-info/10 text-[color-mix(in_oklab,var(--info)_80%,var(--foreground))]",
+          "border-transparent bg-warning/10 text-[color-mix(in_oklab,var(--warning)_80%,var(--foreground))]",
+        info: "border-transparent bg-info/10 text-[color-mix(in_oklab,var(--info)_80%,var(--foreground))]",
       },
       size: {
         sm: "px-1.5 py-px text-2xs",

@@ -21,20 +21,25 @@ const listRowVariants = cva(
   },
 );
 
-/** Bordered, divided responsive collection for house ListRow content. */
-const DataList = React.forwardRef<HTMLUListElement, React.ComponentProps<"ul">>(
-  ({ className, ...props }, ref) => (
-    <ul
-      ref={ref}
-      data-slot="data-list"
-      className={cn(
-        "min-w-0 divide-y divide-border-subtle overflow-hidden rounded-lg border border-border bg-card [&>li>.group]:rounded-none",
-        className,
-      )}
-      {...props}
-    />
-  ),
-);
+/** Responsive collection with one outer outline and no row rules by default. */
+const DataList = React.forwardRef<
+  HTMLUListElement,
+  React.ComponentProps<"ul"> & {
+    /** Opt in to rules for a dense list that reads like a table. */
+    divided?: boolean;
+  }
+>(({ className, divided = false, ...props }, ref) => (
+  <ul
+    ref={ref}
+    data-slot="data-list"
+    className={cn(
+      "grid min-w-0 overflow-hidden rounded-lg border border-border bg-card [&>li>.group]:rounded-none",
+      divided ? "divide-y divide-border-subtle" : "gap-1",
+      className,
+    )}
+    {...props}
+  />
+));
 DataList.displayName = "DataList";
 
 const DataListItem = React.forwardRef<
@@ -48,7 +53,7 @@ DataListItem.displayName = "DataListItem";
 /**
  * The house list row: dense (~32px single-line), quiet at rest, muted
  * highlight on hover.
- * Pair with `divide-y divide-border` on the parent list; pass `-mx-4` via
+ * Use `DataList` for a collection; pass `-mx-4` via
  * className when the row should bleed past its container's padding so the
  * hover highlight is wider than the content.
  */
