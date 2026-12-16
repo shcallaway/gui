@@ -1,5 +1,11 @@
 # @shcallaway/gui
 
+## 2.3.0
+
+### Minor Changes
+
+- 2aa36ce: Keep page frames stable across short and scrolling routes, modal scroll lock and loading states. Hide breadcrumbs on exact app navigation destinations and check consumers for layout drift.
+
 ## 2.2.0
 
 ### Minor Changes
