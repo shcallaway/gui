@@ -125,7 +125,8 @@ function HeaderNav({
               <>
                 {item.label}
                 {item.badge != null ? (
-                  React.isValidElement(item.badge) && item.badge.type === Badge ? (
+                  React.isValidElement(item.badge) &&
+                  item.badge.type === Badge ? (
                     <span className="ml-1.5 inline-flex">{item.badge}</span>
                   ) : (
                     <Badge variant="secondary" size="sm" className="ml-1.5">
