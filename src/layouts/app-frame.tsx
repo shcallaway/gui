@@ -2,6 +2,7 @@ import * as React from "react";
 
 import { Badge } from "../primitives/badge";
 import { AppHeader, AppHeaderLink } from "./app-header";
+import { AppRouteContext } from "../lib/app-route";
 import {
   AppNav,
   AppShellFrame,
@@ -48,6 +49,8 @@ interface AppFrameProps extends Omit<React.ComponentProps<"div">, "title"> {
    * replaces the part it names.
    */
   nav?: AppNavEntry[];
+  /** Router pathname for exact top-level matching (supply for SSR or non-browser routers). */
+  currentPath?: string;
   /** Component that renders each link, e.g. React Router's `NavLink`. Defaults to `<a>`. */
   linkAs?: React.ElementType;
   /** Which item is current. Defaults to each item's `active`. */
@@ -189,6 +192,7 @@ const AppFrame = React.forwardRef<HTMLDivElement, AppFrameProps>(
     {
       brand,
       nav,
+      currentPath,
       linkAs,
       isActive,
       navPlacement = "header",
@@ -250,7 +254,21 @@ const AppFrame = React.forwardRef<HTMLDivElement, AppFrameProps>(
         width={width}
         {...props}
       >
-        {children}
+        <AppRouteContext.Provider
+          value={{
+            currentPath,
+            destinations:
+              groups?.flatMap((group) =>
+                group.items.flatMap((item) =>
+                  !item.disabled && (item.to ?? item.href)
+                    ? [item.to ?? item.href ?? ""]
+                    : [],
+                ),
+              ) ?? [],
+          }}
+        >
+          {children}
+        </AppRouteContext.Provider>
       </AppShellFrame>
     );
   },

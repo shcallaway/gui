@@ -129,3 +129,13 @@ account, or add a repository list to `.gui-check.json` (or a file passed to
 - A new section a page can show: a composition.
 - A new page type or app frame: a layout, with stories for its full, short and empty states.
 - A non-UI helper or a named value: `lib/` or `styles/`.
+
+## Stable page frames
+
+GUI reserves the document scrollbar gutter in `theme.css` and in the React-free `/html` renderers. Its Radix integration keeps scroll locking without a second scrollbar-width offset. Inter uses a metric-adjusted local Arial fallback where available; `fonts.css` remains opt-in.
+
+`AppFrame` suppresses `AppPage` and derived template breadcrumbs on an exact same-app pathname in `nav` (including grouped items). This is independent of active nav styling: a child can highlight its parent but keep its breadcrumbs. For SSR, hash or memory routers supply `currentPath` from your router. When using custom navigation without `nav`, omit breadcrumbs on top-level pages yourself.
+
+For loading and errors, keep the same page instance and pass `status` (`loading`, `error`, or `ready`). The title, actions, and tabs stay mounted and the body keeps a 10rem minimum. This does not predict the height of fetched content; where that matters, reserve space using the known layout.
+
+Consumer ratchet rules: **E8** detects literal JSX routes that duplicate the main navigation with breadcrumbs; **E9** flags document overflow and scrollbar-gutter overrides; **E10** expects the GUI base stylesheet in each React GUI package (HTML-only renderers are exempt). The checker is static and conservative about dynamic route maps and shared route components. New rules start at zero for existing baselines; fix violations rather than increasing a baseline.

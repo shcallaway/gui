@@ -241,6 +241,73 @@ function ruleArchetype(file, rel, text, ext) {
   if (/\beyebrow\b/.test(text) && !/<MarketingPage\b/.test(text)) hit("E7", "eyebrow outside MarketingPage", file, "eyebrow");
 }
 
+// Static checks intentionally cover literal routes and JSX, not dynamic router
+// configuration. Runtime exact-match suppression handles the latter.
+function ruleNavBreadcrumbs(sources) {
+  const destinations = new Set();
+  const routes = new Map();
+  const crumbPages = /<(?:AppPage|DetailPage|EntityListPage|ReportPage)\b[^>]*?\bbreadcrumbs\s*=/s;
+  const normalize = (path) => path.replace(/\/+$/, "") || "/";
+  for (const [file, text] of sources) {
+    if (/<AppFrame\b/.test(text) && /\bnav\s*=/.test(text)) {
+      for (const m of text.matchAll(/\b(?:to|href)\s*:\s*["'](\/(?!\/)[^"'?#]*)["']/g)) destinations.add(normalize(m[1]));
+    }
+    for (const m of text.matchAll(/<Route\b[^>]*?\bpath=["']([^"']+)["'][^>]*?\belement=\{\s*<([A-Z]\w*)\b([^>]*)/g)) {
+      const [, path, name, props] = m;
+      const records = routes.get(name) ?? [];
+      records.push({ path: normalize(path), file, direct: crumbPages.test(`<${name}${props}`) });
+      routes.set(name, records);
+    }
+  }
+  for (const [name, records] of routes) {
+    for (const { path, file, direct } of records) {
+      if (!destinations.has(path)) continue;
+      if (direct) hit("E8", "breadcrumbs on a top-level nav route", file, path);
+      else if (records.every((route) => destinations.has(route.path))) {
+        const owners = sources.filter(([, text]) => {
+          const declaration = new RegExp(`^\\s*(?:export\\s+)?(?:function|const)\\s+${name}\\b`, "m").exec(text);
+          if (!declaration) return false;
+          const after = text.slice(declaration.index + declaration[0].length);
+          const next = after.search(/^\s*(?:export\s+)?(?:function|const)\s+[A-Z]\w*/m);
+          return crumbPages.test(next < 0 ? after : after.slice(0, next));
+        });
+        if (owners.length === 1) hit("E8", "breadcrumbs on a top-level nav route", owners[0][0], path);
+      }
+    }
+  }
+}
+
+function ruleRootScroll(file, text, ext) {
+  if (/\bscrollbar-gutter\s*:|\bscrollbarGutter\s*:/.test(text)) hit("E9", "scrollbar-gutter override", file, "scrollbar-gutter");
+  const css = ext === ".css" ? [text] : [...text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
+  for (const source of css) {
+    for (const [, selector, declarations] of source.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      if (!selector.trim().startsWith("@") && selector.split(",").some((part) => /^(?:html|body|:root)(?![\w-])(?:[.#:\[][\S]*)?$/.test(part.trim())) && /(?:^|;)\s*overflow(?:-[xy])?\s*:/.test(declarations)) {
+        hit("E9", "root overflow override", file, selector.trim());
+      }
+    }
+  }
+  for (const m of text.matchAll(/<(?:html|body)\b[^>]*\boverflow(?:-[xy])?[-:]\s*(?:hidden|clip|scroll|auto|visible)|\bdocument\.(?:body|documentElement)\.style\.overflow(?:[XY])?\s*=/g)) {
+    hit("E9", "root overflow override", file, m[0]);
+  }
+}
+
+function frontendPackage(file) {
+  let dir = dirname(join(targetDir, file));
+  while (dir !== targetDir && !existsSync(join(dir, "package.json"))) dir = dirname(dir);
+  return relative(targetDir, dir) || ".";
+}
+
+function ruleBaseStyles(sources) {
+  const react = new Set();
+  const styled = new Set();
+  for (const [file, text] of sources) {
+    if (/(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*)["']@shcallaway\/gui["']/.test(text)) react.add(frontendPackage(file));
+    if (/(?:@import\s+|\bimport\s+|\bimport\s*\(\s*|\bhref=)["']@shcallaway\/gui\/theme\.css["']/.test(text)) styled.add(frontendPackage(file));
+  }
+  for (const dir of react) if (!styled.has(dir)) hit("E10", "React GUI package missing base styles", dir, '@shcallaway/gui/theme.css');
+}
+
 // E4 and V1 only make sense inside the gui repo (they read src/ and baselines/).
 function ruleSurface(root) {
   const src = join(root, "src");
@@ -479,6 +546,9 @@ const RULES = {
   E5: "text below 11px",
   E6: "gui pin behind the latest published version",
   E7: "route files without a page template, eyebrows off marketing",
+  E8: "breadcrumbs on top-level navigation routes",
+  E9: "overrides of the document scroll contract",
+  E10: "missing GUI base stylesheet",
   V1: "golden screens without a committed screenshot baseline",
   A1: "agent instructions missing or outdated",
 };
@@ -493,7 +563,7 @@ async function runReport() {
   const rootPkg = existsSync(join(targetDir, "package.json")) ? readJson(join(targetDir, "package.json")) : {};
   const selfMode = rootPkg.name === "@shcallaway/gui";
   const wanted = (option("rules", "") || Object.keys(RULES).join(",")).split(",").map((s) => s.trim().toUpperCase());
-  const on = (id) => wanted.includes(id) && (!["E4", "V1"].includes(id) || selfMode) && (!["E6", "E7", "E2"].includes(id) || !selfMode);
+  const on = (id) => wanted.includes(id) && (!["E4", "V1"].includes(id) || selfMode) && (!["E6", "E7", "E2", "E8", "E9", "E10"].includes(id) || !selfMode);
   for (const id of Object.keys(RULES)) if (on(id)) rule(id, RULES[id]);
 
   const surface = selfMode ? null : guiSurface();
@@ -506,17 +576,22 @@ async function runReport() {
     : [];
   const files = walk(scanRoot, ignore).filter((f) => !selfSkip.some((s) => f === s || f.startsWith(s + sep)));
 
+  const sources = [];
   for (const path of files) {
     const ext = extname(path);
     const rel = relative(targetDir, path).split(sep).join("/");
     const raw = readFileSync(path, "utf8");
     const text = stripComments(raw, ext);
+    if (on("E8") || on("E10")) sources.push([rel, text]);
+    if (on("E9")) ruleRootScroll(rel, text, ext);
     if (on("E1")) ruleLiterals(rel, text, ext);
     if (on("E3")) ruleTheme(rel, text, ext, surface, selfMode);
     if (on("E5")) ruleLegibility(rel, text, ext);
     if (on("E2") && surface) ruleDuplicates(rel, raw, text, ext, surface);
     if (on("E7") && !selfMode && /@shcallaway\/gui/.test(raw + JSON.stringify(rootPkg))) ruleArchetype(rel, rel, text, ext);
   }
+  if (on("E8")) ruleNavBreadcrumbs(sources);
+  if (on("E10")) ruleBaseStyles(sources);
   if (on("E4") || on("V1")) {
     // E4 and V1 share one pass; drop the one that was not asked for afterwards.
     ruleSurface(targetDir);

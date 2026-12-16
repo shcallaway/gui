@@ -322,7 +322,7 @@ export const tokens = {
     "xl": 12
   },
   "font": {
-    "sans": "\"Inter Variable\", ui-sans-serif, system-ui, sans-serif",
+    "sans": "\"Inter Variable\", \"Inter Fallback\", ui-sans-serif, system-ui, sans-serif",
     "mono": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
   },
   "fontSize": {

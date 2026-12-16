@@ -8,6 +8,7 @@ import {
   AlertTitle,
 } from "../primitives/alert";
 import { Button } from "../primitives/button";
+import { PageStack, type PageRhythm } from "./page-stack";
 
 /** Where a page's data is: usable, on its way, or failed. */
 type PageStatus = "ready" | "loading" | "error";
@@ -19,6 +20,7 @@ interface PageStateProps {
   /** Adds a single Try again action to the error state. */
   onRetry?: () => void;
   children?: React.ReactNode;
+  rhythm?: PageRhythm;
 }
 
 /**
@@ -26,28 +28,44 @@ interface PageStateProps {
  * report and a detail page fail the same way. Internal to the templates.
  */
 function PageState({
-  status = "ready",
+  status,
+  rhythm,
   error,
   onRetry,
   children,
 }: PageStateProps) {
-  if (status === "loading") return <LoadingState />;
-  if (status === "error") {
-    return (
-      <Alert tone="danger" data-slot="page-error">
-        <AlertTitle>Couldn&apos;t load this page</AlertTitle>
-        {error ? <AlertDescription>{error}</AlertDescription> : null}
-        {onRetry ? (
-          <AlertActions>
-            <Button type="button" size="sm" variant="outline" onClick={onRetry}>
-              Try again
-            </Button>
-          </AlertActions>
-        ) : null}
-      </Alert>
-    );
-  }
-  return <>{children}</>;
+  if (!status) return <>{children}</>;
+  return (
+    <PageStack
+      data-slot="page-body"
+      rhythm={rhythm}
+      className="min-h-40"
+      aria-busy={status === "loading" || undefined}
+    >
+      {status === "loading" ? (
+        <LoadingState className="min-h-40 py-0" />
+      ) : status === "error" ? (
+        <Alert tone="danger" data-slot="page-error">
+          <AlertTitle>Couldn&apos;t load this page</AlertTitle>
+          {error ? <AlertDescription>{error}</AlertDescription> : null}
+          {onRetry ? (
+            <AlertActions>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={onRetry}
+              >
+                Try again
+              </Button>
+            </AlertActions>
+          ) : null}
+        </Alert>
+      ) : (
+        children
+      )}
+    </PageStack>
+  );
 }
 
 export { PageState };
