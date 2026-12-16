@@ -86,8 +86,8 @@ async function geometry(page) {
     title: document.querySelector('main h1').getBoundingClientRect().x,
     y: document.querySelector('main h1').getBoundingClientRect().y,
     content: document.querySelector('[data-slot="page-body"]').getBoundingClientRect().x,
-    width: document.documentElement.clientWidth,
-    gutter: innerWidth - document.documentElement.clientWidth,
+    width: document.documentElement.getBoundingClientRect().width,
+    gutter: innerWidth - document.documentElement.getBoundingClientRect().width,
     scrolls: document.documentElement.scrollHeight > innerHeight,
     crumbs: Boolean(document.querySelector('[aria-label="Breadcrumb"]')),
   }));

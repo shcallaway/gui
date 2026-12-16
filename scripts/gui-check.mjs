@@ -264,9 +264,13 @@ function ruleNavBreadcrumbs(sources) {
       if (!destinations.has(path)) continue;
       if (direct) hit("E8", "breadcrumbs on a top-level nav route", file, path);
       else if (records.every((route) => destinations.has(route.path))) {
-        const owners = sources.filter(([source, text]) =>
-          (source === file || new RegExp(`\\b(?:function|const)\\s+${name}\\b`).test(text)) && crumbPages.test(text) &&
-          (source !== file || new RegExp(`\\b(?:function|const)\\s+${name}\\b`).test(text)));
+        const owners = sources.filter(([, text]) => {
+          const declaration = new RegExp(`^\\s*(?:export\\s+)?(?:function|const)\\s+${name}\\b`, "m").exec(text);
+          if (!declaration) return false;
+          const after = text.slice(declaration.index + declaration[0].length);
+          const next = after.search(/^\s*(?:export\s+)?(?:function|const)\s+[A-Z]\w*/m);
+          return crumbPages.test(next < 0 ? after : after.slice(0, next));
+        });
         if (owners.length === 1) hit("E8", "breadcrumbs on a top-level nav route", owners[0][0], path);
       }
     }
