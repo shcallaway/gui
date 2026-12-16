@@ -247,7 +247,7 @@ function rulePageAlignment(file, text, ext) {
   const js = ext === ".tsx" || ext === ".jsx";
   if (!js && ext !== ".html") return;
   const route = file.split("/").slice(0, -1).some((part) => ROUTE_DIRS.has(part)) || /(?:^|\/)app\/(?:.*\/)?page\.[jt]sx$/.test(file);
-  const tags = /<(main|Page|AppPage|DocsPage|MarketingPage|EntityListPage|ReportPage|DetailPage|div|section)\b([^<>]*)>/g;
+  const tags = /<(main|Page|AppPage|DocsPage|MarketingPage|EntityListPage|ReportPage|DetailPage|div|section)\b([^<>]*)/g;
   for (const { 0: opening, 1: tag, 2: attrs, index } of text.matchAll(tags)) {
     if ((tag === "div" || tag === "section") && (!js || !route || !/(?:\breturn|=>)\s*\(?\s*$/.test(text.slice(0, index)))) continue;
     if (tag === "Page" && /\barchetype\s*=\s*(?:\{\s*)?["'](?:auth|centered|container)["']/.test(attrs)) continue;
