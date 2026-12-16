@@ -27,7 +27,7 @@ export const List: Story = {
   render: () => (
     <div className="w-[560px] space-y-3 px-4">
       <SectionLabel count={2}>Links</SectionLabel>
-      <ul className="divide-y divide-border-subtle">
+      <ul className="grid gap-1">
         {[
           { slug: "gh", url: "https://github.com", meta: "12 hits · 2h ago" },
           {
@@ -122,7 +122,7 @@ export const DenseDataList: Story = {
   render: () => (
     <div className="w-[600px] space-y-2">
       <SectionLabel count={issues.length}>Issues</SectionLabel>
-      <DataList>
+      <DataList divided>
         {issues.map((i) => (
           <DataListItem key={i.id}>
             <ListRow className="sm:grid-cols-[auto_minmax(0,1fr)_auto]">
