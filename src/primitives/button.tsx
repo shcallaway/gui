@@ -11,7 +11,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-[inset_0_1px_0_0_rgb(255_255_255/0.12)] hover:bg-primary/90",
+          "bg-primary text-primary-foreground shadow-[inset_0_1px_0_0_rgb(255_255_255/0.12)] hover:bg-primary-hover",
         secondary:
           "border border-border bg-secondary text-secondary-foreground hover:bg-accent",
         outline:
@@ -21,7 +21,7 @@ const buttonVariants = cva(
         // Destructive actions stay quiet until the pointer commits to them.
         "ghost-destructive": "text-muted-foreground hover:text-destructive",
         destructive:
-          "bg-destructive-solid text-destructive-foreground hover:bg-destructive-solid/90",
+          "bg-destructive-solid text-destructive-foreground hover:bg-destructive-solid-hover",
         link: "text-[color-mix(in_oklab,var(--primary)_85%,var(--foreground))] underline-offset-4 hover:underline",
       },
       size: {

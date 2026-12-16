@@ -72,6 +72,8 @@
   /* Single restrained accent: Linear-style indigo. */
   --primary: #5e6ad2;
   --primary-foreground: #ffffff;
+  /* Opaque hover fill: darker than --primary so white text gains contrast (>= 5.3:1). */
+  --primary-hover: color-mix(in oklab, var(--primary) 90%, black);
   --secondary: oklch(0.15 0.005 265 / 0.05);
   --secondary-foreground: #1c1d21;
   --muted: oklch(0.15 0.005 265 / 0.045);
@@ -82,6 +84,7 @@
   --destructive-foreground: #ffffff;
   /* Fill for solid destructive buttons (white text stays >= 4.5:1). */
   --destructive-solid: var(--destructive);
+  --destructive-solid-hover: color-mix(in oklab, var(--destructive-solid) 90%, black);
   --success: #1f8a3a;
   --success-foreground: #ffffff;
   --warning: #b26b00;
@@ -118,6 +121,7 @@
   --popover-foreground: #f7f8f8;
   --primary: #5e6ad2;
   --primary-foreground: #ffffff;
+  --primary-hover: color-mix(in oklab, var(--primary) 90%, black);
   --secondary: oklch(1 0 0 / 0.06);
   --secondary-foreground: #e2e4e7;
   --muted: oklch(1 0 0 / 0.04);
@@ -127,6 +131,7 @@
   --destructive: #eb5757;
   --destructive-foreground: #ffffff;
   --destructive-solid: color-mix(in oklab, #eb5757 85%, black);
+  --destructive-solid-hover: color-mix(in oklab, var(--destructive-solid) 90%, black);
   --success: #4cb782;
   --success-foreground: #08090a;
   --warning: #f2c94c;
@@ -221,6 +226,7 @@
   --border-default: var(--border);
   --border-control: var(--input);
   --action-primary: var(--primary);
+  --action-primary-hover: var(--primary-hover);
   --text-on-action: var(--primary-foreground);
   --status-success: var(--success);
   --status-success-foreground: var(--success-foreground);
@@ -243,6 +249,7 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -252,6 +259,7 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-destructive-solid: var(--destructive-solid);
+  --color-destructive-solid-hover: var(--destructive-solid-hover);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);

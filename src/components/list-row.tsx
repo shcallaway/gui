@@ -21,20 +21,28 @@ const listRowVariants = cva(
   },
 );
 
-/** Bordered, divided responsive collection for house ListRow content. */
-const DataList = React.forwardRef<HTMLUListElement, React.ComponentProps<"ul">>(
-  ({ className, ...props }, ref) => (
-    <ul
-      ref={ref}
-      data-slot="data-list"
-      className={cn(
-        "min-w-0 divide-y divide-border-subtle overflow-hidden rounded-lg border border-border bg-card [&>li>.group]:rounded-none",
-        className,
-      )}
-      {...props}
-    />
-  ),
-);
+/**
+ * One outlined group of house ListRows. Rows are separated by space and a
+ * hover tint, not rules; `divided` opts a dense list back into row rules.
+ */
+const DataList = React.forwardRef<
+  HTMLUListElement,
+  React.ComponentProps<"ul"> & { divided?: boolean }
+>(({ className, divided = false, ...props }, ref) => (
+  <ul
+    ref={ref}
+    data-slot="data-list"
+    data-divided={divided || undefined}
+    className={cn(
+      "min-w-0 overflow-hidden rounded-lg border border-border bg-card",
+      divided
+        ? "divide-y divide-border-subtle [&>li>.group]:rounded-none"
+        : "flex flex-col gap-0.5 p-1 [&>li>.group]:px-3",
+      className,
+    )}
+    {...props}
+  />
+));
 DataList.displayName = "DataList";
 
 const DataListItem = React.forwardRef<

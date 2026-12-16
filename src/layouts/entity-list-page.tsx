@@ -40,7 +40,7 @@ const EntityListPage = React.forwardRef<HTMLElement, EntityListPageProps>(
       noResultsState,
       onClearFilters,
       pagination,
-      layout = "canvas",
+      layout = "default",
       children,
       ...props
     },

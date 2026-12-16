@@ -102,7 +102,7 @@ const DropdownMenuLabel = React.forwardRef<
   <DropdownMenuPrimitive.Label
     ref={ref}
     className={cn(
-      "min-w-0 px-2.5 py-1.5 text-2xs font-medium uppercase tracking-[0.09em] text-faint [overflow-wrap:anywhere]",
+      "min-w-0 px-2.5 py-1.5 text-xs font-medium text-faint [overflow-wrap:anywhere]",
       className,
     )}
     {...props}

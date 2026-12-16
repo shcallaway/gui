@@ -21,7 +21,7 @@ const SectionLabel = React.forwardRef<
     <Comp
       ref={ref as React.Ref<HTMLHeadingElement & HTMLDivElement>}
       className={cn(
-        "flex min-w-0 flex-wrap items-baseline gap-2 text-2xs font-medium uppercase leading-4 tracking-[0.08em] text-muted-foreground",
+        "flex min-w-0 flex-wrap items-baseline gap-2 text-xs font-medium leading-4 text-muted-foreground",
         className,
       )}
       {...props}

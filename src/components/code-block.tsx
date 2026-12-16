@@ -25,12 +25,12 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
         ref={ref}
         data-slot="code-block"
         className={cn(
-          "overflow-hidden rounded-lg border border-border bg-muted/40",
+          "overflow-hidden rounded-lg bg-muted",
           className,
         )}
         {...props}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-border px-3 py-2">
+        <div className="flex items-center justify-between gap-3 px-3 pt-2">
           <span className="min-w-0 truncate text-xs font-medium text-muted-foreground">
             {label ?? "Code"}
           </span>

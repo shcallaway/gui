@@ -21,7 +21,7 @@ const DisclosureTrigger = React.forwardRef<
   <summary
     ref={ref}
     className={cn(
-      "relative flex min-w-0 cursor-pointer list-none items-center gap-2 touch:tap-target text-2xs font-medium uppercase tracking-[0.09em] text-muted-foreground transition-colors [overflow-wrap:anywhere] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden",
+      "relative flex min-w-0 cursor-pointer list-none items-center gap-2 touch:tap-target text-ui font-medium text-muted-foreground transition-colors [overflow-wrap:anywhere] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden",
       className,
     )}
     {...props}

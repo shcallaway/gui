@@ -59,7 +59,7 @@ const AppSidebarLabel = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "px-2.5 pb-1.5 text-2xs font-medium uppercase leading-4 tracking-[0.08em] text-muted-foreground",
+      "px-2.5 pb-1.5 text-xs font-medium leading-4 text-muted-foreground",
       className,
     )}
     {...props}
