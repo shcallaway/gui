@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { useIsTopLevelRoute } from "../lib/app-route";
 import { Page, type PageProps } from "./page";
 import { PageState, type PageStateProps } from "./page-state";
 import { PageTop, type PageTopProps } from "./page-top";
@@ -30,7 +31,7 @@ interface AppPageProps
 const AppPage = React.forwardRef<HTMLElement, AppPageProps>(
   (
     {
-      breadcrumbs,
+      breadcrumbs: trail,
       linkAs,
       title,
       description,
@@ -47,6 +48,7 @@ const AppPage = React.forwardRef<HTMLElement, AppPageProps>(
     },
     ref,
   ) => {
+    const breadcrumbs = useIsTopLevelRoute() ? undefined : trail;
     const hasTop =
       breadcrumbs?.length ||
       title != null ||
@@ -76,7 +78,12 @@ const AppPage = React.forwardRef<HTMLElement, AppPageProps>(
             lead={lead}
           />
         ) : null}
-        <PageState status={status} error={error} onRetry={onRetry}>
+        <PageState
+          rhythm={rhythm ?? "compact"}
+          status={status}
+          error={error}
+          onRetry={onRetry}
+        >
           {children}
         </PageState>
       </Page>

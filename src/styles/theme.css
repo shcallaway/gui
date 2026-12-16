@@ -60,6 +60,7 @@
 }
 
 :root {
+  scrollbar-gutter: stable;
   /* Native controls (select popups, scrollbars, date pickers) follow the theme. */
   color-scheme: light;
   /* Light: cool off-white canvas, white surfaces, hairline borders. */
@@ -336,7 +337,7 @@
  * system fonts.
  */
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   /*
    * Type roles that sit between Tailwind's steps. Font size only (no paired
@@ -374,7 +375,26 @@
  * inverted selection, tabular numerals wherever data is set in mono,
  * pointer cursors on buttons, and quiet scrollbars.
  */
+/* Inter metrics, scaled against Arial to reduce reflow while Inter loads. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
+}
+
 @layer base {
+  @supports (scrollbar-gutter: stable) {
+    /* Radix (react-remove-scroll-bar) still locks scrolling. The root gutter
+       already reserves the space, so don't compensate for it again on body. */
+    body[data-scroll-locked] {
+      margin-right: 0 !important;
+      --removed-body-scroll-bar-size: 0px !important;
+    }
+  }
+
   body {
     background-color: var(--background);
     color: var(--foreground);
