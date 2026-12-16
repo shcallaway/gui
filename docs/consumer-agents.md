@@ -41,3 +41,5 @@ For projects using `@shcallaway/gui` (design system, Storybook at https://gui.sh
 - Import `@shcallaway/gui/theme.css` once in each React frontend’s global stylesheet. `/html` renderers inline it. Never set `scrollbar-gutter` or document (`html`/`body`) overflow; scroll specific subregions instead.
 - A top-level nav destination has no breadcrumbs; child/detail routes can have a linked trail. `AppFrame nav` matches exact in-app pathnames, not active parent tabs. Pass `currentPath` for SSR or an in-memory/hash router; regular browser routing uses the document pathname.
 - Keep one `AppPage` (or a template built on it) and a stable title while data loads. Pass `status` on every render, including `ready`; GUI swaps only the body and reserves its minimum height. Reserve larger data-specific placeholders where their size is known.
+- Use GUI page width presets to align to the header brand. Do not center a capped route root with `mx-auto` and `max-w-*`. Use `AuthScreen` for centered sign-in.
+- On a page with things waiting for the user, those come first; logs/history are capped and link out to a full view.

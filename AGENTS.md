@@ -14,6 +14,7 @@
 3. A new thing goes in the layer that matches its job (`Where a new thing goes` in `introduction.mdx`), with a story for rest, empty, error, long text, 390px, light and dark.
 
 ## Rules
+- On a page with things waiting for the user, those come first; logs/history are capped and link out to a full view.
 - Tokens only. No hex/rgb/oklch, Tailwind palette classes, `text-[Npx]`, `duration-[..]`, `dark:` utilities, or text under 11px in `src/` (outside `styles/` and `foundations/`). Add the token first.
 - Non-breaking inside a major: never remove or rename an export or prop. Deprecate with JSDoc `@deprecated` + `deprecated.ts` notice; removal only in the next major, with `scripts/codemod.mjs` updated for any one-to-one rename.
 - Light and dark both work (no class = OS preference).

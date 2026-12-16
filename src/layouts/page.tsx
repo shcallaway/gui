@@ -17,13 +17,13 @@ type PageArchetype =
 const pageSizeClasses: Record<PageSize, string> = {
   compact: "max-w-3xl",
   standard: "max-w-4xl",
-  wide: "max-w-[1200px]",
+  wide: "max-w-(--gui-frame-width)",
   fluid: "max-w-[1400px]",
 };
 
 const pageLayoutClasses: Record<PageLayout, string> = {
   default: "max-w-[960px]",
-  canvas: "max-w-[1200px]",
+  canvas: "max-w-(--gui-frame-width)",
   reading: "max-w-3xl",
   full: "max-w-none",
 };

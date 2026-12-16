@@ -241,6 +241,25 @@ function ruleArchetype(file, rel, text, ext) {
   if (/\beyebrow\b/.test(text) && !/<MarketingPage\b/.test(text)) hit("E7", "eyebrow outside MarketingPage", file, "eyebrow");
 }
 
+// Match literal class strings on page landmarks/templates and raw route roots.
+// Do not scan arbitrary descendants: centered dialogs, cards and illustrations are valid.
+function rulePageAlignment(file, text, ext) {
+  const js = ext === ".tsx" || ext === ".jsx";
+  if (!js && ext !== ".html") return;
+  const route = file.split("/").slice(0, -1).some((part) => ROUTE_DIRS.has(part)) || /(?:^|\/)app\/(?:.*\/)?page\.[jt]sx$/.test(file);
+  const tags = /<(main|Page|AppPage|DocsPage|MarketingPage|EntityListPage|ReportPage|DetailPage|div|section)\b([^<>]*)>/g;
+  for (const { 0: opening, 1: tag, 2: attrs, index } of text.matchAll(tags)) {
+    if ((tag === "div" || tag === "section") && (!js || !route || !/(?:\breturn|=>)\s*\(?\s*$/.test(text.slice(0, index)))) continue;
+    if (tag === "Page" && /\barchetype\s*=\s*(?:\{\s*)?["'](?:auth|centered|container)["']/.test(attrs)) continue;
+    const classes = /\sclass(?:Name)?\s*=\s*(?:\{\s*(?:cn|clsx|twMerge)\(\s*|\{\s*)?(["'`])([\s\S]*?)\1/.exec(attrs)?.[2];
+    if (!classes) continue;
+    const utilities = classes.split(/\s+/).map((part) => part.split(/:(?![^\[]*\])/).at(-1));
+    if (utilities.some((part) => /^!?mx-auto!?$/.test(part)) && utilities.some((part) => /^!?max-w-(?!none!?$)/.test(part))) {
+      hit("E11", "page root sets a centered width; use a GUI page layout", file, opening.trim().split("\n")[0]);
+    }
+  }
+}
+
 // Static checks intentionally cover literal routes and JSX, not dynamic router
 // configuration. Runtime exact-match suppression handles the latter.
 function ruleNavBreadcrumbs(sources) {
@@ -549,6 +568,7 @@ const RULES = {
   E8: "breadcrumbs on top-level navigation routes",
   E9: "overrides of the document scroll contract",
   E10: "missing GUI base stylesheet",
+  E11: "page roots with centered width caps",
   V1: "golden screens without a committed screenshot baseline",
   A1: "agent instructions missing or outdated",
 };
@@ -563,7 +583,7 @@ async function runReport() {
   const rootPkg = existsSync(join(targetDir, "package.json")) ? readJson(join(targetDir, "package.json")) : {};
   const selfMode = rootPkg.name === "@shcallaway/gui";
   const wanted = (option("rules", "") || Object.keys(RULES).join(",")).split(",").map((s) => s.trim().toUpperCase());
-  const on = (id) => wanted.includes(id) && (!["E4", "V1"].includes(id) || selfMode) && (!["E6", "E7", "E2", "E8", "E9", "E10"].includes(id) || !selfMode);
+  const on = (id) => wanted.includes(id) && (!["E4", "V1"].includes(id) || selfMode) && (!["E6", "E7", "E2", "E8", "E9", "E10", "E11"].includes(id) || !selfMode);
   for (const id of Object.keys(RULES)) if (on(id)) rule(id, RULES[id]);
 
   const surface = selfMode ? null : guiSurface();
@@ -583,6 +603,7 @@ async function runReport() {
     const raw = readFileSync(path, "utf8");
     const text = stripComments(raw, ext);
     if (on("E8") || on("E10")) sources.push([rel, text]);
+    if (on("E11")) rulePageAlignment(rel, text, ext);
     if (on("E9")) ruleRootScroll(rel, text, ext);
     if (on("E1")) ruleLiterals(rel, text, ext);
     if (on("E3")) ruleTheme(rel, text, ext, surface, selfMode);
