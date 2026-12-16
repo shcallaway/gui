@@ -58,18 +58,18 @@ const AppHeader = React.forwardRef<
               width === "full" && "max-w-none",
             )}
           >
+            {brand}
             {mobileNav ? (
               <button
                 type="button"
                 aria-label="Open navigation"
                 aria-expanded={mobileOpen}
-                className="relative -ml-2 flex size-8 touch:size-10 touch:tap-target items-center justify-center rounded-md text-muted-foreground transition-colors duration-fast hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+                className="relative flex size-8 touch:size-10 touch:tap-target items-center justify-center rounded-md text-muted-foreground transition-colors duration-fast hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
                 onClick={() => setMobileOpen(true)}
               >
                 <Menu aria-hidden="true" className="size-4" />
               </button>
             ) : null}
-            {brand}
             {children ? (
               <nav
                 aria-label={navLabel}

@@ -13,7 +13,7 @@ const AppFooter = React.forwardRef<
     ref={ref}
     data-layout={layout}
     className={cn(
-      "mx-auto w-full px-4 py-8 text-xs text-muted-foreground sm:px-6",
+      "gui-page-aligned px-4 py-8 text-xs text-muted-foreground sm:px-6",
       size ? pageSizeClasses[size] : pageLayoutClasses[layout],
       className,
     )}

@@ -17,13 +17,13 @@ type PageArchetype =
 const pageSizeClasses: Record<PageSize, string> = {
   compact: "max-w-3xl",
   standard: "max-w-4xl",
-  wide: "max-w-[1200px]",
+  wide: "max-w-(--gui-frame-width)",
   fluid: "max-w-[1400px]",
 };
 
 const pageLayoutClasses: Record<PageLayout, string> = {
   default: "max-w-[960px]",
-  canvas: "max-w-[1200px]",
+  canvas: "max-w-(--gui-frame-width)",
   reading: "max-w-3xl",
   full: "max-w-none",
 };
@@ -31,12 +31,12 @@ const pageLayoutClasses: Record<PageLayout, string> = {
 const pageVariants = cva("", {
   variants: {
     archetype: {
-      page: "mx-auto w-full px-4 py-6 sm:px-6 sm:py-8",
-      app: "mx-auto w-full px-4 py-6 sm:px-6 sm:py-8",
-      marketing: "mx-auto w-full px-4 py-10 sm:px-6 sm:py-16",
+      page: "gui-page-aligned px-4 py-6 sm:px-6 sm:py-8",
+      app: "gui-page-aligned px-4 py-6 sm:px-6 sm:py-8",
+      marketing: "gui-page-aligned px-4 py-10 sm:px-6 sm:py-16",
       centered: "mx-auto w-full px-4 py-16 sm:py-24",
       auth: "flex min-h-dvh items-center justify-center bg-background px-4 py-12",
-      container: "mx-auto w-full max-w-[1200px]",
+      container: "mx-auto w-full max-w-(--gui-frame-width)",
     },
     // The resolved max width; never a prop, see `Page` for what feeds it.
     measure: {
@@ -55,7 +55,7 @@ type PageMeasure = NonNullable<Parameters<typeof pageVariants>[0]>["measure"];
 interface PageProps extends React.ComponentProps<"main"> {
   /**
    * Which page template to render.
-   * - `page` (default): centred, padded route container, width from `size`.
+   * - `page` (default): left-aligned, padded route container, width from `size`.
    * - `app`: the application route container, width from `layout`.
    * - `marketing`: roomier editorial padding, width from `layout` or `size`.
    * - `centered`: narrow column for sign-in and focused tasks, from `width`.

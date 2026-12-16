@@ -24,16 +24,14 @@ p{margin:0}
 .gui-page{display:flex;min-height:100dvh;flex-direction:column}
 .gui-topbar{position:sticky;top:0;z-index:10;background:color-mix(in oklab,var(--background) 86%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--border-subtle)}
 .gui-topbar-in{display:flex;height:3rem;max-width:72rem;align-items:center;justify-content:space-between;gap:1rem;margin:0 auto;padding:0 1rem}
-.gui-topbar-in[data-width=narrow]{max-width:48rem}
 .gui-brand{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--foreground);font-size:.9375rem;font-weight:600;letter-spacing:-.01em;text-decoration:none}
 .gui-nav{display:flex;flex-shrink:0;gap:1rem;font-size:.8125rem}
 .gui-nav a{color:var(--muted-foreground);text-decoration:none;transition:color var(--duration-fast) var(--ease-standard)}
 .gui-nav a:hover,.gui-nav a[aria-current]{color:var(--foreground)}
 .gui-main{width:100%;max-width:72rem;flex:1;margin:0 auto;padding:2rem 1rem 4rem}
-.gui-main[data-width=narrow]{max-width:48rem}
+.gui-main[data-width=narrow]{width:calc(100% - max(0px, (100% - 72rem)/2));max-width:48rem;margin-inline:max(0px, (100% - 72rem)/2) 0}
 .gui-center{display:flex;flex:1;align-items:center;justify-content:center;padding:2rem 1rem}
 .gui-footer{width:100%;max-width:72rem;margin:0 auto;padding:1.5rem 1rem 2rem;color:var(--muted-foreground);font-size:.8125rem;line-height:1.25rem}
-.gui-footer[data-width=narrow]{max-width:48rem}
 .gui-footer nav{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin-top:.25rem}
 .gui-footer a{color:inherit;text-underline-offset:3px}
 .gui-footer a:hover{color:var(--foreground)}

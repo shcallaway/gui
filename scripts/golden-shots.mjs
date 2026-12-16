@@ -80,6 +80,26 @@ const positions = new Map();
 const stableShort = "golden-stable-short--default";
 const stableLong = "golden-stable-long--default";
 
+const alignedReading = "golden-aligned-reading--default";
+const alignedCanvas = "golden-aligned-canvas--default";
+
+async function checkPageAlignment(page, job) {
+  const layout = await page.evaluate(() => {
+    const rect = (selector) => document.querySelector(selector).getBoundingClientRect();
+    const body = rect('[data-slot="page-body"]');
+    return {
+      brand: rect('[data-slot="app-frame"] > header > div > :first-child').left,
+      title: rect('main h1').left,
+      content: body.left,
+      contentWidth: body.width,
+    };
+  });
+  if (layout.brand !== layout.title || layout.title !== layout.content) {
+    throw new Error(`Brand, title and content are not aligned: ${JSON.stringify(layout)}`);
+  }
+  positions.set(job.key, layout);
+}
+
 async function geometry(page) {
   return page.evaluate(() => ({
     header: document.querySelector('[data-slot="app-frame"] > header > div').getBoundingClientRect().x,
@@ -139,6 +159,7 @@ async function render(job) {
     await page.waitForTimeout(600);
     const screenshot = await page.screenshot({ fullPage: true, type: "png" });
     if (job.id === stableShort || job.id === stableLong) await checkStablePage(page, job);
+    if (job.id === alignedReading || job.id === alignedCanvas) await checkPageAlignment(page, job);
     return screenshot;
   } finally {
     await context.close();
@@ -190,6 +211,15 @@ for (const job of jobs.filter((job) => job.id === stableShort)) {
   const long = positions.get(longKey);
   if (short && long && !positionsMatch(short, long)) {
     results.push({ ...job, status: "render-failed", note: `Short and long page frames differ: ${JSON.stringify({ short, long })}` });
+  }
+}
+for (const job of jobs.filter((job) => job.id === alignedReading)) {
+  const reading = positions.get(job.key);
+  const canvas = positions.get(job.key.replace(alignedReading, alignedCanvas));
+  if (!reading || !canvas) continue;
+  const widthsMatch = job.vp.width < 768 ? reading.contentWidth === canvas.contentWidth : reading.contentWidth < canvas.contentWidth;
+  if (reading.brand !== canvas.brand || !widthsMatch) {
+    results.push({ ...job, status: "render-failed", note: `Reading and canvas frame mismatch: ${JSON.stringify({ reading, canvas })}` });
   }
 }
 writeFileSync(join(reportDir, "layout.json"), `${JSON.stringify(Object.fromEntries(positions), null, 2)}\n`);

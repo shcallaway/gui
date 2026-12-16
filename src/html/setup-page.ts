@@ -123,7 +123,7 @@ export function renderSetupPage(options: SetupPageOptions): string {
         .join("")}</dl></section>`
     : "";
 
-  const page = `<div class="gui-page">${renderTopbar(options, "narrow")}<main class="gui-main" data-width="narrow"><header class="gui-head"><div class="gui-head-row"><h1>${escapeHtml(options.title)}</h1>${status}</div>${options.description ? `<p>${renderInline(options.description)}</p>` : ""}${renderActions(options.actions)}</header><div class="gui-stack">${endpoint}${connections}${guide}${trouble}</div></main>${renderFooter(options, "narrow")}</div>`;
+  const page = `<div class="gui-page">${renderTopbar(options)}<main class="gui-main" data-width="narrow"><header class="gui-head"><div class="gui-head-row"><h1>${escapeHtml(options.title)}</h1>${status}</div>${options.description ? `<p>${renderInline(options.description)}</p>` : ""}${renderActions(options.actions)}</header><div class="gui-stack">${endpoint}${connections}${guide}${trouble}</div></main>${renderFooter(options)}</div>`;
 
   return renderDocument(options, {
     body: page,
