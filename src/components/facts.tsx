@@ -13,15 +13,20 @@ interface FactsProps extends Omit<React.ComponentProps<"dl">, "children"> {
 }
 
 /**
- * A definition list of one thing's attributes: the properties sidebar of a
- * detail page. Label small and muted, value in the body size.
+ * A definition list of one thing's attributes. Label small and muted, value
+ * in the body size. It lays out in as many 13rem columns as its container
+ * holds: one column in a properties sidebar or on a phone, three or four
+ * across a page, so a wide page fills with facts instead of empty space.
  */
 const Facts = React.forwardRef<HTMLDListElement, FactsProps>(
   ({ className, items, ...props }, ref) => (
     <dl
       ref={ref}
       data-slot="facts"
-      className={cn("grid min-w-0 gap-3 text-ui", className)}
+      className={cn(
+        "grid min-w-0 grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-x-8 gap-y-3 text-ui",
+        className,
+      )}
       {...props}
     >
       {items.map((item, index) => (

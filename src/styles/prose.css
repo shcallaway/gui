@@ -8,6 +8,7 @@
  */
 .gui-prose {
   min-width: 0;
+  max-width: var(--gui-measure-reading, 42rem);
   color: var(--foreground);
   font-size: 0.9375rem;
   line-height: 1.7;

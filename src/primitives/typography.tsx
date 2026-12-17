@@ -26,7 +26,7 @@ const PageDescription = React.forwardRef<
   <p
     ref={ref}
     className={cn(
-      "min-w-0 text-muted-foreground [overflow-wrap:anywhere]",
+      "min-w-0 max-w-(--gui-measure-reading) text-muted-foreground [overflow-wrap:anywhere]",
       size === "xs" ? "text-xs" : "text-sm",
       className,
     )}
