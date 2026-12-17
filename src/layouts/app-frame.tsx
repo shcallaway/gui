@@ -4,6 +4,7 @@ import { Badge } from "../primitives/badge";
 import { AppHeader, AppHeaderLink } from "./app-header";
 import { AppRouteContext } from "../lib/app-route";
 import {
+  type AppFrameWidth,
   AppNav,
   AppShellFrame,
   AppSidebar,
@@ -63,8 +64,13 @@ interface AppFrameProps extends Omit<React.ComponentProps<"div">, "title"> {
   account?: React.ReactNode;
   sidebar?: React.ReactNode;
   navLabel?: string;
-  /** `full` lifts the 1200px cap on the header and content, for wide data pages. */
-  width?: "default" | "full";
+  /**
+   * The app's one frame width, chosen once: the header and every page share
+   * it, so pages cannot pick a width of their own. `tool` (960px, default)
+   * for forms, queues, settings, docs and reading; `data` (1200px) for apps
+   * whose main pages are tables or image grids.
+   */
+  frame?: AppFrameWidth;
 }
 
 function toGroups(nav: AppNavEntry[]): AppNavGroup[] {
@@ -202,7 +208,7 @@ const AppFrame = React.forwardRef<HTMLDivElement, AppFrameProps>(
       account,
       sidebar: sidebarProp,
       navLabel,
-      width,
+      frame = "tool",
       className,
       children,
       ...props
@@ -245,13 +251,12 @@ const AppFrame = React.forwardRef<HTMLDivElement, AppFrameProps>(
             navLabel={navLabel}
             mobileNav={mobileNav}
             mobileNavTitle={mobileNavTitle}
-            width={width}
           >
             {navigation}
           </AppHeader>
         }
         sidebar={sidebar}
-        width={width}
+        frame={frame}
         {...props}
       >
         <AppRouteContext.Provider

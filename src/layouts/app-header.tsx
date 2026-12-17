@@ -4,14 +4,72 @@ import { cva } from "class-variance-authority";
 import { Menu } from "lucide-react";
 
 import { cn } from "../lib/utils";
-import { Button } from "../primitives/button";
+import { Avatar } from "../primitives/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "../primitives/dropdown-menu";
 import { Page } from "./page";
 import { Sheet, SheetClose } from "../primitives/sheet";
 
+const useIsoLayoutEffect =
+  typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
+
 /**
- * The house app shell: a sticky full-width top bar with a hairline border
- * and a translucent blur, content constrained to a centered container.
- * Brand on the left, optional nav links beside it, account/actions right.
+ * Whether the nav fits on one row beside the brand and the account. The
+ * header never wraps: when the links do not fit, they move into the sheet.
+ * `null` until measured, so server HTML uses the breakpoint fallback.
+ */
+function useNavFits(
+  row: React.RefObject<HTMLElement | null>,
+  nav: React.RefObject<HTMLElement | null>,
+  enabled: boolean,
+) {
+  const [fits, setFits] = React.useState<boolean | null>(null);
+  useIsoLayoutEffect(() => {
+    const rowEl = row.current;
+    const navEl = nav.current;
+    if (!enabled || !rowEl || !navEl) return;
+    const measure = () => {
+      const style = getComputedStyle(rowEl);
+      const gap = Number.parseFloat(style.columnGap) || 0;
+      const padding =
+        (Number.parseFloat(style.paddingLeft) || 0) +
+        (Number.parseFloat(style.paddingRight) || 0);
+      let others = 0;
+      let count = 0;
+      for (const child of Array.from(rowEl.children) as HTMLElement[]) {
+        if (child === navEl || child.dataset.slot === "app-header-menu") {
+          continue;
+        }
+        if (getComputedStyle(child).position === "absolute") continue;
+        others += child.getBoundingClientRect().width;
+        count += 1;
+      }
+      const available = rowEl.clientWidth - padding - others - gap * count;
+      setFits(navEl.scrollWidth <= available);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(rowEl);
+    observer.observe(navEl);
+    return () => observer.disconnect();
+  }, [enabled]);
+  return fits;
+}
+
+/**
+ * The house app bar: sticky, translucent, one row at every width. Brand on
+ * the left, nav links beside it, account on the right. Its width is the app's
+ * frame (`--gui-frame-width`, set by `AppFrame frame`), the same value every
+ * page reads, so the brand and the page title share one left edge and the
+ * account shares the page's right edge. When the links do not fit beside the
+ * brand and the account, they move into the menu sheet (a fit check, not a
+ * breakpoint), so adding a tab can never wrap the bar.
  */
 const AppHeader = React.forwardRef<
   HTMLElement,
@@ -22,8 +80,6 @@ const AppHeader = React.forwardRef<
     navLabel?: string;
     mobileNav?: React.ReactNode;
     mobileNavTitle?: React.ReactNode;
-    /** `full` lifts the 1200px cap on the bar's content. */
-    width?: "default" | "full";
   }
 >(
   (
@@ -34,17 +90,24 @@ const AppHeader = React.forwardRef<
       navLabel = "Primary",
       mobileNav,
       mobileNavTitle,
-      width,
       children,
       ...props
     },
     ref,
   ) => {
     const [mobileOpen, setMobileOpen] = React.useState(false);
+    const rowRef = React.useRef<HTMLDivElement>(null);
+    const navRef = React.useRef<HTMLElement>(null);
+    const collapsible = Boolean(mobileNav && children);
+    const fits = useNavFits(rowRef, navRef, collapsible);
+    // Before the first measurement (server HTML), fall back to the breakpoint.
+    const collapsed = collapsible ? (fits === null ? undefined : !fits) : false;
+    const showMenu = mobileNav ? (collapsed === undefined ? "fallback" : collapsed || !children) : false;
     return (
       <>
         <header
           ref={ref}
+          data-slot="app-header"
           className={cn(
             "sticky top-0 z-20 border-b border-border-subtle bg-background/85 backdrop-blur-md backdrop-saturate-150",
             className,
@@ -52,19 +115,25 @@ const AppHeader = React.forwardRef<
           {...props}
         >
           <Page
+            ref={rowRef}
             archetype="container"
-            className={cn(
-              "flex min-h-12 flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2 sm:px-6",
-              width === "full" && "max-w-none",
-            )}
+            className="relative flex h-12 touch:h-14 flex-nowrap items-center gap-3 px-4 sm:px-6"
           >
-            {brand}
-            {mobileNav ? (
+            {brand ? (
+              <div data-slot="app-header-brand" className="flex min-w-0 shrink items-center">
+                {brand}
+              </div>
+            ) : null}
+            {showMenu ? (
               <button
                 type="button"
+                data-slot="app-header-menu"
                 aria-label="Open navigation"
                 aria-expanded={mobileOpen}
-                className="relative flex size-8 touch:size-10 touch:tap-target items-center justify-center rounded-md text-muted-foreground transition-colors duration-fast hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+                className={cn(
+                  "relative flex size-8 shrink-0 touch:size-10 touch:tap-target items-center justify-center rounded-md text-muted-foreground transition-colors duration-fast hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  showMenu === "fallback" && "lg:hidden",
+                )}
                 onClick={() => setMobileOpen(true)}
               >
                 <Menu aria-hidden="true" className="size-4" />
@@ -72,17 +141,27 @@ const AppHeader = React.forwardRef<
             ) : null}
             {children ? (
               <nav
+                ref={navRef}
                 aria-label={navLabel}
+                aria-hidden={collapsed === true ? true : undefined}
                 className={cn(
-                  "order-3 flex w-full items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:order-none sm:w-auto",
-                  mobileNav && "hidden lg:flex",
+                  "flex items-center gap-0.5",
+                  collapsible
+                    ? "w-max shrink-0"
+                    : "min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+                  collapsed === true &&
+                    "pointer-events-none invisible absolute left-0 top-0",
+                  collapsed === undefined && "max-lg:invisible max-lg:absolute",
                 )}
               >
                 {children}
               </nav>
             ) : null}
             {right ? (
-              <div className="ml-auto flex min-w-0 items-center gap-2 sm:gap-4">
+              <div
+                data-slot="app-header-account"
+                className="ml-auto flex shrink-0 items-center gap-2"
+              >
                 {right}
               </div>
             ) : null}
@@ -218,18 +297,29 @@ const AppHeaderLink = React.forwardRef<
 );
 AppHeaderLink.displayName = "AppHeaderLink";
 
-interface AppAccountMenuProps extends React.ComponentProps<"div"> {
+interface AppAccountMenuProps
+  extends Omit<React.ComponentProps<"button">, "children"> {
+  /** Who is signed in, usually the email. Shown inside the menu, never in the bar. */
   label?: React.ReactNode;
+  /** Plain-text name for the avatar initials when `label` is not a string. */
+  name?: string;
   signOutLabel?: React.ReactNode;
   onSignOut?: () => void;
   loading?: boolean;
+  /** Extra menu items (DropdownMenuItem) above Sign out. */
+  children?: React.ReactNode;
 }
 
-/** Standard account treatment for the right side of an AppHeader. */
-const AppAccountMenu = React.forwardRef<HTMLDivElement, AppAccountMenuProps>(
+/**
+ * The account control for the right side of an AppHeader: one fixed-size
+ * avatar button that opens a menu holding the email and Sign out. Its width
+ * does not depend on the email, so the bar never wraps however long it is.
+ */
+const AppAccountMenu = React.forwardRef<HTMLButtonElement, AppAccountMenuProps>(
   (
     {
       label,
+      name,
       signOutLabel = "Sign out",
       onSignOut,
       loading = false,
@@ -238,32 +328,48 @@ const AppAccountMenu = React.forwardRef<HTMLDivElement, AppAccountMenuProps>(
       ...props
     },
     ref,
-  ) => (
-    <div
-      ref={ref}
-      className={cn(
-        "flex min-w-0 items-center gap-2 text-ui text-muted-foreground sm:gap-3",
-        className,
-      )}
-      {...props}
-    >
-      {children}
-      {label ? (
-        <span className="hidden max-w-40 truncate xl:inline">{label}</span>
-      ) : null}
-      {onSignOut ? (
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          loading={loading}
-          onClick={onSignOut}
-        >
-          {signOutLabel}
-        </Button>
-      ) : null}
-    </div>
-  ),
+  ) => {
+    const initialsFrom =
+      name ?? (typeof label === "string" ? label : "Account");
+    return (
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button
+            ref={ref}
+            type="button"
+            data-slot="app-account-menu"
+            aria-label="Account"
+            className={cn(
+              "relative flex size-8 touch:size-10 touch:tap-target items-center justify-center rounded-full transition-colors duration-fast hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              className,
+            )}
+            {...props}
+          >
+            <Avatar name={initialsFrom.split("@")[0] ?? initialsFrom} size={24} />
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="min-w-56 max-w-72">
+          {label ? (
+            <DropdownMenuLabel className="truncate font-normal text-muted-foreground">
+              {label}
+            </DropdownMenuLabel>
+          ) : null}
+          {children}
+          {onSignOut ? (
+            <>
+              {label || children ? <DropdownMenuSeparator /> : null}
+              <DropdownMenuItem
+                disabled={loading}
+                onSelect={() => onSignOut()}
+              >
+                {signOutLabel}
+              </DropdownMenuItem>
+            </>
+          ) : null}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+  },
 );
 AppAccountMenu.displayName = "AppAccountMenu";
 

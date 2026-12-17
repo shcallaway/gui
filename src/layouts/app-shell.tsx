@@ -6,17 +6,24 @@ import { cva } from "class-variance-authority";
 import { cn } from "../lib/utils";
 import { Page } from "./page";
 
+/**
+ * The two frame widths. `tool` (960px) for forms, queues, settings and
+ * reading; `data` (1200px) for apps whose main pages are tables or grids.
+ */
+type AppFrameWidth = "tool" | "data";
+
 const AppShellFrame = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"div"> & {
     header: React.ReactNode;
     sidebar?: React.ReactNode;
-    /** `full` lifts the 1200px cap on the content region. */
-    width?: "default" | "full";
+    /** The app's one frame width, shared by the header and every page. */
+    frame?: AppFrameWidth;
   }
->(({ className, header, sidebar, width, children, ...props }, ref) => (
+>(({ className, header, sidebar, frame = "tool", children, ...props }, ref) => (
   <div
     ref={ref}
+    data-frame={frame}
     className={cn("flex min-h-dvh flex-col bg-background", className)}
     {...props}
   >
@@ -24,7 +31,7 @@ const AppShellFrame = React.forwardRef<
     <Page
       archetype="container"
       data-slot="app-content-frame"
-      className={cn("flex min-h-0 flex-1", width === "full" && "max-w-none")}
+      className="flex min-h-0 flex-1"
     >
       {sidebar ? (
         <aside className="hidden w-56 shrink-0 border-r border-border-subtle bg-sidebar lg:block">
@@ -146,6 +153,7 @@ const AppSidebarLink = React.forwardRef<
 );
 AppSidebarLink.displayName = "AppSidebarLink";
 
+export type { AppFrameWidth };
 export {
   AppNav,
   AppShellFrame,

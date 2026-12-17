@@ -261,10 +261,5 @@ export {
 } from "./layouts/marketing-page";
 export { Page, pageVariants } from "./layouts/page";
 export { PageStack, pageStackVariants } from "./layouts/page-stack";
-export type {
-  PageArchetype,
-  PageLayout,
-  PageProps,
-  PageSize,
-} from "./layouts/page";
+export type { PageArchetype, PageProps } from "./layouts/page";
 export type { PageRhythm } from "./layouts/page-stack";
