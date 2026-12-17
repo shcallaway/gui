@@ -118,7 +118,8 @@ function HeaderNav({
   isActive: (item: AppNavItem) => boolean;
 }) {
   return (
-    <AppNav>
+    // Always one row: the header decides by measuring whether it fits.
+    <AppNav className="flex-row flex-nowrap gap-0.5">
       {groups
         .flatMap((group) => group.items)
         .map((item, index) => (
