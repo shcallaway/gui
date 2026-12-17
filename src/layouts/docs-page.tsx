@@ -68,7 +68,6 @@ const DocsPage = React.forwardRef<HTMLElement, DocsPageProps>(
       <Page
         ref={ref}
         archetype="app"
-        layout="canvas"
         className={cn("sm:py-12", className)}
         {...props}
       >

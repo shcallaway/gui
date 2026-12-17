@@ -33,7 +33,7 @@ const body = (
 export const Default: Story = { args: { children: body } };
 
 export const AppArchetype: Story = {
-  args: { archetype: "app", layout: "canvas", children: body },
+  args: { archetype: "app", children: body },
 };
 
 export const MarketingArchetype: Story = {

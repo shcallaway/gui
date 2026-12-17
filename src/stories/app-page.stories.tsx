@@ -72,17 +72,16 @@ export const Empty: Story = {
   },
 };
 
-/** `layout="full"` lifts the width cap; pair it with `AppFrame width="full"`. */
-export const FullWidth: Story = {
+/** A data app: `frame="data"` (1200px) for the header and every page. */
+export const DataFrame: Story = {
   render: () => (
-    <AppFrame brand="Session Tracker" width="full">
+    <AppFrame brand="Session Tracker" frame="data">
       <AppPage
-        layout="full"
         title="Sessions"
         description="Every session this month."
       >
         <Card>
-          <CardBody>The body runs the full width of the window.</CardBody>
+          <CardBody>The body fills the 1200px frame, edge to edge with the header.</CardBody>
         </Card>
       </AppPage>
     </AppFrame>

@@ -40,7 +40,6 @@ const EntityListPage = React.forwardRef<HTMLElement, EntityListPageProps>(
       noResultsState,
       onClearFilters,
       pagination,
-      layout = "canvas",
       children,
       ...props
     },
@@ -71,7 +70,7 @@ const EntityListPage = React.forwardRef<HTMLElement, EntityListPageProps>(
       );
     }
     return (
-      <AppPage ref={ref} layout={layout} status={pageStatus} {...props}>
+      <AppPage ref={ref} status={pageStatus} {...props}>
         {/* The filter bar and the list are one region, so the page rhythm
             does not put a section gap between a search and what it searches. */}
         <div data-slot="entity-list" className="flex min-w-0 flex-col gap-4">

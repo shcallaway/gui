@@ -24,14 +24,13 @@ const DetailPage = React.forwardRef<HTMLElement, DetailPageProps>(
       facts,
       relatedTitle = "Related",
       related,
-      layout = "canvas",
       rhythm,
       children,
       ...props
     },
     ref,
   ) => (
-    <AppPage ref={ref} layout={layout} rhythm={rhythm ?? "default"} {...props}>
+    <AppPage ref={ref} rhythm={rhythm ?? "default"} {...props}>
       <div
         data-slot="detail-body"
         className={

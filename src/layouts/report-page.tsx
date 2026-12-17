@@ -19,13 +19,12 @@ interface ReportPageProps extends AppPageProps {
  * report is read top-down, so there is no sidebar of facts.
  */
 const ReportPage = React.forwardRef<HTMLElement, ReportPageProps>(
-  ({ window, stats, layout = "canvas", rhythm, children, ...props }, ref) => {
+  ({ window, stats, rhythm, children, ...props }, ref) => {
     // Numbers belong to a loaded report: while it loads or has failed, only the window shows.
     const showStats = !props.status || props.status === "ready";
     return (
       <AppPage
         ref={ref}
-        layout={layout}
         rhythm={rhythm ?? "default"}
         lead={
           window || (showStats && stats?.length) ? (

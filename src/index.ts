@@ -8,6 +8,7 @@ export {
   appSidebarLinkVariants,
   AppSidebarSection,
 } from "./layouts/app-shell";
+export type { AppFrameWidth } from "./layouts/app-shell";
 export { AppFrame } from "./layouts/app-frame";
 export type {
   AppFrameProps,
