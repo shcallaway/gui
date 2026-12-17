@@ -6,7 +6,7 @@ import { cva } from "class-variance-authority";
 import { cn } from "../lib/utils";
 
 const listRowVariants = cva(
-  "group grid min-h-8 min-w-0 gap-x-3 gap-y-1.5 rounded-md px-4 py-1.5 text-ui transition-colors duration-fast sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center",
+  "group grid min-h-8 min-w-0 gap-x-3 gap-y-1.5 rounded-md px-4 py-1.5 text-ui transition-colors duration-fast sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center has-[>[data-slot=list-row-trailing]]:grid-cols-[minmax(0,1fr)_auto] has-[>[data-slot=list-row-trailing]]:items-center",
   {
     variants: {
       interactive: { true: "hover:bg-muted", false: "" },
