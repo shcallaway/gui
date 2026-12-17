@@ -115,7 +115,8 @@ const AppHeader = React.forwardRef<
           ref={ref}
           data-slot="app-header"
           className={cn(
-            "sticky top-0 z-20 border-b border-border-subtle bg-background/85 backdrop-blur-md backdrop-saturate-150",
+            // clip-x: the hidden, measuring copy of the tabs never widens the page.
+            "sticky top-0 z-20 overflow-x-clip border-b border-border-subtle bg-background/85 backdrop-blur-md backdrop-saturate-150",
             className,
           )}
           {...props}
