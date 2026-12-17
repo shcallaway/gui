@@ -102,10 +102,12 @@ const AppHeader = React.forwardRef<
     const fits = useNavFits(rowRef, navRef, collapsible);
     // Before the first measurement (server HTML), fall back to the breakpoint.
     const collapsed = collapsible ? (fits === null ? undefined : !fits) : false;
+    // No header tabs (a sidebar app): the menu stands in for the sidebar
+    // below `lg`. With tabs: shown exactly when they do not fit.
     const showMenu = mobileNav
-      ? collapsed === undefined
+      ? !children || collapsed === undefined
         ? "fallback"
-        : collapsed || !children
+        : collapsed
       : false;
     return (
       <>

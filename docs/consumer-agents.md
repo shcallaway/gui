@@ -45,7 +45,7 @@ For projects using `@shcallaway/gui` (design system, Storybook at https://gui.sh
 
 ### Layout contract: the frame owns width
 
-- Choose the frame once per app: `<AppFrame frame="tool">` (960px, the default: forms, queues, settings, docs, reading) or `frame="data"` (1200px: apps whose main pages are tables or image grids). An app without `AppFrame` sets `data-frame` on `<html>`. The header, every page and the footer read the same width, so the brand, the page title and the content share one left edge and the account control shares the content's right edge.
+- Choose the frame once per app: `<AppFrame frame="tool">` (960px, the default: forms, queues, settings, docs, reading) or `frame="data"` (1200px: apps whose main pages are tables or image grids). An app without `AppFrame` sets `data-frame` on `<html>`. The header, every page and the footer read the same width, so the brand, the page title and the content share one left edge and the account control shares the content's right edge. With `navPlacement="sidebar"` the frame is sidebar + content: content keeps the app's width and the brand sits over the sidebar.
 - Pages have no width. Never pass `layout`, `size` or `width` to a page template, and never cap a route root with `mx-auto` + `max-w-*` (E11, E12). Components cap themselves: `Prose`, descriptions and `Field` stay at reading/form measure; lists, tables, code, `Facts` and grids fill the frame.
 - The header never wraps. Put the signed-in email in `AppAccountMenu` (it shows inside the menu); when the tabs do not fit beside the brand and the account, GUI moves them into the menu sheet.
 - Short pages stay top-aligned and short; never stretch or center a page vertically to fill a screen.

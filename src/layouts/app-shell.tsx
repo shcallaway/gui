@@ -24,6 +24,7 @@ const AppShellFrame = React.forwardRef<
   <div
     ref={ref}
     data-frame={frame}
+    data-sidebar={sidebar ? "" : undefined}
     className={cn("flex min-h-dvh flex-col bg-background", className)}
     {...props}
   >
@@ -34,7 +35,7 @@ const AppShellFrame = React.forwardRef<
       className="flex min-h-0 flex-1"
     >
       {sidebar ? (
-        <aside className="hidden w-56 shrink-0 border-r border-border-subtle bg-sidebar lg:block">
+        <aside className="hidden w-(--gui-sidebar-width) shrink-0 border-r border-border-subtle bg-sidebar lg:block">
           {sidebar}
         </aside>
       ) : null}
