@@ -50,6 +50,19 @@ export interface AlertProps
   tone?: Tone;
 }
 
+/**
+ * A message that needs attention now, before the rest of the page. Tones
+ * have one meaning each:
+ * - `warning`: something is wrong or about to go wrong, and the person can
+ *   fix it: always name the fix (an `AlertActions` button or a link).
+ * - `danger`: something failed and blocks the page.
+ * - `info`: a one-off fact the person has not seen yet.
+ * - `success`: rarely; the outcome of an action goes under its control
+ *   (`ActionMessage`) or in a `Toast`.
+ * Never an Alert: a normal or deliberately chosen state (a mode that is on,
+ * a connection that is up). That is a `StatusLine`. A cancelled prompt is not
+ * an error and shows nothing.
+ */
 const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
   (
     { announce = true, className, variant: variantProp, tone, ...props },

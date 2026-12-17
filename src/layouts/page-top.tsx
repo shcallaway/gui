@@ -25,9 +25,17 @@ interface PageTopProps extends Omit<React.ComponentProps<"header">, "title"> {
   linkAs?: React.ElementType;
   title?: React.ReactNode;
   description?: React.ReactNode;
-  /** The page's actions; sit beside the title from `sm` up. */
+  /**
+   * Buttons and menus that act on the whole page; beside the title from `sm`
+   * up. Only things you can press: a status, badge or mode indicator is not
+   * an action (gui-check E13), it goes in `meta`. Actions on one item sit on
+   * that item; actions on one section sit in its SectionHeader.
+   */
   actions?: React.ReactNode;
-  /** One plain-text line of metadata under the title (a status, an updated time). */
+  /**
+   * The page's status slot: one line under the title holding the page's
+   * state (a `StatusLine` or `Badge`), an updated time, an owner.
+   */
   meta?: React.ReactNode;
   /** A TabsList or nav that switches views of this same page. */
   tabs?: React.ReactNode;

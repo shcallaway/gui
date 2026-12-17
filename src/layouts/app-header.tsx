@@ -102,7 +102,11 @@ const AppHeader = React.forwardRef<
     const fits = useNavFits(rowRef, navRef, collapsible);
     // Before the first measurement (server HTML), fall back to the breakpoint.
     const collapsed = collapsible ? (fits === null ? undefined : !fits) : false;
-    const showMenu = mobileNav ? (collapsed === undefined ? "fallback" : collapsed || !children) : false;
+    const showMenu = mobileNav
+      ? collapsed === undefined
+        ? "fallback"
+        : collapsed || !children
+      : false;
     return (
       <>
         <header
@@ -120,7 +124,10 @@ const AppHeader = React.forwardRef<
             className="relative flex h-12 touch:h-14 flex-nowrap items-center gap-3 px-4 sm:px-6"
           >
             {brand ? (
-              <div data-slot="app-header-brand" className="flex min-w-0 shrink items-center">
+              <div
+                data-slot="app-header-brand"
+                className="flex min-w-0 shrink items-center"
+              >
                 {brand}
               </div>
             ) : null}
@@ -345,7 +352,10 @@ const AppAccountMenu = React.forwardRef<HTMLButtonElement, AppAccountMenuProps>(
             )}
             {...props}
           >
-            <Avatar name={initialsFrom.split("@")[0] ?? initialsFrom} size={24} />
+            <Avatar
+              name={initialsFrom.split("@")[0] ?? initialsFrom}
+              size={24}
+            />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="min-w-56 max-w-72">
@@ -358,10 +368,7 @@ const AppAccountMenu = React.forwardRef<HTMLButtonElement, AppAccountMenuProps>(
           {onSignOut ? (
             <>
               {label || children ? <DropdownMenuSeparator /> : null}
-              <DropdownMenuItem
-                disabled={loading}
-                onSelect={() => onSignOut()}
-              >
+              <DropdownMenuItem disabled={loading} onSelect={() => onSignOut()}>
                 {signOutLabel}
               </DropdownMenuItem>
             </>

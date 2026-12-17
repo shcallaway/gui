@@ -20,10 +20,7 @@ const SettingsSection = React.forwardRef<HTMLElement, SettingsSectionProps>(
     <section
       ref={ref}
       data-slot="settings-section"
-      className={cn(
-        "grid min-w-0 gap-3",
-        className,
-      )}
+      className={cn("grid min-w-0 gap-3", className)}
       {...props}
     >
       <SectionHeader title={title} description={description} />

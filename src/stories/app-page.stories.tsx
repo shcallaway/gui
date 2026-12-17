@@ -76,12 +76,11 @@ export const Empty: Story = {
 export const DataFrame: Story = {
   render: () => (
     <AppFrame brand="Session Tracker" frame="data">
-      <AppPage
-        title="Sessions"
-        description="Every session this month."
-      >
+      <AppPage title="Sessions" description="Every session this month.">
         <Card>
-          <CardBody>The body fills the 1200px frame, edge to edge with the header.</CardBody>
+          <CardBody>
+            The body fills the 1200px frame, edge to edge with the header.
+          </CardBody>
         </Card>
       </AppPage>
     </AppFrame>

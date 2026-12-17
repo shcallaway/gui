@@ -132,8 +132,26 @@ export {
   ListRowDescription,
   ListRowMeta,
   ListRowTitle,
+  ListRowTrailing,
   listRowVariants,
 } from "./components/list-row";
+export { ActionBar, type ActionBarProps } from "./components/action-bar";
+export {
+  ActionMessage,
+  type ActionMessageProps,
+} from "./components/action-message";
+export { StatusLine, type StatusLineProps } from "./components/status-line";
+export {
+  DecisionQueue,
+  type DecisionQueueProps,
+  type QueueDecision,
+  type QueueItem,
+} from "./compositions/decision-queue";
+export {
+  type ActionState,
+  isUserCancel,
+  useAction,
+} from "./lib/action";
 export { PageSection } from "./compositions/page-section";
 export {
   SettingsSection,

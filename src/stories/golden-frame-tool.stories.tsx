@@ -5,11 +5,27 @@ import { AppAccountMenu, AppHeaderBrand } from "../layouts/app-header";
 import { AppPage } from "../layouts/app-page";
 import { PageSection } from "../compositions/page-section";
 import { Prose } from "../compositions/prose";
-import { DataList, DataListItem, ListRow, ListRowContent, ListRowMeta, ListRowTitle } from "../components/list-row";
+import {
+  DataList,
+  DataListItem,
+  ListRow,
+  ListRowContent,
+  ListRowMeta,
+  ListRowTitle,
+} from "../components/list-row";
 
-const nav = ["Inbox", "Mode", "Always ask", "Passkeys", "Policies", "Notifications"].map(
-  (label, index) => ({ label, href: `#${label.toLowerCase()}`, active: index === 0 }),
-);
+const nav = [
+  "Inbox",
+  "Mode",
+  "Always ask",
+  "Passkeys",
+  "Policies",
+  "Notifications",
+].map((label, index) => ({
+  label,
+  href: `#${label.toLowerCase()}`,
+  active: index === 0,
+}));
 
 /**
  * The frame contract: the brand, the page title and the list share one left
@@ -23,12 +39,20 @@ function FramePage({ frame = "tool" }: { frame?: AppFrameWidth }) {
       frame={frame}
       brand={<AppHeaderBrand>Example</AppHeaderBrand>}
       nav={nav}
-      account={<AppAccountMenu label="a.very.long.reviewer.address@example.com" onSignOut={() => {}} />}
+      account={
+        <AppAccountMenu
+          label="a.very.long.reviewer.address@example.com"
+          onSignOut={() => {}}
+        />
+      }
     >
       <AppPage status="ready" title={frame === "tool" ? "Inbox" : "Records"}>
         <PageSection>
           <Prose>
-            <p>Text keeps its reading measure inside any frame; the list below fills the frame.</p>
+            <p>
+              Text keeps its reading measure inside any frame; the list below
+              fills the frame.
+            </p>
           </Prose>
           <DataList>
             {["First item", "Second item", "Third item"].map((title) => (

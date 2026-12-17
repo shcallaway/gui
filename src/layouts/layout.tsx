@@ -2,19 +2,18 @@ import * as React from "react";
 
 import { cn } from "../lib/utils";
 /** Footer on the same frame as the header and every page. */
-const AppFooter = React.forwardRef<
-  HTMLElement,
-  React.ComponentProps<"footer">
->(({ className, ...props }, ref) => (
-  <footer
-    ref={ref}
-    className={cn(
-      "mx-auto w-full max-w-(--gui-frame-width) px-4 py-8 text-xs text-muted-foreground sm:px-6",
-      className,
-    )}
-    {...props}
-  />
-));
+const AppFooter = React.forwardRef<HTMLElement, React.ComponentProps<"footer">>(
+  ({ className, ...props }, ref) => (
+    <footer
+      ref={ref}
+      className={cn(
+        "mx-auto w-full max-w-(--gui-frame-width) px-4 py-8 text-xs text-muted-foreground sm:px-6",
+        className,
+      )}
+      {...props}
+    />
+  ),
+);
 AppFooter.displayName = "AppFooter";
 
 /** Responsive vertical rhythm for sections, cards, and page content. */
