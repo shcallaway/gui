@@ -12,6 +12,7 @@ import {
   ListRowContent,
   ListRowMeta,
   ListRowTitle,
+  ListRowTrailing,
 } from "../components/list-row";
 
 const meta = {
@@ -174,6 +175,34 @@ export const Active: Story = {
             <ListRowContent>
               <ListRowTitle>w/cal</ListRowTitle>
             </ListRowContent>
+          </ListRow>
+        </DataListItem>
+      </DataList>
+    </div>
+  ),
+};
+
+export const TrailingWithActions: Story = {
+  render: () => (
+    <div className="w-full max-w-2xl">
+      <DataList>
+        <DataListItem>
+          <ListRow interactive={false}>
+            <ListRowContent>
+              <ListRowTitle>Weekly studio reminder</ListRowTitle>
+              <ListRowMeta>Fridays at 10:00</ListRowMeta>
+            </ListRowContent>
+            <ListRowTrailing>
+              Last delivered December 15 at 10:00
+            </ListRowTrailing>
+            <ListRowActions>
+              <Button variant="outline" size="sm">
+                View history
+              </Button>
+              <Button variant="outline" size="sm">
+                Change schedule
+              </Button>
+            </ListRowActions>
           </ListRow>
         </DataListItem>
       </DataList>

@@ -6,7 +6,7 @@ import { cva } from "class-variance-authority";
 import { cn } from "../lib/utils";
 
 const listRowVariants = cva(
-  "group grid min-h-8 min-w-0 gap-x-3 gap-y-1.5 rounded-md px-4 py-1.5 text-ui transition-colors duration-fast sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center has-[>[data-slot=list-row-trailing]]:grid-cols-[minmax(0,1fr)_auto] has-[>[data-slot=list-row-trailing]]:items-center",
+  "group grid min-h-8 min-w-0 gap-x-3 gap-y-1.5 rounded-md px-4 py-1.5 text-ui transition-colors duration-fast sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center has-[>[data-slot=list-row-trailing]]:grid-cols-[minmax(0,1fr)_fit-content(45%)] has-[>[data-slot=list-row-trailing]]:items-center has-[>[data-slot=list-row-trailing]]:[&>[data-slot=list-row-actions]]:col-span-full",
   {
     variants: {
       interactive: { true: "hover:bg-muted", false: "" },
@@ -171,6 +171,7 @@ ListRowActions.displayName = "ListRowActions";
 /**
  * The row's trailing value: its status Badge, a time or a count, right-aligned
  * on the title's line from `sm` up. Use it instead of a third text line.
+ * Put row buttons in a sibling `ListRowActions` so they can wrap independently.
  */
 const ListRowTrailing = React.forwardRef<
   HTMLDivElement,
@@ -180,7 +181,7 @@ const ListRowTrailing = React.forwardRef<
     ref={ref}
     data-slot="list-row-trailing"
     className={cn(
-      "flex shrink-0 items-center gap-2 text-xs text-muted-foreground tabular-nums sm:justify-end",
+      "flex min-w-0 flex-wrap items-center gap-2 text-xs text-muted-foreground tabular-nums [overflow-wrap:anywhere] sm:justify-end",
       className,
     )}
     {...props}
