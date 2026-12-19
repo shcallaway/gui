@@ -1,5 +1,11 @@
 # @shcallaway/gui
 
+## 3.0.1
+
+### Patch Changes
+
+- df78fc0: Keep list row titles readable when the trailing value wraps, and give sibling row actions room below the content.
+
 ## 3.0.0
 
 ### Major Changes
