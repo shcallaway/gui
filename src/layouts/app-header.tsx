@@ -97,6 +97,8 @@ const AppHeader = React.forwardRef<
   ) => {
     const [mobileOpen, setMobileOpen] = React.useState(false);
     const rowRef = React.useRef<HTMLDivElement>(null);
+    const menuRef = React.useRef<HTMLButtonElement>(null);
+    const mobileNavId = React.useId();
     const navRef = React.useRef<HTMLElement>(null);
     const collapsible = Boolean(mobileNav && children);
     const fits = useNavFits(rowRef, navRef, collapsible);
@@ -137,9 +139,12 @@ const AppHeader = React.forwardRef<
             {showMenu ? (
               <button
                 type="button"
+                ref={menuRef}
                 data-slot="app-header-menu"
                 aria-label="Open navigation"
+                aria-haspopup="dialog"
                 aria-expanded={mobileOpen}
+                aria-controls={mobileOpen ? mobileNavId : undefined}
                 className={cn(
                   "relative flex size-8 shrink-0 touch:size-10 touch:tap-target items-center justify-center rounded-md text-muted-foreground transition-colors duration-fast hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   showMenu === "fallback" && "lg:hidden",
@@ -179,9 +184,15 @@ const AppHeader = React.forwardRef<
         </header>
         {mobileNav ? (
           <Sheet
+            id={mobileNavId}
             open={mobileOpen}
             onClose={() => setMobileOpen(false)}
             side="left"
+            onCloseAutoFocus={(event) => {
+              if (!menuRef.current?.getClientRects().length) return;
+              event.preventDefault();
+              menuRef.current.focus();
+            }}
             title={mobileNavTitle ?? "Navigation"}
             className="w-[min(88vw,18rem)] bg-sidebar p-2"
           >
@@ -342,7 +353,7 @@ const AppAccountMenu = React.forwardRef<HTMLButtonElement, AppAccountMenuProps>(
     const initialsFrom =
       name ?? (typeof label === "string" ? label : "Account");
     return (
-      <DropdownMenu>
+      <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
           <button
             ref={ref}
@@ -361,7 +372,11 @@ const AppAccountMenu = React.forwardRef<HTMLButtonElement, AppAccountMenuProps>(
             />
           </button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="min-w-56 max-w-72">
+        <DropdownMenuContent
+          align="end"
+          aria-label="Account"
+          className="min-w-56 max-w-72"
+        >
           {label ? (
             <DropdownMenuLabel className="truncate font-normal text-muted-foreground">
               {label}

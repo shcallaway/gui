@@ -99,6 +99,7 @@ function DecisionQueue({
   className,
   ...props
 }: DecisionQueueProps) {
+  const queueId = React.useId();
   const ordered = orderDecisions(decisions);
   const [picked, setPicked] = React.useState<Set<string>>(new Set());
   const [busy, setBusy] = React.useState<Busy>(null);
@@ -157,6 +158,11 @@ function DecisionQueue({
             >
               <label className="flex items-center gap-3 text-ui text-muted-foreground">
                 <Checkbox
+                  aria-label={
+                    items.length > maxSelection
+                      ? `Select first ${maxSelection} of ${items.length}`
+                      : `Select all ${items.length}`
+                  }
                   checked={
                     allPicked
                       ? true
@@ -208,7 +214,10 @@ function DecisionQueue({
             </div>
           ) : null}
           <DataList>
-            {items.map((item) => {
+            {items.map((item, index) => {
+              const titleId = `${queueId}-item-${index}`;
+              const selectId = `${titleId}-select`;
+              const reasonId = `${titleId}-reason`;
               const checked = picked.has(item.id);
               const rowBusy = busy?.ids.includes(item.id) ?? false;
               const link = item.href ? (
@@ -245,19 +254,26 @@ function DecisionQueue({
                     )}
                   >
                     {bulk ? (
-                      <Checkbox
-                        checked={checked}
-                        disabled={!checked && picked.size >= maxSelection}
-                        onCheckedChange={(value) =>
-                          toggle(item.id, value === true)
-                        }
-                        aria-label={`Select ${typeof item.title === "string" ? item.title : "item"}`}
-                        className="row-span-2 self-start mt-0.5 sm:row-span-1 sm:self-center sm:mt-0"
-                      />
+                      <>
+                        <span id={selectId} className="sr-only">
+                          Select
+                        </span>
+                        <Checkbox
+                          checked={checked}
+                          disabled={!checked && picked.size >= maxSelection}
+                          onCheckedChange={(value) =>
+                            toggle(item.id, value === true)
+                          }
+                          aria-labelledby={`${selectId} ${titleId}`}
+                          className="row-span-2 self-start mt-0.5 sm:row-span-1 sm:self-center sm:mt-0"
+                        />
+                      </>
                     ) : null}
                     <ListRowContent>
                       <ListRowTitle className="flex-nowrap">
-                        {link}
+                        <span id={titleId} className="contents">
+                          {link}
+                        </span>
                         {item.badges}
                       </ListRowTitle>
                       {item.meta ? (
@@ -274,13 +290,23 @@ function DecisionQueue({
                       )}
                     >
                       {item.blockedReason ? (
-                        <span className="min-w-0 text-xs text-muted-foreground">
+                        <span
+                          id={reasonId}
+                          className="min-w-0 text-xs text-muted-foreground"
+                        >
                           {item.blockedReason}
                         </span>
                       ) : null}
                       {ordered.map((decision) => (
                         <Button
                           key={decision.id}
+                          id={`${titleId}-${decision.id}`}
+                          aria-labelledby={`${titleId}-${decision.id} ${titleId}`}
+                          aria-describedby={
+                            decision.primary && item.blockedReason
+                              ? reasonId
+                              : undefined
+                          }
                           size="sm"
                           variant={decision.primary ? "default" : "outline"}
                           loading={
