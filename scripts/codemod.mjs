@@ -1,5 +1,13 @@
 #!/usr/bin/env node
-// gui-codemod: moves an app from @shcallaway/gui 1.x to 2.0.0.
+// gui-codemod: moves an app to the current @shcallaway/gui major.
+//
+// 3.0.0 (frame owns width): removes `layout=` and `size=` from page templates
+// and AppFooter, and `width=` from AppFrame/AppHeader; every page now fills the
+// app's one frame. Listed for a person: pick `AppFrame frame="tool|data"`
+// once per app; AppAccountMenu children are now menu items; a status passed
+// in `actions` moves to `meta`; FieldError outside Field becomes ActionMessage.
+//
+// 2.0.0, moving from 1.x:
 // 2.0.0 removed every name that was `@deprecated` in 1.x. This rewrites the
 // ones that have a one-to-one replacement and lists the rest, so no app has to
 // find them by hand. Zero dependencies, one file, shipped in the package.
@@ -83,6 +91,7 @@ function transform(source) {
         next.push(raw);
       }
     }
+    if (next.every((n, i) => n === names[i])) return _whole;
     const seen = new Set();
     const unique = next.filter((n) => (seen.has(n) ? false : seen.add(n)));
     return `import ${typeKw ?? ""}{ ${unique.join(", ")} } from ${quote}@shcallaway/gui${quote}`;
@@ -129,6 +138,48 @@ function transform(source) {
       manual.push(`${name}: ${MANUAL[name]}`);
     }
   }
+
+  // 5. 3.0: the frame owns width.
+  const TEMPLATES = /<(AppPage|Page|EntityListPage|DetailPage|ReportPage|DocsPage|MarketingPage|AppFooter|AppFrame|AppHeader)\b/g;
+  let rebuilt = "";
+  let last = 0;
+  for (const m of out.matchAll(TEMPLATES)) {
+    if (m.index < last) continue;
+    let depth = 0;
+    let end = m.index;
+    for (; end < out.length; end += 1) {
+      const c = out[end];
+      if (c === "{") depth += 1;
+      else if (c === "}") depth -= 1;
+      else if (c === ">" && depth === 0) break;
+    }
+    const tag = out.slice(m.index, end);
+    const name = m[1];
+    const keepWidth = name === "Page" && /archetype\s*=\s*["'](?:centered|auth|container)["']/.test(tag);
+    const props = name === "AppFrame" || name === "AppHeader" ? ["width"] : keepWidth ? [] : ["layout", "size"];
+    let next = tag;
+    for (const prop of props) {
+      next = next.replace(new RegExp(`\\s+${prop}\\s*=\\s*(?:"[^"]*"|'[^']*'|\\{[^{}]*\\})`, "g"), (whole) => {
+        notes.push(`<${name}> drop ${whole.trim()} (the frame owns width)`);
+        return "";
+      });
+    }
+    if (name === "AppFrame" && !/\sframe\s*=/.test(next)) {
+      manual.push('AppFrame: choose frame="tool" (960, default) or frame="data" (1200, tables and grids) for the whole app');
+    }
+    rebuilt += out.slice(last, m.index) + next;
+    last = end;
+  }
+  out = rebuilt + out.slice(last);
+  if (/<AppAccountMenu\b[^>]*>(?!\s*<\/AppAccountMenu>)/.test(out) && /<\/AppAccountMenu>/.test(out)) {
+    manual.push("AppAccountMenu: children are now menu items (DropdownMenuItem); the email moves into the menu");
+  }
+  if (/\bactions\s*=\s*\{\s*<(?:Badge|StatusDot|[A-Z]\w*(?:Indicator|Status))\b/.test(out)) {
+    manual.push("actions: a status is not an action; move it to meta (StatusLine or Badge)");
+  }
+  if (/<FieldError\b/.test(out)) {
+    manual.push("FieldError outside Field: use <Field error=...> for validation, <ActionMessage tone=\"error\"> for an action result, nothing for a cancelled prompt (useAction)");
+  }
   return { out, notes, manual };
 }
 
@@ -154,5 +205,5 @@ for (const file of walk(root)) {
   }
 }
 console.log(`\ngui-codemod: ${changed} file(s) ${write ? "rewritten" : "to rewrite (dry run; pass --write)"}, ${manualCount} manual item(s).`);
-console.log("Then: bun add @shcallaway/gui@^2.0.0, run lint, typecheck and build, and re-run `bunx gui-check`.");
+console.log("Then: bump @shcallaway/gui to the new major, run lint, typecheck and build, and re-run `bunx gui-check`.");
 process.exit(manualCount ? 1 : 0);

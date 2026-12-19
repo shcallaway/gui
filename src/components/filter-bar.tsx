@@ -34,7 +34,11 @@ const FilterBar = React.forwardRef<HTMLDivElement, FilterBarProps>(
       {search ? (
         <div
           data-slot="filter-bar-search"
-          className="relative min-w-0 sm:w-72 sm:max-w-full"
+          className={cn(
+            "relative min-w-0 sm:flex-1",
+            // Search spans the list it searches; beside filters it stops at 30rem.
+            children ? "sm:max-w-120 sm:min-w-56" : null,
+          )}
         >
           <Search
             aria-hidden="true"

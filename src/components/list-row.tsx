@@ -6,7 +6,7 @@ import { cva } from "class-variance-authority";
 import { cn } from "../lib/utils";
 
 const listRowVariants = cva(
-  "group grid min-h-8 min-w-0 gap-x-3 gap-y-1.5 rounded-md px-4 py-1.5 text-ui transition-colors duration-fast sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center",
+  "group grid min-h-8 min-w-0 gap-x-3 gap-y-1.5 rounded-md px-4 py-1.5 text-ui transition-colors duration-fast sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center has-[>[data-slot=list-row-trailing]]:grid-cols-[minmax(0,1fr)_auto] has-[>[data-slot=list-row-trailing]]:items-center",
   {
     variants: {
       interactive: { true: "hover:bg-muted", false: "" },
@@ -52,7 +52,11 @@ DataListItem.displayName = "DataListItem";
 
 /**
  * The house list row: dense (~32px single-line), quiet at rest, muted
- * highlight on hover.
+ * highlight on hover. Anatomy, at most two lines: `ListRowTitle` (name plus
+ * up to two short Badges), then ONE secondary line, either
+ * `ListRowDescription` or `ListRowMeta`, never both. A status, time or count
+ * goes in `ListRowTrailing`; buttons in `ListRowActions`. Raw ids, keys and
+ * hashes never go in a row: they belong on the detail page (Facts, CopyField).
  * Use `DataList` for a collection; pass `-mx-4` via
  * className when the row should bleed past its container's padding so the
  * hover highlight is wider than the content.
@@ -164,6 +168,26 @@ const ListRowActions = React.forwardRef<
 ));
 ListRowActions.displayName = "ListRowActions";
 
+/**
+ * The row's trailing value: its status Badge, a time or a count, right-aligned
+ * on the title's line from `sm` up. Use it instead of a third text line.
+ */
+const ListRowTrailing = React.forwardRef<
+  HTMLDivElement,
+  React.ComponentProps<"div">
+>(({ className, ...props }, ref) => (
+  <div
+    ref={ref}
+    data-slot="list-row-trailing"
+    className={cn(
+      "flex shrink-0 items-center gap-2 text-xs text-muted-foreground tabular-nums sm:justify-end",
+      className,
+    )}
+    {...props}
+  />
+));
+ListRowTrailing.displayName = "ListRowTrailing";
+
 export {
   DataList,
   DataListItem,
@@ -173,5 +197,6 @@ export {
   ListRowDescription,
   ListRowMeta,
   ListRowTitle,
+  ListRowTrailing,
   listRowVariants,
 };

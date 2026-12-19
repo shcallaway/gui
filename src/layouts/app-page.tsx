@@ -6,7 +6,7 @@ import { PageState, type PageStateProps } from "./page-state";
 import { PageTop, type PageTopProps } from "./page-top";
 
 interface AppPageProps
-  extends Omit<PageProps, "archetype" | "size" | "width" | "title">,
+  extends Omit<PageProps, "archetype" | "width" | "title">,
     Pick<
       PageTopProps,
       | "breadcrumbs"
@@ -22,8 +22,8 @@ interface AppPageProps
 
 /**
  * The signed-in page template: a linked breadcrumb, a title block with
- * actions, optional tabs, then the body, all on one rhythm. `layout="full"`
- * lifts the width cap for data pages (pair it with `AppFrame width="full"`).
+ * actions, optional tabs, then the body, all on one rhythm. It fills the
+ * app's frame (`AppFrame frame`); it has no width of its own.
  * While `status` is `loading` or `error` the body is replaced by the shared
  * state. With none of the header props it renders exactly the `app`
  * archetype of `Page`, which is what it was before it became a template.

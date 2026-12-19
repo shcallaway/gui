@@ -51,7 +51,14 @@ const Field = React.forwardRef<HTMLDivElement, FieldProps>(
     });
 
     return (
-      <div ref={ref} className={cn("grid min-w-0 gap-1.5", className)}>
+      <div
+        ref={ref}
+        data-slot="field"
+        className={cn(
+          "grid min-w-0 max-w-(--gui-measure-form) gap-1.5",
+          className,
+        )}
+      >
         {label ? (
           <Label
             htmlFor={id}

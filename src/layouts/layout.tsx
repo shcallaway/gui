@@ -1,25 +1,19 @@
 import * as React from "react";
 
 import { cn } from "../lib/utils";
-import { pageLayoutClasses, pageSizeClasses } from "./page";
-import type { PageLayout, PageSize } from "./page";
-
-/** Footer aligned to the same approved width presets as Page. */
-const AppFooter = React.forwardRef<
-  HTMLElement,
-  React.ComponentProps<"footer"> & { layout?: PageLayout; size?: PageSize }
->(({ className, layout = "canvas", size, ...props }, ref) => (
-  <footer
-    ref={ref}
-    data-layout={layout}
-    className={cn(
-      "gui-page-aligned px-4 py-8 text-xs text-muted-foreground sm:px-6",
-      size ? pageSizeClasses[size] : pageLayoutClasses[layout],
-      className,
-    )}
-    {...props}
-  />
-));
+/** Footer on the same frame as the header and every page. */
+const AppFooter = React.forwardRef<HTMLElement, React.ComponentProps<"footer">>(
+  ({ className, ...props }, ref) => (
+    <footer
+      ref={ref}
+      className={cn(
+        "mx-auto w-full max-w-(--gui-frame-width) px-4 py-8 text-xs text-muted-foreground sm:px-6",
+        className,
+      )}
+      {...props}
+    />
+  ),
+);
 AppFooter.displayName = "AppFooter";
 
 /** Responsive vertical rhythm for sections, cards, and page content. */

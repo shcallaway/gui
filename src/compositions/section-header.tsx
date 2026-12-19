@@ -32,12 +32,17 @@ const SectionHeader = React.forwardRef<HTMLDivElement, SectionHeaderProps>(
         ref={ref}
         data-slot="section-header"
         className={cn(
-          "flex min-w-0 flex-col gap-2 sm:flex-row sm:items-start sm:justify-between",
+          // Actions stay beside the title while both fit and wrap under it only when
+          // the text needs the room: a "See all" link never gets its own line.
+          "flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-2",
           className,
         )}
         {...props}
       >
-        <div data-slot="section-header-text" className="min-w-0 space-y-1">
+        <div
+          data-slot="section-header-text"
+          className="min-w-0 flex-[1_1_16rem] space-y-1"
+        >
           {title != null ? (
             <Heading className={sectionTitleVariants()}>{title}</Heading>
           ) : null}

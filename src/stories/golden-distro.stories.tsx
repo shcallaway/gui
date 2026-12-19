@@ -101,7 +101,6 @@ function Catalog({
   return (
     <AppFrame brand={<AppHeaderBrand>Releases</AppHeaderBrand>} nav={nav}>
       <EntityListPage
-        layout="default"
         title="Downloads"
         description="Files and software distributed by Jordan Lee."
         status={status}

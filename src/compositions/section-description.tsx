@@ -9,7 +9,7 @@ const SectionDescription = React.forwardRef<
   <p
     ref={ref}
     className={cn(
-      "min-w-0 text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]",
+      "min-w-0 max-w-(--gui-measure-reading) text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]",
       className,
     )}
     {...props}

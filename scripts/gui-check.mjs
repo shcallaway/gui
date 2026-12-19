@@ -260,6 +260,131 @@ function rulePageAlignment(file, text, ext) {
   }
 }
 
+// ---------------------------------------------------------------- structural contracts (E12-E17)
+// Each rule matches one documented contract in consumer-agents.md. They read
+// JSX as text (no parser), so each is written to miss rather than over-match.
+
+const PAGE_TEMPLATES = "AppPage|Page|EntityListPage|DetailPage|ReportPage|DocsPage|MarketingPage|AppFooter";
+
+// The text of a JSX attribute's {...} value, braces balanced; null if absent.
+function attrExpression(text, from) {
+  const open = text.indexOf("{", from);
+  if (open < 0) return null;
+  let depth = 0;
+  for (let i = open; i < text.length; i += 1) {
+    if (text[i] === "{") depth += 1;
+    else if (text[i] === "}") {
+      depth -= 1;
+      if (depth === 0) return text.slice(open + 1, i);
+    }
+  }
+  return null;
+}
+
+// The opening tag starting at `index`, up to its closing `>` at depth 0 of braces.
+function openingTag(text, index) {
+  let depth = 0;
+  for (let i = index; i < text.length; i += 1) {
+    const c = text[i];
+    if (c === "{") depth += 1;
+    else if (c === "}") depth -= 1;
+    else if (c === ">" && depth === 0) return text.slice(index, i + 1);
+  }
+  return text.slice(index);
+}
+
+// The element's body: from its opening tag to the matching close (same name, nesting counted).
+function elementBody(text, index, name) {
+  const head = openingTag(text, index);
+  if (head.endsWith("/>")) return "";
+  const start = index + head.length;
+  const re = new RegExp(`<(/?)${name}\\b`, "g");
+  re.lastIndex = start;
+  let depth = 1;
+  for (let m = re.exec(text); m; m = re.exec(text)) {
+    if (m[1]) depth -= 1;
+    else if (!openingTag(text, m.index).endsWith("/>")) depth += 1;
+    if (depth === 0) return text.slice(start, m.index);
+  }
+  return text.slice(start);
+}
+
+const firstLine = (s) => s.trim().split("\n")[0].slice(0, 120);
+
+// E12: the frame owns width. Pages and footers have no width props; AppFrame picks `frame`.
+function ruleWidthProps(file, text, ext) {
+  if (ext !== ".tsx" && ext !== ".jsx") return;
+  if (!/@shcallaway\/gui/.test(text)) return;
+  const pages = new RegExp(`<(${PAGE_TEMPLATES})\\b`, "g");
+  for (const m of text.matchAll(pages)) {
+    const tag = openingTag(text, m.index);
+    if (/\barchetype\s*=\s*(?:\{\s*)?["'](?:auth|centered|container)["']/.test(tag)) continue;
+    if (/\s(?:layout|size)\s*=/.test(tag)) hit("E12", "page width prop; the frame owns width (AppFrame frame)", file, firstLine(tag));
+  }
+  for (const m of text.matchAll(/<(AppFrame|AppHeader)\b/g)) {
+    const tag = openingTag(text, m.index);
+    if (/\swidth\s*=/.test(tag)) hit("E12", "frame width prop; use AppFrame frame=\"tool|data\"", file, firstLine(tag));
+  }
+}
+
+// E13: a status is not an action. `actions` holds things you press.
+const STATUS_TAG = /<(Badge|StatusDot|StatusLine|[A-Z]\w*(?:Indicator|Status|Badge))\b/;
+function ruleStatusInActions(file, text, ext) {
+  if (ext !== ".tsx" && ext !== ".jsx") return;
+  if (!/@shcallaway\/gui/.test(text)) return;
+  for (const m of text.matchAll(/\bactions\s*=\s*\{/g)) {
+    const expr = attrExpression(text, m.index);
+    if (!expr) continue;
+    const found = STATUS_TAG.exec(expr);
+    if (found) hit("E13", "status in an actions slot; put it in meta (or the queue's status)", file, `actions={<${found[1]} ...`);
+  }
+}
+
+// E14: FieldError is the validation line inside Field. Action results use ActionMessage.
+function ruleFieldError(file, text, ext) {
+  if (ext !== ".tsx" && ext !== ".jsx") return;
+  if (!/import[^;]*\bFieldError\b[^;]*from\s*["']@shcallaway\/gui["']/.test(text)) return;
+  for (const m of text.matchAll(/<FieldError\b/g)) {
+    hit("E14", "FieldError outside Field; use Field error= or ActionMessage", file, firstLine(openingTag(text, m.index)));
+  }
+}
+
+// E15: a list row has at most two lines: title, then description OR meta.
+function ruleRowDensity(file, text, ext) {
+  if (ext !== ".tsx" && ext !== ".jsx") return;
+  if (!/@shcallaway\/gui/.test(text)) return;
+  for (const m of text.matchAll(/<ListRowContent\b/g)) {
+    const body = elementBody(text, m.index, "ListRowContent");
+    if (/<ListRowDescription\b/.test(body) && /<ListRowMeta\b/.test(body)) {
+      hit("E15", "list row with description and meta (3 lines); keep one, move status/time to ListRowTrailing", file, "ListRowContent");
+    }
+  }
+}
+
+// E16: a warning names its fix. A warning Alert with no action or link is a state (StatusLine) or noise.
+function ruleWarningWithoutFix(file, text, ext) {
+  if (ext !== ".tsx" && ext !== ".jsx") return;
+  if (!/@shcallaway\/gui/.test(text)) return;
+  for (const m of text.matchAll(/<Alert\b/g)) {
+    const tag = openingTag(text, m.index);
+    if (!/\b(?:variant|tone)\s*=\s*["']warning["']/.test(tag)) continue;
+    const body = elementBody(text, m.index, "Alert");
+    if (/<(AlertActions|Button|a|Link|TextLink|NavLink)\b|\bhref\s*=/.test(body)) continue;
+    hit("E16", "warning Alert without an action or link; name the fix, or use StatusLine for a state", file, firstLine(tag));
+  }
+}
+
+// E17: hand-built bulk selection over a list. DecisionQueue owns select-all, per-row and bulk decisions.
+function ruleHandBuiltQueue(file, text, ext) {
+  if (ext !== ".tsx" && ext !== ".jsx") return;
+  if (!/@shcallaway\/gui/.test(text)) return;
+  if (!/<Checkbox\b/.test(text) || !/<(?:DataListItem|ListRow)\b/.test(text)) return;
+  if (!/["'`>]\s*Select (?:all|first)\b/.test(text)) return;
+  // Only a queue of decisions; a multi-select picker in a form is not one.
+  if (!/\b(?:Approve|Deny|Accept|Reject|Decline)\b/.test(text)) return;
+  hit("E17", "hand-built select-all over list rows; use DecisionQueue", file, "Select all + Checkbox rows");
+}
+
 // Static checks intentionally cover literal routes and JSX, not dynamic router
 // configuration. Runtime exact-match suppression handles the latter.
 function ruleNavBreadcrumbs(sources) {
@@ -557,6 +682,8 @@ async function runFleet() {
 }
 
 // ---------------------------------------------------------------- report
+// Reported for review, never failing --ratchet (measured false positives).
+const ADVISORY = new Set(["E16"]);
 const RULES = {
   E1: "raw colour, size and motion literals outside the tokens",
   E2: "deprecated imports, local duplicates and vendored copies of gui",
@@ -569,6 +696,12 @@ const RULES = {
   E9: "overrides of the document scroll contract",
   E10: "missing GUI base stylesheet",
   E11: "page roots with centered width caps",
+  E12: "page or header width props (the frame owns width)",
+  E13: "status passed as an action",
+  E14: "FieldError used outside Field",
+  E15: "list rows with more than two lines",
+  E16: "warning alerts that name no fix (advisory)",
+  E17: "hand-built bulk selection instead of DecisionQueue",
   V1: "golden screens without a committed screenshot baseline",
   A1: "agent instructions missing or outdated",
 };
@@ -583,7 +716,7 @@ async function runReport() {
   const rootPkg = existsSync(join(targetDir, "package.json")) ? readJson(join(targetDir, "package.json")) : {};
   const selfMode = rootPkg.name === "@shcallaway/gui";
   const wanted = (option("rules", "") || Object.keys(RULES).join(",")).split(",").map((s) => s.trim().toUpperCase());
-  const on = (id) => wanted.includes(id) && (!["E4", "V1"].includes(id) || selfMode) && (!["E6", "E7", "E2", "E8", "E9", "E10", "E11"].includes(id) || !selfMode);
+  const on = (id) => wanted.includes(id) && (!["E4", "V1"].includes(id) || selfMode) && (!["E6", "E7", "E2", "E8", "E9", "E10", "E11", "E12", "E13", "E14", "E15", "E16", "E17"].includes(id) || !selfMode);
   for (const id of Object.keys(RULES)) if (on(id)) rule(id, RULES[id]);
 
   const surface = selfMode ? null : guiSurface();
@@ -604,6 +737,12 @@ async function runReport() {
     const text = stripComments(raw, ext);
     if (on("E8") || on("E10")) sources.push([rel, text]);
     if (on("E11")) rulePageAlignment(rel, text, ext);
+    if (on("E12")) ruleWidthProps(rel, text, ext);
+    if (on("E13")) ruleStatusInActions(rel, text, ext);
+    if (on("E14")) ruleFieldError(rel, text, ext);
+    if (on("E15")) ruleRowDensity(rel, text, ext);
+    if (on("E16")) ruleWarningWithoutFix(rel, text, ext);
+    if (on("E17")) ruleHandBuiltQueue(rel, text, ext);
     if (on("E9")) ruleRootScroll(rel, text, ext);
     if (on("E1")) ruleLiterals(rel, text, ext);
     if (on("E3")) ruleTheme(rel, text, ext, surface, selfMode);
@@ -615,6 +754,7 @@ async function runReport() {
   if (on("E10")) ruleBaseStyles(sources);
   if (on("E4") || on("V1")) {
     // E4 and V1 share one pass; drop the one that was not asked for afterwards.
+    for (const id of ["E4", "V1"]) if (!results.has(id)) rule(id, RULES[id]);
     ruleSurface(targetDir);
     for (const id of ["E4", "V1"]) if (!on(id)) results.delete(id);
   }
@@ -659,9 +799,10 @@ async function runReport() {
   } else if (existsSync(baselinePath)) {
     const base = readJson(baselinePath).counts ?? {};
     // E6 depends on what was published last, not on this repo's code, so it is
-    // reported but never gates --ratchet.
+    // reported but never gates --ratchet. Advisory rules (E16) are judgment
+    // calls with known false positives: reported, never gating.
     const grew = Object.entries(counts)
-      .filter(([key, n]) => !key.startsWith("E6") && n > (base[key] ?? 0))
+      .filter(([key, n]) => !key.startsWith("E6") && !ADVISORY.has(key.split("/")[0]) && n > (base[key] ?? 0))
       .map(([key, n]) => `${key}: ${base[key] ?? 0} -> ${n}`);
     const shrank = Object.entries(base).filter(([key, n]) => (counts[key] ?? 0) < n).length;
     if (!flag("json")) {

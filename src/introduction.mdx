@@ -140,8 +140,25 @@ For loading and errors, keep the same page instance and pass `status` (`loading`
 
 Consumer ratchet rules: **E8** detects literal JSX routes that duplicate the main navigation with breadcrumbs; **E9** flags document overflow and scrollbar-gutter overrides; **E10** expects the GUI base stylesheet in each React GUI package (HTML-only renderers are exempt). The checker is static and conservative about dynamic route maps and shared route components. New rules start at zero for existing baselines; fix violations rather than increasing a baseline.
 
-### Page alignment and priority
+### The frame owns width
 
-The header and route share a start edge. `reading` and `default` cap the right edge, without centering a page inside the frame. Use `AuthScreen` or the centered `Page` archetype for headerless, focused tasks. **E11** flags literal `mx-auto` plus `max-w-*` on page roots and GUI page templates (not centered/auth archetypes or nested content). Existing ratchets treat a new rule as zero.
+`AppFrame frame` (`tool` 960px by default, `data` 1200px) sets `--gui-frame-width` once per app; the header, every page template, the footer and the `/html` renderers read it, so the brand, the title and the content share both edges on every page. Page templates have no width props. Components own their measure: `Prose`, descriptions and `Field` cap at reading/form width (`--gui-measure-reading`, `--gui-measure-form`), while lists, tables, code, `Facts` and grids fill the frame. The header measures whether its tabs fit beside the brand and the account and moves them into the menu sheet when they do not, so it never wraps. **E11** flags `mx-auto` plus `max-w-*` on page roots; **E12** flags `layout`, `size` or `width` props on templates and the frame.
 
 On a page with things waiting for the user, those come first; logs/history are capped and link out to a full view.
+
+## Meaning contracts
+
+Each slot and tone has one meaning, and gui-check enforces the mechanical part:
+
+| Contract | Component | Check |
+|---|---|---|
+| A page's `actions` hold only things you press; its state goes in `meta` | `PageTop` via the templates, `SectionHeader` | E13 |
+| A persistent state (a mode, a connection) is one line with its own action, not an alert | `StatusLine` | E16 (advisory) |
+| An `Alert` warning names the fix | `Alert` + `AlertActions` | E16 (advisory) |
+| Validation belongs to its field; action results sit under the control; a cancelled prompt shows nothing | `Field error`, `ActionMessage`, `useAction`, `isUserCancel` | E14 |
+| A list row has two lines at most; status/time trail; no raw ids | `ListRow*`, `ListRowTrailing` | E15 |
+| A yes/no queue has per-item decisions, bulk only from two items, a thumb-zone bar on phones | `DecisionQueue`, `ActionBar` | E17 |
+| Settings are stacked sections, one anatomy | `SettingsSection` | none |
+| Code shows in full; only logs scroll | `CodeBlock scroll` | none |
+
+E16 is advisory (reported, never failing `--ratchet`): its fleet measurement found warnings whose fix lives outside the app (reply START by SMS, browser settings), which the text names correctly. When the rules were added, E12-E14 matched only real violations across the 30 consumers, E15 matched one debatable case (portfolio project rows with a description and a year), and E17 was narrowed to files that decide (Approve, Deny, Accept, Reject) after it matched a multi-select picker.

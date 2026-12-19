@@ -470,16 +470,19 @@
 }
 
 @layer base {
-  :root { --gui-frame-width: 1200px; }
-}
-
-@layer components {
-  /* A narrow route uses the same start as the frame, not its own center.
-     Inside AppShellFrame the parent already owns that inset (including full-width shells). */
-  .gui-page-aligned {
-    --gui-page-inset: max(0px, calc((100% - var(--gui-frame-width)) / 2));
-    width: calc(100% - var(--gui-page-inset));
-    margin-inline: var(--gui-page-inset) 0;
+  /* One frame width per app: the header, every page and the footer read it.
+     `AppFrame frame` sets data-frame; an app without AppFrame sets it on <html>. */
+  :root, [data-frame="tool"] { --gui-frame-content: 60rem; }
+  [data-frame="data"] { --gui-frame-content: 75rem; }
+  :root, [data-frame] { --gui-sidebar-width: 14rem; --gui-frame-width: var(--gui-frame-content); }
+  /* With a sidebar the frame is sidebar + content, so the content keeps the
+     app's width and the header spans both (brand over the sidebar). */
+  @media (width >= 64rem) {
+    [data-frame][data-sidebar] { --gui-frame-width: calc(var(--gui-frame-content) + var(--gui-sidebar-width)); }
   }
-  [data-slot="app-content-frame"] .gui-page-aligned { --gui-page-inset: 0px; }
+  /* Measures that components cap themselves at, inside any frame. */
+  :root {
+    --gui-measure-reading: 42rem;
+    --gui-measure-form: 32rem;
+  }
 }

@@ -8,6 +8,7 @@ export {
   appSidebarLinkVariants,
   AppSidebarSection,
 } from "./layouts/app-shell";
+export type { AppFrameWidth } from "./layouts/app-shell";
 export { AppFrame } from "./layouts/app-frame";
 export type {
   AppFrameProps,
@@ -131,8 +132,26 @@ export {
   ListRowDescription,
   ListRowMeta,
   ListRowTitle,
+  ListRowTrailing,
   listRowVariants,
 } from "./components/list-row";
+export { ActionBar, type ActionBarProps } from "./components/action-bar";
+export {
+  ActionMessage,
+  type ActionMessageProps,
+} from "./components/action-message";
+export { StatusLine, type StatusLineProps } from "./components/status-line";
+export {
+  DecisionQueue,
+  type DecisionQueueProps,
+  type QueueDecision,
+  type QueueItem,
+} from "./compositions/decision-queue";
+export {
+  type ActionState,
+  isUserCancel,
+  useAction,
+} from "./lib/action";
 export { PageSection } from "./compositions/page-section";
 export {
   SettingsSection,
@@ -261,10 +280,5 @@ export {
 } from "./layouts/marketing-page";
 export { Page, pageVariants } from "./layouts/page";
 export { PageStack, pageStackVariants } from "./layouts/page-stack";
-export type {
-  PageArchetype,
-  PageLayout,
-  PageProps,
-  PageSize,
-} from "./layouts/page";
+export type { PageArchetype, PageProps } from "./layouts/page";
 export type { PageRhythm } from "./layouts/page-stack";
