@@ -16,6 +16,7 @@ import {
   ListRowTitle,
   ListRowTrailing,
   PageSection,
+  PageStack,
   SectionHeader,
   StatusLine,
   Tabs,
@@ -68,7 +69,7 @@ function Inbox() {
         <AppAccountMenu label="reviewer@example.com" onSignOut={() => {}} />
       }
     >
-      <Tabs defaultValue="pending">
+      <Tabs asChild defaultValue="pending">
         <AppPage
           title="Approvals"
           status="ready"
@@ -80,68 +81,70 @@ function Inbox() {
           }
         >
           <TabsContent value="pending" className="mt-0">
-            <PageSection>
-              <DecisionQueue
-                label="Waiting for you"
-                status={
-                  <StatusLine
-                    tone="info"
-                    action={
-                      <Button
-                        variant="link"
-                        size="sm"
-                        className="h-auto min-h-0 p-0"
-                      >
-                        Turn off
-                      </Button>
-                    }
-                  >
-                    Auto-approve on · 42:10 left
-                  </StatusLine>
-                }
-                decisions={[
-                  { id: "deny", label: "Deny" },
-                  { id: "approve", label: "Approve", primary: true },
-                ]}
-                items={[
-                  {
-                    id: "r1",
-                    title: "send_message",
-                    badges: (
-                      <Badge size="sm" tone="info">
-                        Passkey
-                      </Badge>
-                    ),
-                    meta: "Mail · assistant · expires in 9 min",
-                    href: "#r1",
-                  },
-                ]}
-                onDecide={async () => undefined}
-              />
-            </PageSection>
-            <PageSection>
-              <SectionHeader
-                title="Ran on their own · 3"
-                actions={
-                  <TextLink muted href="#recent">
-                    See all
-                  </TextLink>
-                }
-              />
-              <DataList>
-                {ran.map((row) => (
-                  <DataListItem key={row.title}>
-                    <ListRow>
-                      <ListRowContent>
-                        <ListRowTitle>{row.title}</ListRowTitle>
-                        <ListRowMeta>{row.meta}</ListRowMeta>
-                      </ListRowContent>
-                      <ListRowTrailing>{row.time}</ListRowTrailing>
-                    </ListRow>
-                  </DataListItem>
-                ))}
-              </DataList>
-            </PageSection>
+            <PageStack rhythm="compact">
+              <PageSection>
+                <DecisionQueue
+                  label="Waiting for you"
+                  status={
+                    <StatusLine
+                      tone="info"
+                      action={
+                        <Button
+                          variant="link"
+                          size="sm"
+                          className="h-auto min-h-0 p-0"
+                        >
+                          Turn off
+                        </Button>
+                      }
+                    >
+                      Auto-approve on · 42:10 left
+                    </StatusLine>
+                  }
+                  decisions={[
+                    { id: "deny", label: "Deny" },
+                    { id: "approve", label: "Approve", primary: true },
+                  ]}
+                  items={[
+                    {
+                      id: "r1",
+                      title: "send_message",
+                      badges: (
+                        <Badge size="sm" tone="info">
+                          Passkey
+                        </Badge>
+                      ),
+                      meta: "Mail · assistant · expires in 9 min",
+                      href: "#r1",
+                    },
+                  ]}
+                  onDecide={async () => undefined}
+                />
+              </PageSection>
+              <PageSection>
+                <SectionHeader
+                  title="Ran on their own · 3"
+                  actions={
+                    <TextLink muted href="#recent">
+                      See all
+                    </TextLink>
+                  }
+                />
+                <DataList>
+                  {ran.map((row) => (
+                    <DataListItem key={row.title}>
+                      <ListRow>
+                        <ListRowContent>
+                          <ListRowTitle>{row.title}</ListRowTitle>
+                          <ListRowMeta>{row.meta}</ListRowMeta>
+                        </ListRowContent>
+                        <ListRowTrailing>{row.time}</ListRowTrailing>
+                      </ListRow>
+                    </DataListItem>
+                  ))}
+                </DataList>
+              </PageSection>
+            </PageStack>
           </TabsContent>
           <TabsContent value="recent" className="mt-0">
             Recent decisions appear here.
