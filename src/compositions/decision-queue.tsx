@@ -225,20 +225,20 @@ function DecisionQueue({
                   <LinkAs
                     to={item.href}
                     href={item.href}
-                    className="min-w-0 truncate font-medium text-foreground no-underline hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                    className="min-w-0 break-words font-medium text-foreground no-underline hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                   >
                     {item.title}
                   </LinkAs>
                 ) : (
                   <a
                     href={item.href}
-                    className="min-w-0 truncate font-medium text-foreground no-underline hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                    className="min-w-0 break-words font-medium text-foreground no-underline hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                   >
                     {item.title}
                   </a>
                 )
               ) : (
-                <span className="min-w-0 truncate font-medium">
+                <span className="min-w-0 break-words font-medium">
                   {item.title}
                 </span>
               );
@@ -270,14 +270,14 @@ function DecisionQueue({
                       </>
                     ) : null}
                     <ListRowContent>
-                      <ListRowTitle className="flex-nowrap">
+                      <ListRowTitle className="flex-wrap sm:flex-nowrap">
                         <span id={titleId} className="contents">
                           {link}
                         </span>
                         {item.badges}
                       </ListRowTitle>
                       {item.meta ? (
-                        <ListRowMeta className="truncate">
+                        <ListRowMeta className="whitespace-normal break-words">
                           {item.meta}
                         </ListRowMeta>
                       ) : null}
