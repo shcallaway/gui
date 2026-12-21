@@ -74,7 +74,7 @@ Parts carry `data-slot` (and `data-state` where there is one) so an app styles a
 ## Tokens
 
 - **Theme.** No class: the page follows `prefers-color-scheme`. `.dark` or `.light` on the root (or `.dark` on a subtree) forces a mode. Components never use `dark:`; they read tokens. The `prefers-color-scheme` block in `theme.css` is generated from `.dark`, so each value is written once.
-- **Three layers.** Base: Radix Colors 12-step scales (`--slate-1..12`, `--indigo-*`, `--red-*`, `--green-*`, `--amber-*`, `--blue-*`; steps 1-2 backgrounds, 3-5 component fills, 6-8 borders and rings, 9-10 solid fills, 11-12 text). Functional: the shadcn/ui names (`background`, `foreground`, `card`, `popover`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `border`, `input`, `ring`, each surface with its `-foreground`), plus `success`, `warning`, `info`. Component: a component token points only at a functional one. Apps use the functional names (`bg-card`, `text-muted-foreground`). The older `surface-*`, `text-*`, `border-*`, `status-*` aliases still resolve but are deprecated and go in the next major.
+- **Stock shadcn/ui theme.** Values are shadcn's own neutral theme (new-york, default radius, Tailwind font stacks), light and dark following the OS. Functional names: the shadcn/ui names (`background`, `foreground`, `card`, `popover`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `border`, `input`, `ring`, each surface with its `-foreground`), plus `success`, `warning`, `info`. Apps use the functional names (`bg-card`, `text-muted-foreground`). The older `surface-*`, `text-*`, `border-*`, `status-*` aliases still resolve but are deprecated and go in the next major.
 - **Type.** `text-2xs` 11, `text-xs` 12, `text-ui` 13, `text-sm` 14, `text-ui-lg` 15, `text-base` 16. No 10px, and no `text-[Npx]` in gui's own code.
 - **Motion.** `duration-fast|normal|slow` and `ease-standard|emphasized` read the `--duration-*` and `--ease-*` tokens.
 - **Gate.** `bun run check` (`gui-check`) counts raw colour, size and motion literals (E1) against `.gui-check-baseline.json`. Report only; see Check kit below.
@@ -129,7 +129,7 @@ account, or add a repository list to `.gui-check.json` (or a file passed to
 
 ## Stable page frames
 
-GUI reserves the document scrollbar gutter in `theme.css` and in the React-free `/html` renderers. Its Radix integration keeps scroll locking without a second scrollbar-width offset. Inter uses a metric-adjusted local Arial fallback where available; `fonts.css` remains opt-in.
+GUI reserves the document scrollbar gutter in `theme.css` and in the React-free `/html` renderers. Its Radix integration keeps scroll locking without a second scrollbar-width offset. `fonts.css` is a deprecated no-op.
 
 `AppFrame` suppresses `AppPage` and derived template breadcrumbs on an exact same-app pathname in `nav` (including grouped items). This is independent of active nav styling: a child can highlight its parent but keep its breadcrumbs. For SSR, hash or memory routers supply `currentPath` from your router. When using custom navigation without `nav`, omit breadcrumbs on top-level pages yourself.
 

@@ -15,8 +15,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * Semantic type roles. Inter runs with cv01/ss03 everywhere; tracking tightens
- * as size grows and relaxes to normal at body sizes. Weights stay in the
+ * Semantic type roles. The font is the default system stack. Weights stay in the
  * 400 / 500 / 600 band — never 700.
  */
 const ROLES: {
@@ -135,7 +134,7 @@ export const Typography: Story = {
   render: () => (
     <Page
       title="Typography"
-      intro="Inter Variable (with cv01 + ss03 alternates) for UI and JetBrains Mono for code. The body is 14px; dense UI runs at 13px medium. Headings tighten their tracking as they grow; numbers are always tabular."
+      intro="The default system font stacks (stock shadcn). The body is 16px; dense UI runs at 13px medium. Numbers are always tabular."
     >
       <Section title="Type scale" count={ROLES.length}>
         <div className="divide-y divide-border-subtle border-y border-border-subtle">

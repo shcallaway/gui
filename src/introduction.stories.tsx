@@ -61,7 +61,7 @@ const INDEX: { group: string; entries: Entry[] }[] = [
       },
       {
         name: "Typography",
-        note: "Inter Variable, JetBrains Mono",
+        note: "System font stacks",
         id: "foundations-typography--docs",
       },
       {
