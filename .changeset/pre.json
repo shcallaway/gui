@@ -6,6 +6,8 @@
   },
   "changesets": [
     "best-in-class-prerelease",
-    "border-default-color"
+    "border-default-color",
+    "prose-reading-variant",
+    "stock-shadcn-theme"
   ]
 }

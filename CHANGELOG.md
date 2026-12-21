@@ -1,5 +1,12 @@
 # @shcallaway/gui
 
+## 4.0.0-next.2
+
+### Minor Changes
+
+- b3cacba: `Prose` gets `variant="reading"` (and `.gui-prose[data-variant="reading"]` for the `/html` renderers): the scale for notes and articles read at length, with a 17/28 body, a 40rem measure and filled surfaces instead of ruled boxes. The default prose is unchanged.
+- ddd043b: Stock shadcn/ui theme is the default: new-york, neutral, default radius, light and dark following the OS, values copied from shadcn's theming docs. Radix scales, Inter/JetBrains Mono and the house body sizing are removed; `fonts.css` is now a no-op and the `font` option of the `/html` renderers is gone.
+
 ## 4.0.0-next.1
 
 ### Patch Changes
