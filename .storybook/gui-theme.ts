@@ -18,7 +18,7 @@ export const guiTheme = create({
 
   fontBase:
     'ui-sans-serif, system-ui, -apple-system, sans-serif',
-  fontCode: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+  fontCode: 'ui-monospace, SFMono-Regular, Menlo, monospace',
 
   textColor: "#f7f8f8",
   textInverseColor: "#08090a",
