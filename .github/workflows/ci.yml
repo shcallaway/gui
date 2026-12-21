@@ -34,9 +34,6 @@ jobs:
 
       - run: bun run build-storybook
 
-      # The optional self-hosted Storybook deployment uses this image.
-      - run: docker build -f Dockerfile.storybook -t gui-storybook-ci .
-
       # Golden-screen screenshot diff (390/1440, dark/light) against baselines/golden.
       # A diff fails the job; the renders and diffs are uploaded either way.
       - run: bunx playwright-core install --with-deps chromium-headless-shell

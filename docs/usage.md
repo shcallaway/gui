@@ -150,5 +150,4 @@ before opening a PR. See the Storybook Introduction for the source layout and
 visual check workflow.
 
 To self-host Storybook, build it with `bun run build-storybook` and serve
-`storybook-static/`, or use `Dockerfile.storybook`. Set the site hostname and
-any access controls in your hosting platform.
+`storybook-static/` from any static host.
