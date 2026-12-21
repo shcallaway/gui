@@ -1,13 +1,13 @@
 import * as React from "react";
 
 import { cn } from "../lib/utils";
-/** Footer on the same frame as the header and every page. */
+/** Footer on the same frame as the header and every page; sits at the bottom of the viewport on short pages. */
 const AppFooter = React.forwardRef<HTMLElement, React.ComponentProps<"footer">>(
   ({ className, ...props }, ref) => (
     <footer
       ref={ref}
       className={cn(
-        "mx-auto w-full max-w-(--gui-frame-width) px-4 py-8 text-xs text-muted-foreground sm:px-6",
+        "mx-auto mt-auto w-full max-w-(--gui-frame-width) px-4 py-8 text-xs text-muted-foreground sm:px-6",
         className,
       )}
       {...props}

@@ -39,7 +39,7 @@ const AppShellFrame = React.forwardRef<
           {sidebar}
         </aside>
       ) : null}
-      <div className="min-w-0 flex-1">{children}</div>
+      <div className="flex min-w-0 flex-1 flex-col">{children}</div>
     </Page>
   </div>
 ));
