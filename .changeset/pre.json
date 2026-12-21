@@ -5,6 +5,7 @@
     "@shcallaway/gui": "3.0.1"
   },
   "changesets": [
-    "best-in-class-prerelease"
+    "best-in-class-prerelease",
+    "border-default-color"
   ]
 }
