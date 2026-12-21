@@ -43,11 +43,15 @@ export const Default: Story = page();
 
 const { resource: _resource, ...bare } = consentFixture;
 
-export const Empty: Story = page({
-  client: { id: "mcp_9f2c41d0a7" },
-  grants: "Everything this server's tools can do.",
-  form: { action: "/oauth/decide", hidden: { request_id: "req_1" } },
-}, {}, bare);
+export const Empty: Story = page(
+  {
+    client: { id: "mcp_9f2c41d0a7" },
+    grants: "Everything this server's tools can do.",
+    form: { action: "/oauth/decide", hidden: { request_id: "req_1" } },
+  },
+  {},
+  bare,
+);
 
 export const ErrorState: Story = page({
   error: "That token is not valid. Check it and try again.",

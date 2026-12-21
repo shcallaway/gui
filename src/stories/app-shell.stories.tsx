@@ -28,7 +28,6 @@ import { Badge } from "../primitives/badge";
 import { Button } from "../primitives/button";
 import { Card, CardBody } from "../primitives/card";
 import { Input } from "../primitives/input";
-
 /**
  * The one app shell: shadcn's sidebar layout. A collapsible sidebar with the
  * brand, grouped navigation and the account menu in its footer (a sheet on a
@@ -36,6 +35,8 @@ import { Input } from "../primitives/input";
  * (`ListPage`, `DetailPage`, `SettingsPage`, `FormPage`, `ReportPage`) render
  * inside it. There are no frame widths or alternative frames.
  */
+import { noop } from "./_helpers";
+
 const meta = {
   title: "Layouts/AppShell",
   component: AppShell,
@@ -94,7 +95,7 @@ const shell = {
   user: {
     name: "Ada Example",
     email: "ada@example.com",
-    onSignOut: () => {},
+    onSignOut: noop,
   },
 };
 

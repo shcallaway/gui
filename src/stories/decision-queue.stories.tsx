@@ -11,7 +11,10 @@ const decisions = [
   { id: "approve", label: "Approve", primary: true },
 ];
 
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const wait = (ms: number) =>
+  new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
 
 /**
  * Anything that waits for a person's yes or no. Per-item decisions on every

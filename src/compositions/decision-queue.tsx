@@ -81,6 +81,233 @@ function orderDecisions(decisions: QueueDecision[]) {
   ];
 }
 
+type Decide = (decision: string, ids: string[]) => Promise<void>;
+
+function selectAllLabel(total: number, maxSelection: number): string {
+  return total > maxSelection
+    ? `Select first ${maxSelection} of ${total}`
+    : `Select all ${total}`;
+}
+
+function selectAllState(
+  allPicked: boolean,
+  selectedCount: number,
+): boolean | "indeterminate" {
+  if (allPicked) return true;
+  return selectedCount > 0 ? "indeterminate" : false;
+}
+
+const itemLinkClass =
+  "min-w-0 break-words font-medium text-foreground no-underline hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm";
+
+function ItemTitle({
+  item,
+  linkAs: LinkAs,
+}: {
+  item: QueueItem;
+  linkAs: React.ElementType | undefined;
+}) {
+  if (!item.href) {
+    return (
+      <span className="min-w-0 break-words font-medium">{item.title}</span>
+    );
+  }
+  if (LinkAs) {
+    return (
+      <LinkAs to={item.href} href={item.href} className={itemLinkClass}>
+        {item.title}
+      </LinkAs>
+    );
+  }
+  return (
+    <a href={item.href} className={itemLinkClass}>
+      {item.title}
+    </a>
+  );
+}
+
+function SelectionBar({
+  total,
+  maxSelection,
+  selectable,
+  selected,
+  allPicked,
+  ordered,
+  busy,
+  setPicked,
+  decide,
+}: {
+  total: number;
+  maxSelection: number;
+  selectable: QueueItem[];
+  selected: QueueItem[];
+  allPicked: boolean;
+  ordered: QueueDecision[];
+  busy: Busy;
+  setPicked: (picked: Set<string>) => void;
+  decide: Decide;
+}) {
+  const selectionBlocked = selected.some((item) => item.blockedReason);
+  return (
+    <div
+      data-slot="decision-queue-selection"
+      className="flex min-h-8 min-w-0 items-center justify-between gap-3 px-4"
+    >
+      <label className="flex items-center gap-3 text-ui text-muted-foreground">
+        <Checkbox
+          aria-label={selectAllLabel(total, maxSelection)}
+          checked={selectAllState(allPicked, selected.length)}
+          onCheckedChange={(value) =>
+            setPicked(
+              value === true
+                ? new Set(selectable.map((item) => item.id))
+                : new Set(),
+            )
+          }
+        />
+        {selected.length > 0
+          ? `${selected.length} selected`
+          : selectAllLabel(total, maxSelection)}
+      </label>
+      {selected.length > 0 ? (
+        <ActionBar pinned className="sm:justify-end">
+          {ordered.map((decision) => (
+            <Button
+              key={decision.id}
+              size="sm"
+              variant={decision.primary ? "default" : "outline"}
+              loading={busy?.decision === decision.id && busy.ids.length > 1}
+              disabled={
+                busy !== null || (decision.primary === true && selectionBlocked)
+              }
+              onClick={() =>
+                void decide(
+                  decision.id,
+                  selected.map((item) => item.id),
+                )
+              }
+            >
+              {decision.bulkLabel?.(selected.length) ??
+                `${decision.label} ${selected.length}`}
+            </Button>
+          ))}
+        </ActionBar>
+      ) : null}
+    </div>
+  );
+}
+
+function QueueRow({
+  item,
+  titleId,
+  bulk,
+  checked,
+  pickedCount,
+  maxSelection,
+  ordered,
+  busy,
+  linkAs,
+  toggle,
+  decide,
+}: {
+  item: QueueItem;
+  titleId: string;
+  bulk: boolean;
+  checked: boolean;
+  pickedCount: number;
+  maxSelection: number;
+  ordered: QueueDecision[];
+  busy: Busy;
+  linkAs: React.ElementType | undefined;
+  toggle: (id: string, on: boolean) => void;
+  decide: Decide;
+}) {
+  const selectId = `${titleId}-select`;
+  const reasonId = `${titleId}-reason`;
+  const rowBusy = busy?.ids.includes(item.id) ?? false;
+  return (
+    <DataListItem>
+      <ListRow
+        interactive={false}
+        active={checked}
+        className={cn(
+          "py-2.5",
+          bulk &&
+            "grid-cols-[auto_minmax(0,1fr)] sm:grid-cols-[auto_minmax(0,1fr)_auto]",
+        )}
+      >
+        {bulk ? (
+          <>
+            <span id={selectId} className="sr-only">
+              Select
+            </span>
+            <Checkbox
+              checked={checked}
+              disabled={!checked && pickedCount >= maxSelection}
+              onCheckedChange={(value) => toggle(item.id, value === true)}
+              aria-labelledby={`${selectId} ${titleId}`}
+              className="row-span-2 self-start mt-0.5 sm:row-span-1 sm:self-center sm:mt-0"
+            />
+          </>
+        ) : null}
+        <ListRowContent>
+          <ListRowTitle className="flex-wrap sm:flex-nowrap">
+            <span id={titleId} className="contents">
+              <ItemTitle item={item} linkAs={linkAs} />
+            </span>
+            {item.badges}
+          </ListRowTitle>
+          {item.meta ? (
+            <ListRowMeta className="whitespace-normal break-words">
+              {item.meta}
+            </ListRowMeta>
+          ) : null}
+        </ListRowContent>
+        <div
+          data-slot="decision-queue-actions"
+          className={cn(
+            "flex min-w-0 flex-wrap items-center justify-end gap-2",
+            bulk && "col-start-2 sm:col-start-auto",
+          )}
+        >
+          {item.blockedReason ? (
+            <span
+              id={reasonId}
+              className="min-w-0 text-xs text-muted-foreground"
+            >
+              {item.blockedReason}
+            </span>
+          ) : null}
+          {ordered.map((decision) => (
+            <Button
+              key={decision.id}
+              id={`${titleId}-${decision.id}`}
+              aria-labelledby={`${titleId}-${decision.id} ${titleId}`}
+              aria-describedby={
+                decision.primary && item.blockedReason ? reasonId : undefined
+              }
+              size="sm"
+              variant={decision.primary ? "default" : "outline"}
+              loading={
+                rowBusy &&
+                busy?.decision === decision.id &&
+                busy.ids.length === 1
+              }
+              disabled={
+                busy !== null ||
+                (decision.primary === true && Boolean(item.blockedReason))
+              }
+              onClick={() => void decide(decision.id, [item.id])}
+            >
+              {decision.label}
+            </Button>
+          ))}
+        </div>
+      </ListRow>
+    </DataListItem>
+  );
+}
+
 /**
  * The pattern for anything that waits for a person's yes or no: approvals,
  * reviews, invitations. Each row carries its own decisions, so one item is
@@ -112,7 +339,6 @@ function DecisionQueue({
   const selectable = items.slice(0, maxSelection);
   const allPicked =
     selectable.length > 0 && selectable.every((item) => picked.has(item.id));
-  const selectionBlocked = selected.some((item) => item.blockedReason);
 
   async function decide(decision: string, ids: string[]) {
     setBusy({ decision, ids });
@@ -154,183 +380,35 @@ function DecisionQueue({
       ) : (
         <>
           {bulk ? (
-            <div
-              data-slot="decision-queue-selection"
-              className="flex min-h-8 min-w-0 items-center justify-between gap-3 px-4"
-            >
-              <label className="flex items-center gap-3 text-ui text-muted-foreground">
-                <Checkbox
-                  aria-label={
-                    items.length > maxSelection
-                      ? `Select first ${maxSelection} of ${items.length}`
-                      : `Select all ${items.length}`
-                  }
-                  checked={
-                    allPicked
-                      ? true
-                      : selected.length > 0
-                        ? "indeterminate"
-                        : false
-                  }
-                  onCheckedChange={(value) =>
-                    setPicked(
-                      value === true
-                        ? new Set(selectable.map((item) => item.id))
-                        : new Set(),
-                    )
-                  }
-                />
-                {selected.length > 0
-                  ? `${selected.length} selected`
-                  : items.length > maxSelection
-                    ? `Select first ${maxSelection} of ${items.length}`
-                    : `Select all ${items.length}`}
-              </label>
-              {selected.length > 0 ? (
-                <ActionBar pinned className="sm:justify-end">
-                  {ordered.map((decision) => (
-                    <Button
-                      key={decision.id}
-                      size="sm"
-                      variant={decision.primary ? "default" : "outline"}
-                      loading={
-                        busy?.decision === decision.id && busy.ids.length > 1
-                      }
-                      disabled={
-                        busy !== null ||
-                        (decision.primary === true && selectionBlocked)
-                      }
-                      onClick={() =>
-                        void decide(
-                          decision.id,
-                          selected.map((item) => item.id),
-                        )
-                      }
-                    >
-                      {decision.bulkLabel?.(selected.length) ??
-                        `${decision.label} ${selected.length}`}
-                    </Button>
-                  ))}
-                </ActionBar>
-              ) : null}
-            </div>
+            <SelectionBar
+              total={items.length}
+              maxSelection={maxSelection}
+              selectable={selectable}
+              selected={selected}
+              allPicked={allPicked}
+              ordered={ordered}
+              busy={busy}
+              setPicked={setPicked}
+              decide={decide}
+            />
           ) : null}
           <DataList>
-            {items.map((item, index) => {
-              const titleId = `${queueId}-item-${index}`;
-              const selectId = `${titleId}-select`;
-              const reasonId = `${titleId}-reason`;
-              const checked = picked.has(item.id);
-              const rowBusy = busy?.ids.includes(item.id) ?? false;
-              const link = item.href ? (
-                LinkAs ? (
-                  <LinkAs
-                    to={item.href}
-                    href={item.href}
-                    className="min-w-0 break-words font-medium text-foreground no-underline hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
-                  >
-                    {item.title}
-                  </LinkAs>
-                ) : (
-                  <a
-                    href={item.href}
-                    className="min-w-0 break-words font-medium text-foreground no-underline hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
-                  >
-                    {item.title}
-                  </a>
-                )
-              ) : (
-                <span className="min-w-0 break-words font-medium">
-                  {item.title}
-                </span>
-              );
-              return (
-                <DataListItem key={item.id}>
-                  <ListRow
-                    interactive={false}
-                    active={checked}
-                    className={cn(
-                      "py-2.5",
-                      bulk &&
-                        "grid-cols-[auto_minmax(0,1fr)] sm:grid-cols-[auto_minmax(0,1fr)_auto]",
-                    )}
-                  >
-                    {bulk ? (
-                      <>
-                        <span id={selectId} className="sr-only">
-                          Select
-                        </span>
-                        <Checkbox
-                          checked={checked}
-                          disabled={!checked && picked.size >= maxSelection}
-                          onCheckedChange={(value) =>
-                            toggle(item.id, value === true)
-                          }
-                          aria-labelledby={`${selectId} ${titleId}`}
-                          className="row-span-2 self-start mt-0.5 sm:row-span-1 sm:self-center sm:mt-0"
-                        />
-                      </>
-                    ) : null}
-                    <ListRowContent>
-                      <ListRowTitle className="flex-wrap sm:flex-nowrap">
-                        <span id={titleId} className="contents">
-                          {link}
-                        </span>
-                        {item.badges}
-                      </ListRowTitle>
-                      {item.meta ? (
-                        <ListRowMeta className="whitespace-normal break-words">
-                          {item.meta}
-                        </ListRowMeta>
-                      ) : null}
-                    </ListRowContent>
-                    <div
-                      data-slot="decision-queue-actions"
-                      className={cn(
-                        "flex min-w-0 flex-wrap items-center justify-end gap-2",
-                        bulk && "col-start-2 sm:col-start-auto",
-                      )}
-                    >
-                      {item.blockedReason ? (
-                        <span
-                          id={reasonId}
-                          className="min-w-0 text-xs text-muted-foreground"
-                        >
-                          {item.blockedReason}
-                        </span>
-                      ) : null}
-                      {ordered.map((decision) => (
-                        <Button
-                          key={decision.id}
-                          id={`${titleId}-${decision.id}`}
-                          aria-labelledby={`${titleId}-${decision.id} ${titleId}`}
-                          aria-describedby={
-                            decision.primary && item.blockedReason
-                              ? reasonId
-                              : undefined
-                          }
-                          size="sm"
-                          variant={decision.primary ? "default" : "outline"}
-                          loading={
-                            rowBusy &&
-                            busy?.decision === decision.id &&
-                            busy.ids.length === 1
-                          }
-                          disabled={
-                            busy !== null ||
-                            (decision.primary === true &&
-                              Boolean(item.blockedReason))
-                          }
-                          onClick={() => void decide(decision.id, [item.id])}
-                        >
-                          {decision.label}
-                        </Button>
-                      ))}
-                    </div>
-                  </ListRow>
-                </DataListItem>
-              );
-            })}
+            {items.map((item, index) => (
+              <QueueRow
+                key={item.id}
+                item={item}
+                titleId={`${queueId}-item-${index}`}
+                bulk={bulk}
+                checked={picked.has(item.id)}
+                pickedCount={picked.size}
+                maxSelection={maxSelection}
+                ordered={ordered}
+                busy={busy}
+                linkAs={LinkAs}
+                toggle={toggle}
+                decide={decide}
+              />
+            ))}
           </DataList>
           <ActionMessage tone="error">{error}</ActionMessage>
           <ActionMessage tone="notice">{notice}</ActionMessage>

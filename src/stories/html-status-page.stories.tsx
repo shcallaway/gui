@@ -56,10 +56,14 @@ export const Default: Story = page();
 
 const { brand: _brand, message: _message, ...bare } = base;
 
-export const Empty: Story = page({
-  tone: "neutral",
-  title: "Nothing to do here",
-}, {}, bare);
+export const Empty: Story = page(
+  {
+    tone: "neutral",
+    title: "Nothing to do here",
+  },
+  {},
+  bare,
+);
 
 export const ErrorState: Story = page({
   tone: "danger",

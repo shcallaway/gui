@@ -51,9 +51,13 @@ export const Default: Story = page({
 
 const { previous: _previous, next: _next, meta: _meta, ...bare } = docsFixture;
 
-export const Empty: Story = page({
-  sections: [],
-}, {}, bare);
+export const Empty: Story = page(
+  {
+    sections: [],
+  },
+  {},
+  bare,
+);
 
 export const ErrorState: Story = page({
   status: { live: { url: deadHealthUrl } },

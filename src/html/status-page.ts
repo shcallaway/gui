@@ -59,9 +59,7 @@ export interface StatusPageOptions {
 /** Inline stylesheet shared by every /html page. Generated from theme.css. */
 export const statusPageCss = htmlCss;
 
-function toMessages(
-  message: StatusPageOptions["message"],
-): readonly string[] {
+function toMessages(message: StatusPageOptions["message"]): readonly string[] {
   if (message === undefined) return [];
   return typeof message === "string" ? [message] : message;
 }

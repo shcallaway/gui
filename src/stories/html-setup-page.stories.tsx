@@ -63,16 +63,27 @@ export const Default: Story = page({
   ],
 });
 
-const { status: _status, connections: _connections, notice: _notice, troubleshooting: _troubleshooting, endpoint: _endpoint, ...bare } = setupFixture;
+const {
+  status: _status,
+  connections: _connections,
+  notice: _notice,
+  troubleshooting: _troubleshooting,
+  endpoint: _endpoint,
+  ...bare
+} = setupFixture;
 
-export const Empty: Story = page({
-  steps: [
-    {
-      title: "Add the endpoint to your client",
-      blocks: ["Ask whoever runs this server for its address and a token."],
-    },
-  ],
-}, {}, bare);
+export const Empty: Story = page(
+  {
+    steps: [
+      {
+        title: "Add the endpoint to your client",
+        blocks: ["Ask whoever runs this server for its address and a token."],
+      },
+    ],
+  },
+  {},
+  bare,
+);
 
 export const NeedsSetup: Story = page({
   status: {

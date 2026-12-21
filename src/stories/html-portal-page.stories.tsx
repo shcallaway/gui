@@ -51,10 +51,14 @@ export const Default: Story = page({
 
 const { copy: _copy, ...bare } = portalFixture;
 
-export const Empty: Story = page({
-  sections: [],
-  actions: [{ label: "Sign in", href: "/login", variant: "primary" }],
-}, {}, bare);
+export const Empty: Story = page(
+  {
+    sections: [],
+    actions: [{ label: "Sign in", href: "/login", variant: "primary" }],
+  },
+  {},
+  bare,
+);
 
 export const ErrorState: Story = page({
   status: { live: { url: deadHealthUrl } },

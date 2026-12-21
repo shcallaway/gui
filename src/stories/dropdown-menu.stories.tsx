@@ -11,6 +11,7 @@ import {
   DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "../primitives/dropdown-menu";
+import { noop } from "./_helpers";
 
 const meta = {
   title: "Primitives/DropdownMenu",
@@ -31,10 +32,10 @@ export const Default: Story = {
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuLabel>Actions</DropdownMenuLabel>
-        <DropdownMenuItem onSelect={() => {}}>Download</DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => {}}>Open location</DropdownMenuItem>
+        <DropdownMenuItem onSelect={noop}>Download</DropdownMenuItem>
+        <DropdownMenuItem onSelect={noop}>Open location</DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem variant="destructive" onSelect={() => {}}>
+        <DropdownMenuItem variant="destructive" onSelect={noop}>
           Delete
         </DropdownMenuItem>
       </DropdownMenuContent>

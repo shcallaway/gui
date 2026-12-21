@@ -88,6 +88,19 @@ type SortKey = "tool" | "uses" | "failRate";
 const sortValue = (r: Row, key: SortKey) =>
   key === "failRate" ? Number.parseFloat(r.failRate) : r[key];
 
+function compare(a: string | number, b: string | number): number {
+  if (a < b) return -1;
+  return a > b ? 1 : 0;
+}
+
+function selectAllState(
+  all: boolean,
+  some: boolean,
+): boolean | "indeterminate" {
+  if (all) return true;
+  return some ? "indeterminate" : false;
+}
+
 function SelectableTable() {
   const [sort, setSort] = React.useState<{
     key: SortKey;
@@ -97,10 +110,8 @@ function SelectableTable() {
     () => new Set(["Read", "Edit"]),
   );
 
-  const sorted = [...rows].sort((a, b) => {
-    const av = sortValue(a, sort.key);
-    const bv = sortValue(b, sort.key);
-    const cmp = av < bv ? -1 : av > bv ? 1 : 0;
+  const sorted = rows.toSorted((a, b) => {
+    const cmp = compare(sortValue(a, sort.key), sortValue(b, sort.key));
     return sort.dir === "asc" ? cmp : -cmp;
   });
   const headerSort = (key: SortKey): TableSortDirection =>
@@ -132,7 +143,7 @@ function SelectableTable() {
             <TableHead checkbox>
               <Checkbox
                 aria-label="Select all rows"
-                checked={all ? true : some ? "indeterminate" : false}
+                checked={selectAllState(all, some)}
                 onCheckedChange={(v) =>
                   setSelected(v ? new Set(rows.map((r) => r.tool)) : new Set())
                 }

@@ -63,7 +63,10 @@ export const InViewport: Story = {
   render: () => (
     <div className="h-72">
       <ToastViewport>
-        <Toast role="status">
+        <Toast
+          // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- Toast renders a div; role carries the live-region semantics
+          role="status"
+        >
           <ToastTitle>Link copied</ToastTitle>
           <ToastClose />
         </Toast>

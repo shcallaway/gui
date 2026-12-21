@@ -313,7 +313,8 @@ function ShellBreadcrumb({
             <BreadcrumbItem
               // oxlint-disable-next-line react/no-array-index-key -- crumb labels can repeat and crumbs have no id
               key={index}
-              className={last ? "" : "shrink-0"}>
+              className={last ? "" : "shrink-0"}
+            >
               {last || !target ? (
                 <BreadcrumbCurrent>{crumb.label}</BreadcrumbCurrent>
               ) : (
