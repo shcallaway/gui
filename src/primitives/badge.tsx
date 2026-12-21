@@ -5,15 +5,15 @@ import { cn } from "../lib/utils";
 import type { Tone } from "../lib/tone";
 
 const badgeVariants = cva(
-  "inline-flex min-w-0 max-w-full w-fit items-center gap-1 rounded-full border font-medium leading-snug tabular-nums transition-colors [overflow-wrap:break-word]",
+  "inline-flex min-w-0 max-w-full w-fit items-center gap-1 rounded-md border font-medium leading-snug tabular-nums transition-colors [overflow-wrap:break-word]",
   {
     variants: {
       variant: {
-        default: "border-transparent bg-secondary text-secondary-foreground",
+        default: "border-transparent bg-primary text-primary-foreground",
         secondary: "border-transparent bg-secondary text-secondary-foreground",
-        outline: "border-transparent bg-secondary text-secondary-foreground",
+        outline: "text-foreground",
         neutral: "border-transparent bg-secondary text-secondary-foreground",
-        // Status variants are soft tints so a row of them reads calm.
+        // Status tones (shared with Alert, StatusDot, Toast) are an extension: shadcn has none.
         destructive:
           "border-transparent bg-destructive/10 text-[color-mix(in_oklab,var(--destructive)_80%,var(--foreground))]",
         success:

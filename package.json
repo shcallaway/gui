@@ -85,6 +85,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.5.10",
     "@changesets/cli": "^2.31.1",
+    "@radix-ui/colors": "^3.0.0",
     "@storybook/addon-a11y": "^10.5.7",
     "@storybook/addon-docs": "^10.5.7",
     "@storybook/addon-themes": "^10.5.7",

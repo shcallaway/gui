@@ -29,7 +29,7 @@ const toastVariants = cva("", {
   variants: {
     variant: {
       // A card in the viewport: title, description, actions, dismiss.
-      card: "pointer-events-auto relative block min-w-0 rounded-lg border border-border bg-popover px-3.5 py-3 text-ui leading-relaxed text-popover-foreground shadow-floating transition-colors duration-normal has-[[data-toast-close]]:pr-9",
+      card: "pointer-events-auto relative block min-w-0 rounded-lg border bg-popover px-3.5 py-3 text-sm leading-relaxed text-popover-foreground shadow-md transition-colors duration-normal has-[[data-toast-close]]:pr-9",
       // A one-line, non-interactive result pill, centred at the bottom.
       pill: "pointer-events-none fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-50 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full border border-border bg-foreground px-4 py-2 text-center font-mono text-ui font-medium leading-snug text-background shadow-lg [overflow-wrap:anywhere]",
     },

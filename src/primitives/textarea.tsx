@@ -4,20 +4,19 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/utils";
 
 const textareaVariants = cva(
-  "flex w-full resize-y rounded-md transition-colors duration-normal placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/30 disabled:cursor-not-allowed disabled:opacity-50",
+  "flex min-h-16 w-full resize-y rounded-md transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       variant: {
-        default:
-          "border border-input bg-card shadow-raised hover:border-foreground/20",
+        default: "border border-input bg-transparent shadow-xs",
         // Matches Input's ghost: no chrome until focus commits to it.
         ghost:
-          "border border-transparent bg-muted shadow-none focus-visible:bg-card",
+          "border border-transparent bg-muted shadow-none focus-visible:bg-transparent",
       },
       size: {
-        sm: "px-1.5 py-1 text-xs touch:text-base",
-        default: "px-2.5 py-1.5 text-ui touch:text-base",
-        lg: "px-3 py-2 text-sm touch:text-base",
+        sm: "px-2.5 py-1 text-sm touch:text-base",
+        default: "px-3 py-2 text-sm touch:text-base",
+        lg: "px-3 py-2.5 text-sm touch:text-base",
       },
     },
     defaultVariants: {

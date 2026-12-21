@@ -39,7 +39,7 @@ export interface TooltipContentProps
   shortcut?: string[];
 }
 
-/** Compact dark-surface label: 12px text, popover chrome, optional shortcut. */
+/** shadcn/ui tooltip: inverted label, optional shortcut. */
 const TooltipContent = React.forwardRef<
   React.ElementRef<typeof TooltipPrimitive.Content>,
   TooltipContentProps
@@ -49,7 +49,7 @@ const TooltipContent = React.forwardRef<
       ref={ref}
       sideOffset={sideOffset}
       className={cn(
-        "z-50 flex max-w-xs items-center gap-2 rounded-md border border-border bg-popover px-2 py-1 text-xs font-medium text-popover-foreground shadow-floating [overflow-wrap:anywhere]",
+        "z-50 flex max-w-xs items-center gap-2 rounded-md bg-foreground px-3 py-1.5 text-xs text-background [overflow-wrap:anywhere]",
         className,
       )}
       {...props}

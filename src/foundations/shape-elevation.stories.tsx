@@ -25,16 +25,16 @@ const RADII: { label: string; className: string }[] = [
 // Semantic shadow tokens defined in theme.css and consumed by components.
 const SHADOWS: { label: string; className: string }[] = [
   {
-    label: "shadow-raised · form controls (Input, Select, Checkbox)",
-    className: "shadow-raised",
+    label: "shadow-sm · form controls (Input, Select, Checkbox)",
+    className: "shadow-sm",
   },
   {
-    label: "shadow-floating · menus and popovers (DropdownMenu)",
-    className: "shadow-floating",
+    label: "shadow-md · menus and popovers (DropdownMenu)",
+    className: "shadow-md",
   },
   {
-    label: "shadow-overlay · dialogs and sheets (Sheet, Dialog)",
-    className: "shadow-overlay",
+    label: "shadow-lg · dialogs and sheets (Sheet, Dialog)",
+    className: "shadow-lg",
   },
 ];
 

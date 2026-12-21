@@ -15,14 +15,14 @@ const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     data-slot="dialog-overlay"
-    className={cn("fixed inset-0 z-50 bg-scrim backdrop-blur-[2px]", className)}
+    className={cn("fixed inset-0 z-50 bg-scrim", className)}
     {...props}
   />
 ));
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
 const dialogContentVariants = cva(
-  "fixed left-1/2 top-1/2 z-50 min-w-0 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-xl border border-border bg-popover p-4 text-popover-foreground shadow-overlay focus:outline-none sm:p-5",
+  "fixed left-1/2 top-1/2 z-50 min-w-0 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-lg border bg-background p-6 text-foreground shadow-lg focus:outline-none",
   {
     variants: {
       size: { sm: "max-w-sm", md: "max-w-md", lg: "max-w-xl" },

@@ -4,22 +4,20 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/utils";
 
 const inputVariants = cva(
-  "flex min-w-0 w-full rounded-md transition-colors duration-normal file:border-0 file:bg-transparent file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/30 disabled:cursor-not-allowed disabled:opacity-50",
+  "flex min-w-0 w-full rounded-md transition-[color,box-shadow] outline-none file:border-0 file:bg-transparent file:font-medium placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       variant: {
-        default:
-          "border border-input bg-card shadow-raised hover:border-foreground/20",
+        default: "border border-input bg-transparent shadow-xs",
         // Toolbar search: no chrome until focus commits to it.
         ghost:
-          "border border-transparent bg-muted shadow-none focus-visible:bg-card",
+          "border border-transparent bg-muted shadow-none focus-visible:bg-transparent",
       },
       size: {
-        // Inline/table density — pairs with Button size="sm".
-        sm: "h-7 px-1.5 py-0.5 text-xs file:text-xs touch:h-9 touch:text-base",
+        sm: "h-8 px-2.5 py-0.5 text-sm file:text-sm touch:h-9 touch:text-base",
         default:
-          "h-8 px-2.5 py-1 text-ui file:text-ui touch:h-10 touch:text-base",
-        lg: "h-9 px-3 py-1 text-sm file:text-sm touch:h-11 touch:text-base",
+          "h-9 px-3 py-1 text-sm file:text-sm touch:h-10 touch:text-base",
+        lg: "h-10 px-3 py-2 text-sm file:text-sm touch:h-11 touch:text-base",
       },
     },
     defaultVariants: {

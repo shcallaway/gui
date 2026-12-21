@@ -5,18 +5,15 @@ import { cn } from "../lib/utils";
 import type { Tone } from "../lib/tone";
 
 const alertVariants = cva(
-  "relative min-w-0 w-full rounded-lg border px-4 py-3 text-sm [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:size-4 [&>svg+div]:translate-y-[-3px] [&>svg~*]:pl-7",
+  "relative min-w-0 w-full rounded-lg border bg-card px-4 py-3 text-sm [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:size-4 [&>svg+div]:translate-y-[-3px] [&>svg~*]:pl-7",
   {
     variants: {
       variant: {
-        default: "border-border bg-background text-foreground",
-        destructive:
-          "border-destructive/40 bg-destructive/[0.04] text-foreground [&>svg]:text-destructive",
-        warning:
-          "border-warning/40 bg-warning/[0.05] text-foreground [&>svg]:text-warning",
-        success:
-          "border-success/40 bg-success/[0.04] text-foreground [&>svg]:text-success",
-        info: "border-info/40 bg-info/[0.04] text-foreground [&>svg]:text-info",
+        default: "text-card-foreground",
+        destructive: "text-destructive [&>svg]:text-current",
+        warning: "text-card-foreground [&>svg]:text-warning",
+        success: "text-card-foreground [&>svg]:text-success",
+        info: "text-card-foreground [&>svg]:text-info",
       },
     },
     defaultVariants: {
