@@ -1,6 +1,6 @@
 {
   "name": "@shcallaway/gui",
-  "version": "3.0.1",
+  "version": "4.0.0-next.0",
   "description": "React components, design tokens, and page templates",
   "type": "module",
   "license": "MIT",
