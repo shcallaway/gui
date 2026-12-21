@@ -19,7 +19,6 @@
       },
       "devDependencies": {
         "@changesets/cli": "^2.31.1",
-        "@radix-ui/colors": "^3.0.0",
         "@shcallaway/lint": "https://github.com/shcallaway/lint/releases/download/v0.1.6/shcallaway-lint-0.1.6.tgz",
         "@storybook/addon-a11y": "^10.5.7",
         "@storybook/addon-docs": "^10.5.7",
@@ -32,7 +31,6 @@
         "react-dom": "^19.2.8",
         "remark-gfm": "^4.0.1",
         "storybook": "^10.5.7",
-        "tailwindcss": "^4.3.3",
         "tsup": "^8.5.1",
         "typescript": "7.1.2",
         "vite": "^8.2.1",
@@ -378,8 +376,6 @@
     "@oxlint/binding-win32-ia32-msvc": ["@oxlint/binding-win32-ia32-msvc@1.99.0", "", { "os": "win32", "cpu": "ia32" }, "sha512-LyN3w9BtJrkggacsffwNXLJKvx+ydveygD0hF4A/XbTnyvHBTY6NU8499rjhI3hCJjgbgDpcCVNx0vFY8i6paw=="],
 
     "@oxlint/binding-win32-x64-msvc": ["@oxlint/binding-win32-x64-msvc@1.99.0", "", { "os": "win32", "cpu": "x64" }, "sha512-HS6hOYbN2zJIM2mPND4V4Tnj+vx1FBLhdo/zZQh9+RHRvZ4WfMgVVfP4V4xF5Yj51aAs9HI3eFIjbf4ssaMfJQ=="],
-
-    "@radix-ui/colors": ["@radix-ui/colors@3.0.0", "", {}, "sha512-FUOsGBkHrYJwCSEtWRCIfQbZG7q1e6DgxCIOe1SUQzDe/7rXXeA47s8yCn6fuTNQAj1Zq4oTFi9Yjp3wzElcxg=="],
 
     "@radix-ui/primitive": ["@radix-ui/primitive@1.1.7", "", {}, "sha512-rqWnm76nYT8HoNNqEjpgJ7Pw/DrBj5iBTrmEPo6HTX5+VJyBNOqTdv4g89G63HuR5g0AaENoAcH7Is5fF2kZ8Q=="],
 

@@ -14,9 +14,7 @@ const SectionLabel = React.forwardRef<
     headingLevel?: 2 | 3 | 4;
   }
 >(({ className, children, count, right, headingLevel, ...props }, ref) => {
-  const Comp = headingLevel
-    ? (`h${headingLevel}` as "h2" | "h3" | "h4")
-    : "div";
+  const Comp = headingLevel ? (`h${headingLevel}` as const) : "div";
   return (
     <Comp
       ref={ref as React.Ref<HTMLHeadingElement & HTMLDivElement>}

@@ -147,7 +147,7 @@ function SelectionBar({
   setPicked: (picked: Set<string>) => void;
   decide: Decide;
 }) {
-  const selectionBlocked = selected.some((item) => item.blockedReason);
+  const selectionBlocked = selected.some((item) => Boolean(item.blockedReason));
   return (
     <div
       data-slot="decision-queue-selection"

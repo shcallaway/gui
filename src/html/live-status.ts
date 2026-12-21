@@ -87,7 +87,7 @@ export function renderStatus(
     : "";
   const badge = renderBadge(state, `role="status"${live}`);
   if (!detail) return badge;
-  const hasLine = state.detail || status.live;
+  const hasLine = Boolean(state.detail) || Boolean(status.live);
   return `${badge}${hasLine ? `<span class="gui-status-detail" data-live-detail${state.detail ? "" : " hidden"}>${escapeHtml(state.detail ?? "")}</span>` : ""}`;
 }
 
@@ -99,7 +99,7 @@ function jsonForScript(value: unknown): string {
     .replace(/\u2029/g, "\\u2029");
 }
 
-export function resolveLive(live: LiveStatusOptions | true | undefined) {
+function resolveLive(live: LiveStatusOptions | true | undefined) {
   if (!live) return null;
   const o: LiveStatusOptions = live === true ? {} : live;
   const map: Record<string, { tone: HtmlTone; label?: string }> = {};

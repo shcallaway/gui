@@ -42,7 +42,7 @@ export interface TooltipContentProps extends React.ComponentPropsWithoutRef<
 
 /** shadcn/ui tooltip: inverted label, optional shortcut. */
 const TooltipContent = React.forwardRef<
-  React.ElementRef<typeof TooltipPrimitive.Content>,
+  React.ComponentRef<typeof TooltipPrimitive.Content>,
   TooltipContentProps
 >(({ className, sideOffset = 6, shortcut, children, ...props }, ref) => (
   <TooltipPrimitive.Portal>

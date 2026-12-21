@@ -14,7 +14,7 @@ export function escapeHtml(value: unknown): string {
 /** A URL a rendered page may link to: web, same-site, anchor or mail. */
 const SAFE_HREF = /^(?:https?:\/\/|\/(?!\/)|#|mailto:)/i;
 
-export function safeHref(href: string): string | null {
+function safeHref(href: string): string | null {
   const value = href.trim();
   return SAFE_HREF.test(value) ? value : null;
 }
@@ -34,6 +34,7 @@ export function linkAttrs(href: string): string {
  * data can never inject markup or a `javascript:` link.
  */
 export function renderInline(text: string): string {
+  // oxlint-disable-next-line typescript/no-unnecessary-type-conversion -- data from untyped JS callers may not be a string; coercing keeps the renderer from throwing
   return String(text)
     .split(/(`[^`]*`)/)
     .map((part, index) => {

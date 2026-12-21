@@ -48,12 +48,10 @@ const CardTitle = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"div"> & { headingLevel?: 2 | 3 | 4 }
 >(({ className, headingLevel, ...props }, ref) => {
-  const Comp = headingLevel
-    ? (`h${headingLevel}` as "h2" | "h3" | "h4")
-    : "div";
+  const Comp = headingLevel ? (`h${headingLevel}` as const) : "div";
   return (
     <Comp
-      ref={ref as React.Ref<HTMLHeadingElement & HTMLDivElement>}
+      ref={ref}
       data-slot="card-title"
       className={cn(
         "min-w-0 font-semibold leading-snug tracking-tight [overflow-wrap:anywhere]",

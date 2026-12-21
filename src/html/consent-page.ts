@@ -69,7 +69,9 @@ export interface ConsentPageOptions extends Omit<
  */
 export function renderConsentPage(options: ConsentPageOptions): string {
   const { client, form } = options;
-  const clientName = client.name?.trim() || client.id;
+  const trimmedName = client.name?.trim();
+  const clientName =
+    trimmedName === undefined || trimmedName === "" ? client.id : trimmedName;
   const heading = `Authorize ${clientName}`;
   const buttonName = escapeHtml(form.buttonName ?? "action");
   const logo =

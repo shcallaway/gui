@@ -2,7 +2,7 @@
  * The one status vocabulary shared by Badge, Alert, StatusDot and Toast.
  * `neutral` is the quiet default, the other four carry meaning.
  */
-export const tones = [
+const tones = [
   "neutral",
   "info",
   "success",

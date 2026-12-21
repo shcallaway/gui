@@ -8,7 +8,7 @@ import * as React from "react";
 function isUserCancel(error: unknown): boolean {
   const name =
     typeof error === "object" && error !== null && "name" in error
-      ? String((error as { name: unknown }).name)
+      ? String(error.name)
       : "";
   return name === "NotAllowedError" || name === "AbortError";
 }

@@ -27,7 +27,7 @@ const SectionHeader = React.forwardRef<HTMLDivElement, SectionHeaderProps>(
     { className, title, description, actions, level = 2, children, ...props },
     ref,
   ) => {
-    const Heading = `h${level}` as "h2" | "h3" | "h4";
+    const Heading = `h${level}` as const;
     return (
       <div
         ref={ref}

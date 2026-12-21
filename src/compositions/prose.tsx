@@ -89,4 +89,4 @@ const ProseStep = React.forwardRef<HTMLLIElement, ProseStepProps>(
 ProseStep.displayName = "ProseStep";
 
 export { Prose, ProseCallout, ProseStep, ProseSteps };
-export type { ProseCalloutProps, ProseProps, ProseStepProps };
+export type { ProseCalloutProps, ProseStepProps };

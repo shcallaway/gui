@@ -74,5 +74,5 @@ const PageHeader = React.forwardRef<HTMLDivElement, PageHeaderProps>(
 );
 PageHeader.displayName = "PageHeader";
 
-export { PageHeader, PageHeaderFrame };
+export { PageHeader };
 export type { PageHeaderProps };

@@ -189,7 +189,7 @@ function ShellSidebar({
                     <SidebarMenuButton
                       asChild
                       isActive={item.active ?? false}
-                      aria-disabled={item.disabled || undefined}
+                      aria-disabled={item.disabled ? true : undefined}
                       onClick={() => setOpenMobile(false)}
                     >
                       {renderLink(

@@ -46,7 +46,7 @@ export interface SheetProps
  * name (visually hidden); render your own visible heading in `children`.
  */
 const Sheet = React.forwardRef<
-  React.ElementRef<typeof DialogPrimitive.Content>,
+  React.ComponentRef<typeof DialogPrimitive.Content>,
   SheetProps
 >(
   (
