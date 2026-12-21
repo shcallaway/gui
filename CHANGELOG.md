@@ -1,5 +1,11 @@
 # @shcallaway/gui
 
+## 4.0.0-next.1
+
+### Patch Changes
+
+- a01cd56: Default border colour is the `border` token (shadcn/ui base), not `currentColor`.
+
 ## 4.0.0-next.0
 
 ### Major Changes
