@@ -13,7 +13,7 @@ interface SettingsSectionProps
 /**
  * One group of settings: its heading, then its fields, lists and actions,
  * stacked at every width. This is the only settings anatomy; fields cap
- * themselves at form width, lists fill the frame. Drop several into an AppPage.
+ * themselves at form width, lists fill the page. Drop several into a SettingsPage.
  */
 const SettingsSection = React.forwardRef<HTMLElement, SettingsSectionProps>(
   ({ className, title, description, children, ...props }, ref) => (

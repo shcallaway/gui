@@ -1,111 +1,103 @@
 import * as React from "react";
-import { cva } from "class-variance-authority";
 
+import { LoadingState } from "../components/loading-state";
+import { PageHeader } from "../components/page-header";
 import { cn } from "../lib/utils";
-import { PageStack, type PageRhythm } from "./page-stack";
+import {
+  Alert,
+  AlertActions,
+  AlertDescription,
+  AlertTitle,
+} from "../primitives/alert";
+import { Button } from "../primitives/button";
 
-type PageArchetype =
-  | "page"
-  | "app"
-  | "marketing"
-  | "centered"
-  | "auth"
-  | "container";
+/** Where a page's data is: usable, on its way, or failed. */
+type PageStatus = "ready" | "loading" | "error";
 
-/**
- * Every framed page fills the frame. The frame width is chosen once per app
- * (`AppFrame frame`), and the header reads the same value, so a page can never
- * be narrower than its header. Components cap their own measure: text and
- * forms stay at reading width, lists, tables, code and grids fill the frame.
- */
-const framed = "mx-auto w-full max-w-(--gui-frame-width)";
-
-const pageVariants = cva("", {
-  variants: {
-    archetype: {
-      page: cn(framed, "px-4 py-6 sm:px-6 sm:py-8"),
-      app: cn(framed, "px-4 py-6 sm:px-6 sm:py-8"),
-      marketing: cn(framed, "px-4 py-10 sm:px-6 sm:py-16"),
-      centered: "mx-auto w-full px-4 py-16 sm:py-24",
-      auth: "flex min-h-dvh items-center justify-center bg-background px-4 py-12",
-      container: framed,
-    },
-    // Only the centered column has a width of its own.
-    measure: {
-      none: "",
-      "width-sm": "max-w-sm",
-      "width-md": "max-w-md",
-    },
-  },
-  defaultVariants: { archetype: "page", measure: "none" },
-});
-
-interface PageProps extends React.ComponentProps<"main"> {
-  /**
-   * Which page template to render.
-   * - `page` (default) and `app`: the route container; fills the frame.
-   * - `marketing`: roomier editorial padding; fills the frame.
-   * - `centered`: narrow column for a focused task, from `width`.
-   * - `auth`: full-viewport centred stage for an auth card.
-   * - `container`: only the frame (a `div`, no padding, no stack).
-   */
-  archetype?: PageArchetype;
-  /** Vertical rhythm between the regions of `page`, `app` and `marketing`. */
-  rhythm?: PageRhythm;
-  /** Column width for `centered`. */
-  width?: "sm" | "md";
+interface PageProps extends Omit<React.ComponentProps<"div">, "title"> {
+  title?: React.ReactNode;
+  description?: React.ReactNode;
+  /** Header actions; at most one primary. */
+  actions?: React.ReactNode;
+  /** One plain line under the header: a date, a status badge. */
+  meta?: React.ReactNode;
+  /** A TabsList that switches views of this same page. */
+  tabs?: React.ReactNode;
+  status?: PageStatus;
+  /** The reason a failed load gives. */
+  error?: React.ReactNode;
+  /** Adds a single Try again action to the error state. */
+  onRetry?: () => void;
 }
 
 /**
- * The one page wrapper. Everything that used to be its own component is an
- * `archetype` of it. There is no width choice per page: see `AppFrame frame`.
+ * The page inside AppShell: the title block (as in shadcn's dashboard
+ * blocks), then the body. One fixed width and one rhythm; there is no width
+ * option. While `status` is `loading` or `error` the body is replaced by the
+ * shared state. The list, detail, settings, form and report templates are
+ * this page with a fixed body layout.
  */
-const Page = React.forwardRef<HTMLElement, PageProps>(
+const Page = React.forwardRef<HTMLDivElement, PageProps>(
   (
-    { archetype = "page", rhythm, width, className, children, ...props },
-    ref,
-  ) => {
-    const classes = cn(
-      pageVariants({
-        archetype,
-        measure:
-          archetype === "centered"
-            ? width === "md"
-              ? "width-md"
-              : "width-sm"
-            : "none",
-      }),
+    {
+      title,
+      description,
+      actions,
+      meta,
+      tabs,
+      status,
+      error,
+      onRetry,
       className,
-    );
-    if (archetype === "container") {
-      return (
-        <div
-          ref={ref as React.Ref<HTMLDivElement>}
-          data-slot="page"
-          data-archetype={archetype}
-          className={classes}
-          {...(props as React.ComponentProps<"div">)}
-        >
-          {children}
+      children,
+      ...props
+    },
+    ref,
+  ) => (
+    <div
+      ref={ref}
+      data-slot="page"
+      className={cn(
+        "mx-auto flex w-full min-w-0 max-w-5xl flex-col gap-6",
+        className,
+      )}
+      {...props}
+    >
+      {title != null || description != null || actions ? (
+        <PageHeader title={title} description={description} actions={actions} />
+      ) : null}
+      {meta ? (
+        <div className="-mt-3 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+          {meta}
         </div>
-      );
-    }
-    const stacked =
-      archetype === "page" || archetype === "app" || archetype === "marketing";
-    return (
-      <main
-        ref={ref}
-        data-slot="page"
-        data-archetype={archetype}
-        className={classes}
-        {...props}
-      >
-        {stacked ? <PageStack rhythm={rhythm}>{children}</PageStack> : children}
-      </main>
-    );
-  },
+      ) : null}
+      {tabs}
+      {status === "loading" ? (
+        <LoadingState className="min-h-40 py-0" aria-busy />
+      ) : status === "error" ? (
+        <Alert tone="danger" data-slot="page-error">
+          <AlertTitle>Couldn&apos;t load this page</AlertTitle>
+          {error ? <AlertDescription>{error}</AlertDescription> : null}
+          {onRetry ? (
+            <AlertActions>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={onRetry}
+              >
+                Try again
+              </Button>
+            </AlertActions>
+          ) : null}
+        </Alert>
+      ) : (
+        children
+      )}
+    </div>
+  ),
 );
 Page.displayName = "Page";
 
-export { Page, pageVariants };
-export type { PageArchetype, PageProps };
+export { Page };
+export type { PageProps, PageStatus };

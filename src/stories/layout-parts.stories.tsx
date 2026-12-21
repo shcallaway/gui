@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { AuthStatus } from "../layouts/auth";
 import {
-  AppFooter,
   CompactContent,
   FormGrid,
   FormGridActions,
@@ -22,12 +21,6 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
-export const Footer: Story = {
-  render: () => <AppFooter>© 2026 Example · Terms · Privacy</AppFooter>,
-};
-
-export const FooterMobile390: Story = { ...phone390, ...Footer };
 
 export const ToolbarDefault: Story = {
   render: () => (

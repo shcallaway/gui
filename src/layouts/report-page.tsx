@@ -1,9 +1,9 @@
 import * as React from "react";
 
 import { StatStrip, type StatStripItem } from "../components/stat-strip";
-import { AppPage, type AppPageProps } from "./app-page";
+import { Page, type PageProps } from "./page";
 
-interface ReportPageProps extends AppPageProps {
+interface ReportPageProps extends PageProps {
   /**
    * The window the numbers cover, as one line or a control that sets it
    * (`Last 30 days · updated 2 minutes ago`, a ToggleGroup). Sits under the header.
@@ -15,36 +15,21 @@ interface ReportPageProps extends AppPageProps {
 
 /**
  * The report template: header, the window line, the stat strip, then ranked
- * tables and paged lists as sections. Numbers come first and lists page; a
+ * tables and paged lists as sections. Numbers come first (shadcn's dashboard block) and lists page; a
  * report is read top-down, so there is no sidebar of facts.
  */
-const ReportPage = React.forwardRef<HTMLElement, ReportPageProps>(
-  ({ window, stats, rhythm, children, ...props }, ref) => {
-    // Numbers belong to a loaded report: while it loads or has failed, only the window shows.
-    const showStats = !props.status || props.status === "ready";
+const ReportPage = React.forwardRef<HTMLDivElement, ReportPageProps>(
+  ({ window, stats, children, ...props }, ref) => {
     return (
-      <AppPage
-        ref={ref}
-        rhythm={rhythm ?? "default"}
-        lead={
-          window || (showStats && stats?.length) ? (
-            <div
-              data-slot="report-summary"
-              className="flex min-w-0 flex-col gap-4"
-            >
-              {window ? (
-                <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 text-ui text-muted-foreground">
-                  {window}
-                </div>
-              ) : null}
-              {showStats && stats?.length ? <StatStrip items={stats} /> : null}
-            </div>
-          ) : undefined
-        }
-        {...props}
-      >
+      <Page ref={ref} {...props}>
+        {window ? (
+          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
+            {window}
+          </div>
+        ) : null}
+        {stats?.length ? <StatStrip items={stats} /> : null}
         {children}
-      </AppPage>
+      </Page>
     );
   },
 );

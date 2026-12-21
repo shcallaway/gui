@@ -22,7 +22,7 @@
 //   E4 surface     (gui only) exports without a story, stories off the layer order
 //   E5 legibility  text below 11px
 //   E6 pin         the repo's gui pin versus the latest published version
-//   E7 archetype   route files without a page template, eyebrows off marketing
+//   E7 archetype   route files without a page template
 //   A1 agents      AGENTS.md missing or older than the shipped template
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -225,7 +225,7 @@ function ruleDuplicates(file, raw, text, ext, surface) {
 }
 
 const ARCHETYPES =
-  /<(?:AppPage|DocsPage|MarketingPage|EntityListPage|ReportPage|DetailPage|AuthScreen|AuthStatus|Page)\b/;
+  /<(?:AppShell|DocsPage|ListPage|ReportPage|DetailPage|SettingsPage|FormPage|AuthScreen|AuthStatus|SitePage|Page)\b/;
 const ROUTE_DIRS = new Set(["routes", "pages", "screens", "views"]);
 
 function ruleArchetype(file, rel, text, ext) {
@@ -237,7 +237,6 @@ function ruleArchetype(file, rel, text, ext) {
   if (isRoute && /export\s+default|export\s+(?:function|const)\s+[A-Z]/.test(text) && !ARCHETYPES.test(text)) {
     hit("E7", "route without a page template", file, name);
   }
-  if (/\beyebrow\b/.test(text) && !/<MarketingPage\b/.test(text)) hit("E7", "eyebrow outside MarketingPage", file, "eyebrow");
 }
 
 // Match literal class strings on page landmarks/templates and raw route roots.
@@ -246,10 +245,9 @@ function rulePageAlignment(file, text, ext) {
   const js = ext === ".tsx" || ext === ".jsx";
   if (!js && ext !== ".html") return;
   const route = file.split("/").slice(0, -1).some((part) => ROUTE_DIRS.has(part)) || /(?:^|\/)app\/(?:.*\/)?page\.[jt]sx$/.test(file);
-  const tags = /<(main|Page|AppPage|DocsPage|MarketingPage|EntityListPage|ReportPage|DetailPage|div|section)\b([^<>]*)/g;
+  const tags = /<(main|Page|DocsPage|ListPage|ReportPage|DetailPage|SettingsPage|FormPage|div|section)\b([^<>]*)/g;
   for (const { 0: opening, 1: tag, 2: attrs, index } of text.matchAll(tags)) {
     if ((tag === "div" || tag === "section") && (!js || !route || !/(?:\breturn|=>)\s*\(?\s*$/.test(text.slice(0, index)))) continue;
-    if (tag === "Page" && /\barchetype\s*=\s*(?:\{\s*)?["'](?:auth|centered|container)["']/.test(attrs)) continue;
     const classes = /\sclass(?:Name)?\s*=\s*(?:\{\s*(?:cn|clsx|twMerge)\(\s*|\{\s*)?(["'`])([\s\S]*?)\1/.exec(attrs)?.[2];
     if (!classes) continue;
     const utilities = classes.split(/\s+/).map((part) => part.split(/:(?![^\[]*\])/).at(-1));
@@ -263,7 +261,7 @@ function rulePageAlignment(file, text, ext) {
 // Each rule matches one documented contract in consumer-agents.md. They read
 // JSX as text (no parser), so each is written to miss rather than over-match.
 
-const PAGE_TEMPLATES = "AppPage|Page|EntityListPage|DetailPage|ReportPage|DocsPage|MarketingPage|AppFooter";
+const PAGE_TEMPLATES = "Page|ListPage|DetailPage|ReportPage|SettingsPage|FormPage|DocsPage";
 
 // The text of a JSX attribute's {...} value, braces balanced; null if absent.
 function attrExpression(text, from) {
@@ -310,19 +308,14 @@ function elementBody(text, index, name) {
 
 const firstLine = (s) => s.trim().split("\n")[0].slice(0, 120);
 
-// E12: the frame owns width. Pages and footers have no width props; AppFrame picks `frame`.
+// E12: pages have one fixed width and no width props.
 function ruleWidthProps(file, text, ext) {
   if (ext !== ".tsx" && ext !== ".jsx") return;
   if (!/@shcallaway\/gui/.test(text)) return;
   const pages = new RegExp(`<(${PAGE_TEMPLATES})\\b`, "g");
   for (const m of text.matchAll(pages)) {
     const tag = openingTag(text, m.index);
-    if (/\barchetype\s*=\s*(?:\{\s*)?["'](?:auth|centered|container)["']/.test(tag)) continue;
-    if (/\s(?:layout|size)\s*=/.test(tag)) hit("E12", "page width prop; the frame owns width (AppFrame frame)", file, firstLine(tag));
-  }
-  for (const m of text.matchAll(/<(AppFrame|AppHeader)\b/g)) {
-    const tag = openingTag(text, m.index);
-    if (/\swidth\s*=/.test(tag)) hit("E12", "frame width prop; use AppFrame frame=\"tool|data\"", file, firstLine(tag));
+    if (/\s(?:layout|size)\s*=/.test(tag)) hit("E12", "page width prop; pages have one fixed width", file, firstLine(tag));
   }
 }
 
@@ -382,42 +375,6 @@ function ruleHandBuiltQueue(file, text, ext) {
   // Only a queue of decisions; a multi-select picker in a form is not one.
   if (!/\b(?:Approve|Deny|Accept|Reject|Decline)\b/.test(text)) return;
   hit("E17", "hand-built select-all over list rows; use DecisionQueue", file, "Select all + Checkbox rows");
-}
-
-// Static checks intentionally cover literal routes and JSX, not dynamic router
-// configuration. Runtime exact-match suppression handles the latter.
-function ruleNavBreadcrumbs(sources) {
-  const destinations = new Set();
-  const routes = new Map();
-  const crumbPages = /<(?:AppPage|DetailPage|EntityListPage|ReportPage)\b[^>]*?\bbreadcrumbs\s*=/s;
-  const normalize = (path) => path.replace(/\/+$/, "") || "/";
-  for (const [file, text] of sources) {
-    if (/<AppFrame\b/.test(text) && /\bnav\s*=/.test(text)) {
-      for (const m of text.matchAll(/\b(?:to|href)\s*:\s*["'](\/(?!\/)[^"'?#]*)["']/g)) destinations.add(normalize(m[1]));
-    }
-    for (const m of text.matchAll(/<Route\b[^>]*?\bpath=["']([^"']+)["'][^>]*?\belement=\{\s*<([A-Z]\w*)\b([^>]*)/g)) {
-      const [, path, name, props] = m;
-      const records = routes.get(name) ?? [];
-      records.push({ path: normalize(path), file, direct: crumbPages.test(`<${name}${props}`) });
-      routes.set(name, records);
-    }
-  }
-  for (const [name, records] of routes) {
-    for (const { path, file, direct } of records) {
-      if (!destinations.has(path)) continue;
-      if (direct) hit("E8", "breadcrumbs on a top-level nav route", file, path);
-      else if (records.every((route) => destinations.has(route.path))) {
-        const owners = sources.filter(([, text]) => {
-          const declaration = new RegExp(`^\\s*(?:export\\s+)?(?:function|const)\\s+${name}\\b`, "m").exec(text);
-          if (!declaration) return false;
-          const after = text.slice(declaration.index + declaration[0].length);
-          const next = after.search(/^\s*(?:export\s+)?(?:function|const)\s+[A-Z]\w*/m);
-          return crumbPages.test(next < 0 ? after : after.slice(0, next));
-        });
-        if (owners.length === 1) hit("E8", "breadcrumbs on a top-level nav route", owners[0][0], path);
-      }
-    }
-  }
 }
 
 function ruleRootScroll(file, text, ext) {
@@ -678,12 +635,11 @@ const RULES = {
   E4: "gui surface: exports without a story, stories off the layer order",
   E5: "text below 11px",
   E6: "gui pin behind the latest published version",
-  E7: "route files without a page template, eyebrows off marketing",
-  E8: "breadcrumbs on top-level navigation routes",
+  E7: "route files without a page template",
   E9: "overrides of the document scroll contract",
   E10: "missing GUI base stylesheet",
   E11: "page roots with centered width caps",
-  E12: "page or header width props (the frame owns width)",
+  E12: "page width props (pages have one fixed width)",
   E13: "status passed as an action",
   E14: "FieldError used outside Field",
   E15: "list rows with more than two lines",
@@ -736,7 +692,6 @@ async function runReport() {
     if (on("E2") && surface) ruleDuplicates(rel, raw, text, ext, surface);
     if (on("E7") && !selfMode && /@shcallaway\/gui/.test(raw + JSON.stringify(rootPkg))) ruleArchetype(rel, rel, text, ext);
   }
-  if (on("E8")) ruleNavBreadcrumbs(sources);
   if (on("E10")) ruleBaseStyles(sources);
   if (on("E4")) {
     // E4 pass.

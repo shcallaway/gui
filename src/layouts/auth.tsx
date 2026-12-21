@@ -3,7 +3,6 @@ import * as React from "react";
 import { cn } from "../lib/utils";
 import { Card, CardBody } from "../primitives/card";
 import { PageDescription, PageTitle } from "../primitives/typography";
-import { Page } from "./page";
 
 const AuthCard = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>(
   ({ className, children, ...props }, ref) => (
@@ -45,8 +44,7 @@ const AuthDivider = React.forwardRef<
 ));
 AuthDivider.displayName = "AuthDivider";
 
-interface AuthScreenProps
-  extends Omit<React.ComponentProps<typeof Page>, "title" | "archetype"> {
+interface AuthScreenProps extends Omit<React.ComponentProps<"main">, "title"> {
   title: React.ReactNode;
   description?: React.ReactNode;
   icon?: React.ReactNode;
@@ -54,13 +52,18 @@ interface AuthScreenProps
   cardClassName?: string;
 }
 
-/** Complete house authentication composition with normalized brand geometry. */
+/** The auth template (shadcn's login block): a centred card on the page background. */
 const AuthScreen = React.forwardRef<HTMLElement, AuthScreenProps>(
   (
     { title, description, icon, footer, cardClassName, children, ...props },
     ref,
   ) => (
-    <Page ref={ref} {...props} archetype="auth">
+    <main
+      ref={ref}
+      data-slot="auth-screen"
+      className="flex min-h-svh items-center justify-center bg-background px-4 py-12"
+      {...props}
+    >
       <AuthCard className={cardClassName}>
         <AuthHeader>
           {icon ? (
@@ -82,7 +85,7 @@ const AuthScreen = React.forwardRef<HTMLElement, AuthScreenProps>(
           </div>
         ) : null}
       </AuthCard>
-    </Page>
+    </main>
   ),
 );
 AuthScreen.displayName = "AuthScreen";

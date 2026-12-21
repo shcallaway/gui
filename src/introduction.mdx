@@ -37,11 +37,11 @@ Overlapping components were merged in 1.0 and the old names were removed in 2.0.
 | `SectionHeader` (`title`) | `SectionTitle` | One sans heading; there is no mono variant. |
 | `Dialog` with `title`, `description`, `footer` | `Modal` | Without `title`, `Dialog` is still the Radix root. `ConfirmDialog` is a recipe on it. |
 | `Toast` with `variant="pill"` | `StatusToast` | Same markup, live region included. |
-| `Page` with `archetype`, `size`, `layout`, `rhythm`, `width` | `CenteredPage`, `AuthPage`, `AppContainer` | Same classes and markup per archetype. `AppPage` and `MarketingPage` are templates. |
-| `AppFrame` with `nav` (`to`, `label`, `icon`, `badge`), `linkAs`, `isActive`, `navPlacement` | `AppShell`, a per-app Shell | `navigation`, `mobileNavigation` and `sidebar` nodes still work and win. |
+| `AppShell` with `brand`, `nav`, `user`, `breadcrumb` | `AppFrame`, `AppHeader`, a per-app Shell | One sidebar shell; no frame widths. |
+| `Page` and its templates | `AppPage`, `MarketingPage`, `Page archetype` | One fixed-width page. |
 | `tone` (`neutral`, `info`, `success`, `warning`, `danger`) | `muted` and `destructive` on StatusDot | One vocabulary on Badge, Alert, StatusDot and Toast; `variant` still works on Badge and Alert. |
 
-Deleted in 2.0.0 because no app used them: `CommandPalette`, `CommandMenu`, `Popover`, `Switch`, `RadioGroup`, `Skeleton`. Add one back only when an app needs it, with a story, in the layer that matches its job.
+Deleted in 2.0.0 because no app used them: `CommandPalette`, `CommandMenu`, `Popover`, `Switch`, `RadioGroup`. `Skeleton` returned in 4.0 as the stock shadcn one. Add one back only when an app needs it, with a story, in the layer that matches its job.
 
 ## Page templates and examples
 
@@ -49,13 +49,16 @@ Pick the template by the page's job, then compose sections inside it; do not bui
 
 | Page is | Template | Parts it composes |
 |---|---|---|
-| a landing, portfolio or product page | `MarketingPage` | hero props, then `PageSection` + `SectionHeader` |
-| a signed-in page (forms, settings) | `AppPage` | breadcrumb, `PageHeader`, tabs, `SettingsSection` |
-| a list of entities (files, links, releases) | `EntityListPage` | `FilterBar`, `Table` or `DataList`, `Pagination`, empty / no-results / loading / error states |
-| a report | `ReportPage` | window line, `StatStrip`, ranked tables and paged lists |
+| a public site or blog | `SiteShell`, `SiteHeader`, `SiteFooter`, `SitePage` | plain header, one column, footer |
+| a signed-in page, any kind | inside `AppShell` | sidebar, breadcrumb, account menu |
+| settings | `SettingsPage` | stacked `SettingsSection`s |
+| a create or edit screen | `FormPage` | `Field`s, one primary action |
+| a list of entities (files, links, releases) | `ListPage` | `FilterBar`, `Table` or `DataList`, `Pagination`, empty / no-results / loading / error states |
+| a dashboard or report | `ReportPage` | window line, `StatStrip`, ranked tables and paged lists |
 | one entity | `DetailPage` | header, body, `Facts` column, related section |
 | prose (docs, setup) | `DocsPage` | `Prose`, `ProseSteps`, `CopyField` |
 | sign-in, status | `AuthScreen`, the `/html` status page | |
+| nothing yet | `EmptyState` | title, one line, the section's button |
 
 The **Examples** stories are copyable page examples, in the spirit of shadcn/ui Blocks and Primer patterns. They are examples, not a standard or a test: sample screens (home, files, a release catalog, a usage report, an MCP setup guide) built only from the public API, at 390 and 1440, light and dark. An agent writing a new page can start from the nearest one and change it freely.
 
@@ -112,7 +115,7 @@ account, or add a repository list to `.gui-check.json` (or a file passed to
 | E4 surface | exports without a story, stories outside the layer order | gui |
 | E5 legibility | text below 11px | everywhere |
 | E6 pin | `@shcallaway/gui` pins that are a major, or on 0.x more than one minor, behind the latest published version (never gates `--ratchet`; it moves when gui publishes) | consumers |
-| E7 archetype | route files (`routes/`, `pages/`, `screens/`, `views/`, `app/**/page.tsx`) that render no page template; `eyebrow` outside `MarketingPage` | consumers |
+| E7 archetype | route files (`routes/`, `pages/`, `screens/`, `views/`, `app/**/page.tsx`) that render no page template;  | consumers |
 | A1 agents | `AGENTS.md` without the current gui block | consumers |
 
 `.gui-check.json` can list `{ "ignore": ["path/prefix"] }` for a documented exception (for example, generated code); say why in the PR. A consumer starts with `bunx gui-check --write-baseline`, commits the file and runs `bunx gui-check --ratchet` in CI: counts may only fall. After removing violations run `--write-baseline` again and commit it so the gain is locked in.
@@ -131,15 +134,15 @@ account, or add a repository list to `.gui-check.json` (or a file passed to
 
 GUI reserves the document scrollbar gutter in `theme.css` and in the React-free `/html` renderers. Its Radix integration keeps scroll locking without a second scrollbar-width offset. `fonts.css` is a deprecated no-op.
 
-`AppFrame` suppresses `AppPage` and derived template breadcrumbs on an exact same-app pathname in `nav` (including grouped items). This is independent of active nav styling: a child can highlight its parent but keep its breadcrumbs. For SSR, hash or memory routers supply `currentPath` from your router. When using custom navigation without `nav`, omit breadcrumbs on top-level pages yourself.
+The breadcrumb is `AppShell`'s `breadcrumb` prop: the trail from the section to the current page. Pages have no breadcrumb of their own.
 
 For loading and errors, keep the same page instance and pass `status` (`loading`, `error`, or `ready`). The title, actions, and tabs stay mounted and the body keeps a 10rem minimum. This does not predict the height of fetched content; where that matters, reserve space using the known layout.
 
-Consumer ratchet rules: **E8** detects literal JSX routes that duplicate the main navigation with breadcrumbs; **E9** flags document overflow and scrollbar-gutter overrides; **E10** expects the GUI base stylesheet in each React GUI package (HTML-only renderers are exempt). The checker is static and conservative about dynamic route maps and shared route components. New rules start at zero for existing baselines; fix violations rather than increasing a baseline.
+Consumer ratchet rules: **E9** flags document overflow and scrollbar-gutter overrides; **E10** expects the GUI base stylesheet in each React GUI package (HTML-only renderers are exempt). The checker is static and conservative about dynamic route maps and shared route components. New rules start at zero for existing baselines; fix violations rather than increasing a baseline.
 
-### The frame owns width
+### The shell owns the frame
 
-`AppFrame frame` (`tool` 960px by default, `data` 1200px) sets `--gui-frame-width` once per app; the header, every page template, the footer and the `/html` renderers read it, so the brand, the title and the content share both edges on every page. Page templates have no width props. Components own their measure: `Prose`, descriptions and `Field` cap at reading/form width (`--gui-measure-reading`, `--gui-measure-form`), while lists, tables, code, `Facts` and grids fill the frame. The header measures whether its tabs fit beside the brand and the account and moves them into the menu sheet when they do not, so it never wraps. **E11** flags `mx-auto` plus `max-w-*` on page roots; **E12** flags `layout`, `size` or `width` props on templates and the frame.
+`AppShell` is shadcn's sidebar layout and the only app frame; `Page` has one fixed width (`max-w-5xl`) and the templates have no width props. Components own their measure: `Prose`, descriptions and `Field` cap at reading/form width, while lists, tables, code, `Facts` and grids fill the page. **E11** flags `mx-auto` plus `max-w-*` on page roots; **E12** flags `layout`, `size` or `width` props on templates.
 
 On a page with things waiting for the user, those come first; logs/history are capped and link out to a full view.
 
@@ -149,7 +152,7 @@ Each slot and tone has one meaning, and gui-check enforces the mechanical part:
 
 | Contract | Component | Check |
 |---|---|---|
-| A page's `actions` hold only things you press; its state goes in `meta` | `PageTop` via the templates, `SectionHeader` | E13 |
+| A page's `actions` hold only things you press; its state goes in `meta` | `Page` via the templates, `SectionHeader` | E13 |
 | A persistent state (a mode, a connection) is one line with its own action, not an alert | `StatusLine` | E16 (advisory) |
 | An `Alert` warning names the fix | `Alert` + `AlertActions` | E16 (advisory) |
 | Validation belongs to its field; action results sit under the control; a cancelled prompt shows nothing | `Field error`, `ActionMessage`, `useAction`, `isUserCancel` | E14 |

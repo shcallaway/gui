@@ -7,8 +7,8 @@ The one published usage guide for `@shcallaway/gui`, in the form Vercel, Primer 
 - **Use a gui component first.** Order of preference: a component, then its props, then compose primitives, then raw tokens only for something truly custom. Building a second `StatusBadge`, `Stat` or `PageHeader` makes a duplicate.
 - **Tokens only.** Colours, radii and shadows come from `theme.css`. The theme is stock shadcn/ui (new-york, neutral, default radius and font stacks; light and dark follow the OS), copied from shadcn's theming docs, so shadcn blocks paste in unchanged. Functional (shadcn names: `background`, `foreground`, `primary`, `muted`, `accent`, `border`, `ring` and their `-foreground` pairs, plus `success`, `warning`, `info`). Use the functional names in apps (`bg-card`, `text-muted-foreground`). Never hex/rgb/oklch, Tailwind palette classes, `dark:` utilities or text under 11px.
 - **Light and dark both work.** No class on the root follows the OS; `.light` / `.dark` force one.
-- **Pick the page template first.** Marketing: `MarketingPage`. List with search and filters: `EntityListPage`. Metrics: `ReportPage`. One record: `DetailPage`. Settings: `AppPage` + `SettingsSection`. Approvals: `AppPage` + `DecisionQueue`. Docs: `DocsPage` + `Prose`. Sign-in: `AuthScreen`. The `Examples/*` stories are copyable starting points, not a standard.
-- **Server-rendered pages** use `@shcallaway/gui/html`; do not hand-write their HTML or CSS.
+- **One app shell, one template per job.** Every signed-in app is `AppShell` (shadcn sidebar layout) with pages inside it: list `ListPage`, record `DetailPage`, settings `SettingsPage` + `SettingsSection`, create/edit `FormPage`, dashboard or report `ReportPage`, approvals `ListPage` + `DecisionQueue`, nothing yet `EmptyState`, sign-in `AuthScreen`. Public sites and blogs use `SiteShell` + `SiteHeader` + `SiteFooter` with `SitePage` or `DocsPage` (shadcn marketing-style header and footer, no sidebar). There are no frame widths, top bars or alternative shells. The `Examples/*` stories are copyable starting points, not a standard.
+- **Server-rendered pages** (MCP `/setup`, status, consent) use `@shcallaway/gui/html`: one stock doc page, no app shell; do not hand-write their HTML or CSS.
 
 ## Interface rules
 
@@ -68,3 +68,28 @@ The one published usage guide for `@shcallaway/gui`, in the form Vercel, Primer 
 ### EmptyState, LoadingState
 - Do: title, one line and the section's button; use the shared loading state.
 - Don't: write two different empty states on one page.
+
+## Migrating an app to AppShell
+
+shadcn's own pattern is one sidebar block (sidebar-07) with pages inside it; gui now ships exactly that. Apps change to fit it; gui adds no options for an app that differs. Keep behavior, data, routes, auth and wording.
+
+1. Replace the app's frame with one `AppShell` around the routes (React Router: the layout route's element):
+   `<AppShell brand={{ name, icon, to: "/" }} nav={groups} user={{ name, email, onSignOut }} breadcrumb={trail} linkAs={Link}>` then `<Outlet />`.
+   `nav` is groups of `{ label?, items: [{ to | href, label, icon, badge, active }] }`; set `active` yourself from the router (a child route keeps its section's item active). `breadcrumb` is `[{ label, to }, ..., { label }]` ending at the current page; compute it from the route in one place.
+2. Delete the old frame: `AppFrame`, `AppHeader`, `AppHeaderBrand`, `AppHeaderLink`, `AppAccountMenu`, `AppNav`, `AppSidebar*`, `AppFooter`, per-app `Shell` and top-bar code. Remove `frame`, `navPlacement`, `navigation`, `mobileNavigation`, `sidebar`, `currentPath`. The account menu is `user`; extra items go in `user.menu`.
+3. Swap templates:
+
+| Old | New |
+|---|---|
+| `EntityListPage` | `ListPage` (same props: `filters`, `status`, `emptyState`, `pagination`) |
+| `AppPage` (settings) | `SettingsPage` |
+| `AppPage` (form) | `FormPage` |
+| `AppPage` (anything else) | `Page` |
+| `DetailPage`, `ReportPage` | same names; drop `breadcrumbs` |
+| `MarketingPage` | `SitePage` inside `SiteShell`; hero is plain heading and text, no eyebrow |
+| `Page archetype="auth"` and `AuthScreen` | `AuthScreen` |
+| `Page archetype="centered"` or `"container"`, `PageStack`, `rhythm`, `width`, `layout`, `size` | delete; the template sets width and rhythm |
+| `breadcrumbs` prop on any page | `AppShell breadcrumb` |
+
+4. Public sites and blogs (no sign-in) do not use `AppShell`: `SiteShell` with `SiteHeader brand actions` (links as children) and `SiteFooter`, then `SitePage` or `DocsPage` per route.
+5. Verify: typecheck, lint, build, `bunx gui-check --ratchet`, then 390 and 1440 in light and dark: the sidebar opens as a sheet on a phone, the trigger collapses it on desktop, every nav item and the account menu work.

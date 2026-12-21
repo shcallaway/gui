@@ -38,7 +38,7 @@ const LAYER: Record<string, string> = {
   Sheet: "primitives",
   Toast: "primitives",
   Alert: "primitives",
-  AppHeader: "layouts",
+  AppShell: "layouts",
   Tabs: "primitives",
   PageHeader: "components",
   SectionLabel: "primitives",
@@ -113,7 +113,7 @@ const INDEX: { group: string; entries: Entry[] }[] = [
   {
     group: "Navigation & layout",
     entries: [
-      c("AppHeader", "Top bar and account menu"),
+      c("AppShell", "Sidebar shell, breadcrumb, account menu"),
       c("Tabs", "Underline and pill tabs"),
       c("PageHeader", "Titles and actions"),
       c("SectionLabel", "Uppercase group headers"),
