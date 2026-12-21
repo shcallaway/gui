@@ -3,8 +3,10 @@ import * as React from "react";
 import { cn } from "../lib/utils";
 import { Button } from "../primitives/button";
 
-interface PaginationProps
-  extends Omit<React.ComponentProps<"nav">, "onChange"> {
+interface PaginationProps extends Omit<
+  React.ComponentProps<"nav">,
+  "onChange"
+> {
   /** Current page, starting at 1. */
   page: number;
   pageCount: number;

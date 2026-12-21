@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { renderSetupPage, type SetupPageOptions } from "../html";
-import { setupFixture, longToken } from "./_html-fixtures";
 import {
   HtmlFrame,
   phone390,
@@ -9,6 +8,7 @@ import {
   liveAnswer,
   themeOf,
 } from "./_helpers";
+import { setupFixture, longToken } from "./_html-fixtures";
 
 const meta = {
   title: "Layouts/HTML pages/Setup page",

@@ -1,10 +1,9 @@
 import { Slot } from "@radix-ui/react-slot";
+import { cva } from "class-variance-authority";
 import * as React from "react";
 
-import { cva } from "class-variance-authority";
-
-import { cn } from "../lib/utils";
 import type { Tone } from "../lib/tone";
+import { cn } from "../lib/utils";
 import { StatusDot } from "./status-dot";
 
 const ToastViewport = React.forwardRef<

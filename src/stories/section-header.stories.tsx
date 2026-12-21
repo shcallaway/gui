@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { SectionHeader } from "../compositions/section-header";
 import { Alert, AlertDescription } from "../primitives/alert";
 import { Button } from "../primitives/button";
-import { SectionHeader } from "../compositions/section-header";
 import { phone390 } from "./_helpers";
 
 const meta = {

@@ -2,8 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Alert, AlertDescription } from "../primitives/alert";
 import { Button } from "../primitives/button";
-import { Input } from "../primitives/input";
-import { Label } from "../primitives/label";
 import {
   Dialog,
   DialogClose,
@@ -16,6 +14,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../primitives/dialog";
+import { Input } from "../primitives/input";
+import { Label } from "../primitives/label";
 import { phone390 } from "./_helpers";
 
 const meta = {

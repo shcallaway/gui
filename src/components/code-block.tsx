@@ -1,12 +1,14 @@
-import * as React from "react";
 import { Check, Copy } from "lucide-react";
+import * as React from "react";
 
-import { cn } from "../lib/utils";
 import { useCopy } from "../lib/use-copy";
+import { cn } from "../lib/utils";
 import { Button } from "../primitives/button";
 
-export interface CodeBlockProps
-  extends Omit<React.ComponentProps<"div">, "children"> {
+export interface CodeBlockProps extends Omit<
+  React.ComponentProps<"div">,
+  "children"
+> {
   value: string;
   label?: React.ReactNode;
   wrap?: boolean;

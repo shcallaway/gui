@@ -1,13 +1,15 @@
-import * as React from "react";
 import { Check, Copy } from "lucide-react";
+import * as React from "react";
 
 import { useCopy } from "../lib/use-copy";
 import { cn } from "../lib/utils";
 import { Button } from "../primitives/button";
 import { Input } from "../primitives/input";
 
-interface CopyFieldProps
-  extends Omit<React.ComponentProps<"div">, "children" | "onCopy"> {
+interface CopyFieldProps extends Omit<
+  React.ComponentProps<"div">,
+  "children" | "onCopy"
+> {
   /** The text shown and copied. */
   value: string;
   /**

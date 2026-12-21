@@ -1,8 +1,8 @@
-import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+import * as React from "react";
 
-import { cn } from "../lib/utils";
 import type { Tone } from "../lib/tone";
+import { cn } from "../lib/utils";
 
 const alertVariants = cva(
   "relative min-w-0 w-full rounded-lg border bg-card px-4 py-3 text-sm [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:size-4 [&>svg+div]:translate-y-[-3px] [&>svg~*]:pl-7",
@@ -32,8 +32,7 @@ const toneVariant = {
 } as const satisfies Record<Tone, string>;
 
 export interface AlertProps
-  extends React.ComponentProps<"div">,
-    VariantProps<typeof alertVariants> {
+  extends React.ComponentProps<"div">, VariantProps<typeof alertVariants> {
   /**
    * Live-region behavior for content inserted after an action. Set to `false`
    * for permanent guidance or other static panels that should not announce

@@ -7,6 +7,15 @@ import {
   ToggleRight,
 } from "lucide-react";
 
+import { Field } from "../components/field";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "../components/table";
 import { EmptyState } from "../compositions/empty-state";
 import { SettingsSection } from "../compositions/settings-section";
 import { AppShell } from "../layouts/app-shell";
@@ -18,16 +27,7 @@ import { SettingsPage } from "../layouts/settings-page";
 import { Badge } from "../primitives/badge";
 import { Button } from "../primitives/button";
 import { Card, CardBody } from "../primitives/card";
-import { Field } from "../components/field";
 import { Input } from "../primitives/input";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "../components/table";
 
 /**
  * The one app shell: shadcn's sidebar layout. A collapsible sidebar with the

@@ -30,8 +30,10 @@ export interface ConsentField {
   required?: boolean;
 }
 
-export interface ConsentPageOptions
-  extends Omit<HtmlPageOptions, "title" | "description"> {
+export interface ConsentPageOptions extends Omit<
+  HtmlPageOptions,
+  "title" | "description"
+> {
   client: ConsentClient;
   /** What is being protected, e.g. "your vault". Used in the heading. */
   resource?: string;

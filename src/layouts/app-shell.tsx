@@ -1,5 +1,5 @@
-import type * as React from "react";
 import { ChevronsUpDown, LogOut } from "lucide-react";
+import type * as React from "react";
 
 import { cn } from "../lib/utils";
 import { Avatar } from "../primitives/avatar";

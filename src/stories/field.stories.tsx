@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Input } from "../primitives/input";
 import { Field } from "../components/field";
 import { FieldError } from "../components/field-error";
+import { Input } from "../primitives/input";
 
 const meta = {
   title: "Components/Field",

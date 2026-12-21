@@ -1,8 +1,8 @@
 import * as React from "react";
 
 import { PageHeader } from "../components/page-header";
-import { cn } from "../lib/utils";
 import { Prose } from "../compositions/prose";
+import { cn } from "../lib/utils";
 import { SitePage } from "./site";
 
 interface DocsTocItem {

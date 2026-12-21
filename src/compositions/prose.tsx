@@ -1,7 +1,7 @@
 import * as React from "react";
 
-import { cn } from "../lib/utils";
 import type { Tone } from "../lib/tone";
+import { cn } from "../lib/utils";
 
 interface ProseProps extends React.ComponentProps<"div"> {
   /**

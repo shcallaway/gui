@@ -46,8 +46,10 @@ interface QueueItem {
   blockedReason?: React.ReactNode;
 }
 
-interface DecisionQueueProps
-  extends Omit<React.ComponentProps<"section">, "children"> {
+interface DecisionQueueProps extends Omit<
+  React.ComponentProps<"section">,
+  "children"
+> {
   /** Accessible name of the queue, e.g. "Waiting for you". */
   label: string;
   items: QueueItem[];

@@ -1,6 +1,6 @@
-import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Calendar, LayoutGrid, List } from "lucide-react";
+import { useState } from "react";
 
 import { ToggleGroup, ToggleGroupItem } from "../primitives/toggle-group";
 

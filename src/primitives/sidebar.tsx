@@ -1,10 +1,10 @@
-import * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "../lib/utils";
-import { PanelLeftIcon } from "lucide-react";
 import { Slot } from "@radix-ui/react-slot";
+import { cva, type VariantProps } from "class-variance-authority";
+import { PanelLeftIcon } from "lucide-react";
+import * as React from "react";
 
 import { useIsMobile } from "../lib/use-mobile";
+import { cn } from "../lib/utils";
 import { Button } from "./button";
 import { Separator } from "./separator";
 import { Sheet } from "./sheet";

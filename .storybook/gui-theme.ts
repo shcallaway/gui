@@ -16,9 +16,8 @@ export const guiTheme = create({
   appBorderColor: "rgba(255, 255, 255, 0.08)",
   appBorderRadius: 6,
 
-  fontBase:
-    'ui-sans-serif, system-ui, -apple-system, sans-serif',
-  fontCode: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+  fontBase: "ui-sans-serif, system-ui, -apple-system, sans-serif",
+  fontCode: "ui-monospace, SFMono-Regular, Menlo, monospace",
 
   textColor: "#f7f8f8",
   textInverseColor: "#08090a",

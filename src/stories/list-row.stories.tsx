@@ -1,9 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Badge } from "../primitives/badge";
-import { Button } from "../primitives/button";
-import { StatusDot } from "../primitives/status-dot";
-import { SectionLabel } from "../primitives/section-label";
 import {
   DataList,
   DataListItem,
@@ -14,6 +10,10 @@ import {
   ListRowTitle,
   ListRowTrailing,
 } from "../components/list-row";
+import { Badge } from "../primitives/badge";
+import { Button } from "../primitives/button";
+import { SectionLabel } from "../primitives/section-label";
+import { StatusDot } from "../primitives/status-dot";
 
 const meta = {
   title: "Components/ListRow",

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Label } from "../primitives/label";
 import { Input } from "../primitives/input";
+import { Label } from "../primitives/label";
 
 const meta = {
   title: "Primitives/Input",

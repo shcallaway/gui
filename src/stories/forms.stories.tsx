@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { Field } from "../components/field";
 import { Button } from "../primitives/button";
 import {
   Card,
@@ -8,7 +9,6 @@ import {
   CardTitle,
 } from "../primitives/card";
 import { Checkbox } from "../primitives/checkbox";
-import { Field } from "../components/field";
 import { Input } from "../primitives/input";
 import { Label } from "../primitives/label";
 import { Select } from "../primitives/select";

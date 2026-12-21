@@ -1,8 +1,8 @@
-import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+import * as React from "react";
 
-import { cn } from "../lib/utils";
 import type { Tone } from "../lib/tone";
+import { cn } from "../lib/utils";
 
 const badgeVariants = cva(
   "inline-flex min-w-0 max-w-full w-fit items-center gap-1 rounded-md border font-medium leading-snug tabular-nums transition-colors [overflow-wrap:break-word]",
@@ -45,8 +45,7 @@ const toneVariant = {
 } as const satisfies Record<Tone, string>;
 
 interface BadgeProps
-  extends React.ComponentProps<"span">,
-    VariantProps<typeof badgeVariants> {
+  extends React.ComponentProps<"span">, VariantProps<typeof badgeVariants> {
   /**
    * Status tone shared with Alert, StatusDot and Toast. When set it picks the
    * matching variant (`danger` is the destructive tint) and wins over `variant`.

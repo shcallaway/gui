@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { renderPortalPage, type PortalPageOptions } from "../html";
-import { portalFixture, longToken } from "./_html-fixtures";
 import {
   HtmlFrame,
   phone390,
@@ -9,6 +8,7 @@ import {
   liveAnswer,
   themeOf,
 } from "./_helpers";
+import { portalFixture, longToken } from "./_html-fixtures";
 
 const meta = {
   title: "Layouts/HTML pages/Portal page",

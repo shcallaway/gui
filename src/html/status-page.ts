@@ -19,8 +19,7 @@
 import { htmlCss } from "./css";
 import { type HtmlAction, renderActions } from "./document";
 import { escapeHtml, renderInline } from "./escape";
-import { type PageStatus, renderLiveConfig, renderStatus } from "./live-status";
-import { PAGE_SCRIPT } from "./live-status";
+import { type PageStatus, renderLiveConfig, renderStatus,PAGE_SCRIPT } from "./live-status";
 import { type HtmlToneInput, normalizeTone, toneIcon } from "./tone";
 
 /** `error` is the original spelling of `danger`; both work. */

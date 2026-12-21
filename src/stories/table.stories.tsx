@@ -1,9 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
 
-import { Badge } from "../primitives/badge";
-import { Checkbox } from "../primitives/checkbox";
-import { SectionLabel } from "../primitives/section-label";
 import {
   Table,
   TableBody,
@@ -16,6 +13,9 @@ import {
   TableSkeletonRows,
   type TableSortDirection,
 } from "../components/table";
+import { Badge } from "../primitives/badge";
+import { Checkbox } from "../primitives/checkbox";
+import { SectionLabel } from "../primitives/section-label";
 
 const meta = {
   title: "Components/Table",

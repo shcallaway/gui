@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+
 import { ActionMessage } from "../components/action-message";
-import { Button } from "../primitives/button";
 import { isUserCancel, useAction } from "../lib/action";
+import { Button } from "../primitives/button";
 
 /**
  * The result of an action, under the control that ran it. `error` for a real

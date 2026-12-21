@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { renderConsentPage, type ConsentPageOptions } from "../html";
-import { consentFixture, longToken } from "./_html-fixtures";
 import { HtmlFrame, phone390, themeOf } from "./_helpers";
+import { consentFixture, longToken } from "./_html-fixtures";
 
 const meta = {
   title: "Layouts/HTML pages/Consent page",

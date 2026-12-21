@@ -111,8 +111,7 @@ const checkboxColumn = "w-8 min-w-8 pr-0 [&>[role=checkbox]]:align-middle";
 export type TableSortDirection = "asc" | "desc" | "none";
 
 export interface TableHeadProps
-  extends React.ComponentProps<"th">,
-    NumericProp {
+  extends React.ComponentProps<"th">, NumericProp {
   /**
    * Current sort direction for this column. Passing `sort` or `onSort`
    * renders the label as a button with a direction affordance and sets
