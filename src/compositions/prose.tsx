@@ -3,6 +3,15 @@ import * as React from "react";
 import { cn } from "../lib/utils";
 import type { Tone } from "../lib/tone";
 
+interface ProseProps extends React.ComponentProps<"div"> {
+  /**
+   * `default` is the compact documentation scale. `reading` is the scale for
+   * notes and articles read at length (17/28 body, 40rem measure, filled
+   * surfaces). Default `default`.
+   */
+  variant?: "default" | "reading";
+}
+
 /**
  * Typographic container for long-form content: headings, paragraphs, lists,
  * links, inline and block code, tables, quotes, callouts and steps. Put the
@@ -10,11 +19,12 @@ import type { Tone } from "../lib/tone";
  * body needs no classes. The look is `styles/prose.css`, the same file the
  * `/html` renderers inline, so a server-rendered docs page and this one match.
  */
-const Prose = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>(
-  ({ className, ...props }, ref) => (
+const Prose = React.forwardRef<HTMLDivElement, ProseProps>(
+  ({ variant = "default", className, ...props }, ref) => (
     <div
       ref={ref}
       data-slot="prose"
+      data-variant={variant === "reading" ? "reading" : undefined}
       className={cn("gui-prose", className)}
       {...props}
     />
@@ -79,4 +89,4 @@ const ProseStep = React.forwardRef<HTMLLIElement, ProseStepProps>(
 ProseStep.displayName = "ProseStep";
 
 export { Prose, ProseCallout, ProseStep, ProseSteps };
-export type { ProseCalloutProps, ProseStepProps };
+export type { ProseCalloutProps, ProseProps, ProseStepProps };

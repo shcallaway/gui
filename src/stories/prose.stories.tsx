@@ -175,4 +175,52 @@ export const ErrorState: Story = {
   ),
 };
 
+export const Reading: Story = {
+  render: () => (
+    <Prose variant="reading">
+      <h1>Home lab backup plan</h1>
+      <p>
+        Nightly snapshots go to the NAS, weekly copies go off site. Read the{" "}
+        <a href="#restore">restore drill</a> before changing anything:{" "}
+        <strong>a backup is only real once it has been restored</strong>, and{" "}
+        <mark>the last drill was in June</mark>.
+      </p>
+      <ProseCallout tone="info" title="Note">
+        Snapshots keep 14 daily and 8 weekly copies.
+      </ProseCallout>
+      <h2 id="restore">Restore drill</h2>
+      <ol>
+        <li>Pick a random dataset.</li>
+        <li>
+          Restore it to <code>/tmp/drill</code>.
+        </li>
+      </ol>
+      <pre>
+        <code>{`zfs send tank/data@weekly | ssh nas zfs recv backup/data`}</code>
+      </pre>
+      <table>
+        <thead>
+          <tr>
+            <th>Dataset</th>
+            <th>Size</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>photos</td>
+            <td>412 GB</td>
+          </tr>
+          <tr>
+            <td>documents</td>
+            <td>38 GB</td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>Test the thing you are afraid to test.</blockquote>
+    </Prose>
+  ),
+};
+
+export const ReadingMobile390: Story = { ...phone390, ...Reading };
+
 export const Mobile390: Story = { ...phone390, ...Default };
