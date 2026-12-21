@@ -50,7 +50,7 @@
     "**/*.css"
   ],
   "scripts": {
-    "build": "shcallaway-lint check && node scripts/gen-tokens.mjs --check && tsup && tsup --config tsup.tokens.config.ts && cp src/styles/theme.css src/styles/prose.css src/styles/fonts.css scripts/check-layout.mjs dist/ && cp scripts/gui-check.mjs dist/check.mjs && cp scripts/codemod.mjs dist/codemod.mjs && cp docs/consumer-agents.md dist/consumer-agents.md && cp docs/guidelines.md dist/guidelines.md && node scripts/gen-tokens.mjs --json dist/tokens.json && chmod +x dist/check-layout.mjs dist/check.mjs dist/codemod.mjs && node scripts/check-dist.mjs",
+    "build": "shcallaway-lint check && node scripts/gen-tokens.mjs --check && tsup && tsup --config tsup.tokens.config.ts && cp src/styles/theme.css src/styles/prose.css src/styles/fonts.css scripts/check-layout.mjs dist/ && tsup --config tsup.check.config.ts && cp scripts/codemod.mjs dist/codemod.mjs && cp docs/consumer-agents.md dist/consumer-agents.md && cp docs/guidelines.md dist/guidelines.md && node scripts/gen-tokens.mjs --json dist/tokens.json && chmod +x dist/check-layout.mjs dist/check.mjs dist/codemod.mjs && node scripts/check-dist.mjs",
     "dev": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "typecheck": "tsc --noEmit",

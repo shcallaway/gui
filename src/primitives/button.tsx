@@ -52,6 +52,15 @@ export interface ButtonProps
   loading?: boolean;
 }
 
+function warnIfDeprecatedVariant(variant: string | null | undefined) {
+  if (variant !== "ghost-destructive") return;
+  warnDeprecated(
+    'Button variant="ghost-destructive"',
+    'variant="ghost" with a text-destructive class',
+    "5.0.0",
+  );
+}
+
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
@@ -71,16 +80,10 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref,
   ) => {
-    if (variant === "ghost-destructive") {
-      warnDeprecated(
-        'Button variant="ghost-destructive"',
-        'variant="ghost" with a text-destructive class',
-        "5.0.0",
-      );
-    }
+    warnIfDeprecatedVariant(variant);
     const Comp = asChild ? Slot : "button";
     const spinnerSize = size === "sm" ? "sm" : "default";
-    const isDisabled = (disabled ?? false) || (loading ?? false);
+    const isDisabled = disabled === true || loading === true;
     return (
       <Comp
         className={cn(buttonVariants({ variant, size, wrap, className }))}

@@ -91,16 +91,9 @@ function walk(dir, out = []) {
 const IMPORT_RE =
   /import\s+(type\s+)?\{([^}]*)\}\s*from\s*(["'])@shcallaway\/gui\3/g;
 
-function transform(source) {
-  const notes = [];
-  const manual = [];
-  if (!/@shcallaway\/gui["']/.test(source))
-    return { out: source, notes, manual };
-  let out = source;
-  const wanted = new Set();
-
-  // 1. Imports: rename, swap page wrappers for Page, drop duplicates.
-  out = out.replace(IMPORT_RE, (_whole, typeKw, list, quote) => {
+/** 1. Imports: rename, swap page wrappers for Page, drop duplicates. */
+function rewriteImports(source, wanted, notes, manual) {
+  return source.replace(IMPORT_RE, (_whole, typeKw, list, quote) => {
     const names = list
       .split(",")
       .map((s) => s.trim())
@@ -129,8 +122,11 @@ function transform(source) {
     const unique = next.filter((n) => (seen.has(n) ? false : seen.add(n)));
     return `import ${typeKw ?? ""}{ ${unique.join(", ")} } from ${quote}@shcallaway/gui${quote}`;
   });
+}
 
-  // 2. JSX tags and type names.
+/** 2. JSX tags and type names. */
+function renameTags(source, wanted, notes) {
+  let out = source;
   for (const name of Object.keys(PAGE)) {
     if (!wanted.has(name)) continue;
     const archetype = PAGE[name];
@@ -160,16 +156,21 @@ function transform(source) {
     if (wanted.has(name))
       out = out.replace(new RegExp(`\\b${name}\\b`, "g"), RENAME[name]);
   }
+  return out;
+}
 
-  // 3. StatusDot legacy tones.
-  out = out.replace(/<StatusDot\b[^>]*>/g, (tag) =>
+/** 3. StatusDot legacy tones. */
+function fixStatusDotTones(source, notes) {
+  return source.replace(/<StatusDot\b[^>]*>/g, (tag) =>
     tag.replace(/tone=(["'])(muted|destructive)\1/, (_m, q, tone) => {
       notes.push(`StatusDot tone="${tone}"`);
       return `tone=${q}${tone === "muted" ? "neutral" : "danger"}${q}`;
     }),
   );
+}
 
-  // 4. Names that need a person.
+/** 4. Names that need a person. */
+function addManualNames(out, manual) {
   for (const name of Object.keys(MANUAL)) {
     if (
       new RegExp(`<${name}\\b`).test(out) &&
@@ -178,8 +179,20 @@ function transform(source) {
       manual.push(`${name}: ${MANUAL[name]}`);
     }
   }
+}
 
-  // 5. 3.0: the frame owns width.
+/** Which width props a template tag loses: the frame owns width (3.0). */
+function widthProps(name, tag) {
+  if (name === "AppFrame" || name === "AppHeader") return ["width"];
+  const keepWidth =
+    name === "Page" &&
+    /archetype\s*=\s*["'](?:centered|auth|container)["']/.test(tag);
+  return keepWidth ? [] : ["layout", "size"];
+}
+
+/** 5. 3.0: the frame owns width. */
+function dropWidthProps(source, notes, manual) {
+  const out = source;
   const TEMPLATES =
     /<(AppPage|Page|EntityListPage|DetailPage|ReportPage|DocsPage|MarketingPage|AppFooter|AppFrame|AppHeader)\b/g;
   let rebuilt = "";
@@ -196,15 +209,7 @@ function transform(source) {
     }
     const tag = out.slice(m.index, end);
     const name = m[1];
-    const keepWidth =
-      name === "Page" &&
-      /archetype\s*=\s*["'](?:centered|auth|container)["']/.test(tag);
-    const props =
-      name === "AppFrame" || name === "AppHeader"
-        ? ["width"]
-        : keepWidth
-          ? []
-          : ["layout", "size"];
+    const props = widthProps(name, tag);
     let next = tag;
     for (const prop of props) {
       next = next.replace(
@@ -223,7 +228,11 @@ function transform(source) {
     rebuilt += out.slice(last, m.index) + next;
     last = end;
   }
-  out = rebuilt + out.slice(last);
+  return rebuilt + out.slice(last);
+}
+
+/** Manual notes that depend on the finished output. */
+function addTrailingManual(out, manual) {
   if (
     /<AppAccountMenu\b[^>]*>(?!\s*<\/AppAccountMenu>)/.test(out) &&
     /<\/AppAccountMenu>/.test(out)
@@ -246,6 +255,20 @@ function transform(source) {
       'FieldError outside Field: use <Field error=...> for validation, <ActionMessage tone="error"> for an action result, nothing for a cancelled prompt (useAction)',
     );
   }
+}
+
+function transform(source) {
+  const notes = [];
+  const manual = [];
+  if (!/@shcallaway\/gui["']/.test(source))
+    return { out: source, notes, manual };
+  const wanted = new Set();
+  let out = rewriteImports(source, wanted, notes, manual);
+  out = renameTags(out, wanted, notes);
+  out = fixStatusDotTones(out, notes);
+  addManualNames(out, manual);
+  out = dropWidthProps(out, notes, manual);
+  addTrailingManual(out, manual);
   return { out, notes, manual };
 }
 
@@ -262,7 +285,7 @@ for (const file of walk(root)) {
   if (out !== source) {
     changed += 1;
     console.log(`${write ? "rewrote" : "would rewrite"} ${rel}`);
-    for (const n of [...new Set(notes)]) console.log(`    ${n}`);
+    for (const n of new Set(notes)) console.log(`    ${n}`);
     if (write) writeFileSync(file, out);
   }
   for (const m of manual) {
