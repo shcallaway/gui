@@ -1,5 +1,11 @@
 # @shcallaway/gui
 
+## 4.0.0-next.5
+
+### Patch Changes
+
+- fc65c85: `DecisionQueue` rows wrap long titles and the meta line (scope labels) onto extra lines instead of truncating them on phones.
+
 ## 4.0.0-next.4
 
 ### Patch Changes
