@@ -3,6 +3,7 @@ import { Inbox, Settings, Users } from "lucide-react";
 
 import { Alert, AlertDescription } from "../primitives/alert";
 import { Button } from "../primitives/button";
+import { AppFooter } from "../layouts/layout";
 import { AppHeaderBrand } from "../layouts/app-header";
 import { AppFrame, type AppNavEntry } from "../layouts/app-frame";
 import { Page } from "../layouts/page";
@@ -66,6 +67,19 @@ export const SidebarPlacement: Story = {
 };
 
 export const Empty: Story = { args: {} };
+
+/** A short page: the footer sits at the bottom of the viewport. */
+export const ShortPageFooter: Story = {
+  args: { nav },
+  render: (args) => (
+    <AppFrame {...args}>
+      <Page archetype="app">
+        <PageHeader title="Policies" description="A short page." />
+      </Page>
+      <AppFooter>© 2026 Example</AppFooter>
+    </AppFrame>
+  ),
+};
 
 export const LongText: Story = {
   args: {
