@@ -1,5 +1,11 @@
 # @shcallaway/gui
 
+## 4.0.0-next.3
+
+### Patch Changes
+
+- 629ed14: The `/html` renderer defines the stock Tailwind `--font-sans` / `--font-mono` stacks (pages rendered in the browser default serif without them) and uses shadcn sizes: 16px body, 14px secondary text and code.
+
 ## 4.0.0-next.2
 
 ### Minor Changes
