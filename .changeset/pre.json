@@ -4,5 +4,7 @@
   "initialVersions": {
     "@shcallaway/gui": "3.0.1"
   },
-  "changesets": []
+  "changesets": [
+    "best-in-class-prerelease"
+  ]
 }
