@@ -9,9 +9,9 @@
     "border-default-color",
     "decision-queue-wrap",
     "html-font-stacks",
+    "one-app-shell",
     "prose-reading-variant",
     "sticky-footer",
-    "stock-shadcn-theme",
-    "one-app-shell"
+    "stock-shadcn-theme"
   ]
 }
