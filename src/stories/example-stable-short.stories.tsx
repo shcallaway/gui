@@ -61,7 +61,7 @@ function StablePage({ long }: { long?: boolean }) {
 }
 
 const meta = {
-  title: "Golden/Stable short",
+  title: "Examples/Stable short",
   component: StablePage,
   parameters: { layout: "fullscreen" },
 } satisfies Meta<typeof StablePage>;

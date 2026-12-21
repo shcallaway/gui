@@ -21,7 +21,7 @@ import { phone390 } from "./_helpers";
  * Composed only from gui templates and components.
  */
 const meta = {
-  title: "Golden/MCP setup",
+  title: "Examples/MCP setup",
   parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

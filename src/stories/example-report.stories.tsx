@@ -36,7 +36,7 @@ import { phone390 } from "./_helpers";
  * and components.
  */
 const meta = {
-  title: "Golden/Usage report",
+  title: "Examples/Usage report",
   parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

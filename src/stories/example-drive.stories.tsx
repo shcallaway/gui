@@ -29,7 +29,7 @@ import { phone390 } from "./_helpers";
  * Composed only from gui templates and components.
  */
 const meta = {
-  title: "Golden/Drive files",
+  title: "Examples/Drive files",
   parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

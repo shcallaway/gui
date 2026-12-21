@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { FramePage } from "./golden-frame-tool.stories";
+import { FramePage } from "./example-frame-tool.stories";
 
 const meta = {
-  title: "Golden/Frame data",
+  title: "Examples/Frame data",
   component: FramePage,
   parameters: { layout: "fullscreen" },
 } satisfies Meta<typeof FramePage>;

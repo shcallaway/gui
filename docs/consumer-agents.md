@@ -3,13 +3,13 @@
 For projects using `@shcallaway/gui` (design system, Storybook at https://gui.sherwoodcallaway.com), prefer the documented components and tokens over local equivalents.
 
 **Before building or changing a page**
-1. Open the nearest page template in Storybook (`Layouts/` and `Golden/`) and copy its structure:
-   - public landing, portfolio, home: `MarketingPage` (`Golden/Home`)
-   - list of things with search, filters, pagination: `EntityListPage` (`Golden/Distro catalog`, `Golden/Drive files`)
-   - metrics, tables, charts over time: `ReportPage` (`Golden/Usage report`)
+1. Open the nearest page template in Storybook (`Layouts/` and `Examples/`) and copy its structure:
+   - public landing, portfolio, home: `MarketingPage` (`Examples/Home`)
+   - list of things with search, filters, pagination: `EntityListPage` (`Examples/Distro catalog`, `Examples/Drive files`)
+   - metrics, tables, charts over time: `ReportPage` (`Examples/Usage report`)
    - one record: `DetailPage`; settings: `AppPage` + `SettingsSection`
-   - things waiting for a yes/no (approvals, reviews): `AppPage` + `DecisionQueue` (`Golden/Approval queue`)
-   - docs, setup guides, long text: `DocsPage` + `Prose` (`Golden/MCP setup`)
+   - things waiting for a yes/no (approvals, reviews): `AppPage` + `DecisionQueue` (`Examples/Approval queue`)
+   - docs, setup guides, long text: `DocsPage` + `Prose` (`Examples/MCP setup`)
    - sign-in: `AuthScreen`
 2. Every route renders exactly one of those inside `AppFrame` (or the page's own frame). Give `AppFrame` one `nav` model; do not write `Shell` or nav-item wrappers.
 3. Server-rendered pages (MCP setup, status, consent, docs, portal) use `@shcallaway/gui/html` (`renderSetupPage`, `renderPortalPage`, `renderDocsPage`, `renderConsentPage`, `renderStatusPage`). The renderer embeds Inter by default; use `font: false` only when supplying the font separately or explicitly opting out. Do not hand-write HTML or CSS for them and do not copy gui files into this repo.
@@ -27,7 +27,7 @@ For projects using `@shcallaway/gui` (design system, Storybook at https://gui.sh
 - Light and dark must both work with no class on the root (it follows the OS); `.light` or `.dark` on the root forces one.
 
 **Evidence for any UI change**
-- Screenshot the changed screens at **390 and 1440 px wide, dark and light** (4 per screen) and attach them to the PR; say which golden screen or template each follows. A UI PR without screenshots is not done.
+- Screenshot the changed screens at **390 and 1440 px wide, dark and light** (4 per screen) and attach them to the PR; say which template each follows. A UI PR without screenshots is not done.
 - CI runs `bunx gui-check --ratchet` and fails when a count grows above the baseline file `.gui-check-baseline.json`. Run it before you push. Lower the baseline when you remove violations: `bunx gui-check --write-baseline`, commit it. Never raise it to make CI pass; fix the violation or document a one-line exception in `.gui-check.json`.
 
 **Tests and checks**

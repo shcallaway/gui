@@ -58,7 +58,6 @@
     "tokens:check": "node scripts/gen-tokens.mjs --check",
     "check": "node scripts/gui-check.mjs",
     "check:ratchet": "node scripts/gui-check.mjs --ratchet",
-    "check:visual": "node scripts/golden-shots.mjs",
     "format": "biome format --write src",
     "changeset": "changeset",
     "release": "bun run build && changeset publish"
@@ -93,9 +92,6 @@
     "@tailwindcss/vite": "^4.3.3",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
-    "pixelmatch": "^8.0.0",
-    "playwright-core": "^1.65.1",
-    "pngjs": "^7.0.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "remark-gfm": "^4.0.1",

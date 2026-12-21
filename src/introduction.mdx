@@ -20,7 +20,7 @@ layouts. Each layer builds on the ones below it.
 | `layouts/` | Application frames, page templates and their supporting parts. Layouts place sections, headers and navigation. |
 | `foundations/` | Storybook documentation for colour, typography, shape and icons. |
 | `styles/` | Theme tokens, base styles and font imports. `theme.css` and `fonts.css` have public package subpaths. |
-| `stories/` | Component examples grouped by layer, plus sample screens in `Golden/`. |
+| `stories/` | Component examples grouped by layer, plus copyable page examples in `Examples/`. |
 
 `index.ts` defines the React API. The `/icons`, `/html` and `/tokens` subpaths
 expose icons, framework-free page renderers and theme values separately. The
@@ -43,7 +43,7 @@ Overlapping components were merged in 1.0 and the old names were removed in 2.0.
 
 Deleted in 2.0.0 because no app used them: `CommandPalette`, `CommandMenu`, `Popover`, `Switch`, `RadioGroup`, `Skeleton`. Add one back only when an app needs it, with a story, in the layer that matches its job.
 
-## Page templates and golden screens
+## Page templates and examples
 
 Pick the template by the page's job, then compose sections inside it; do not build a shell.
 
@@ -57,7 +57,7 @@ Pick the template by the page's job, then compose sections inside it; do not bui
 | prose (docs, setup) | `DocsPage` | `Prose`, `ProseSteps`, `CopyField` |
 | sign-in, status | `AuthScreen`, the `/html` status page | |
 
-The **Golden** stories are the reference implementations: sample screens (home, files, a release catalog, a usage report, an MCP setup guide) built only from the public API, at 390 and 1440, light and dark. An app migrates toward its golden screen; an agent writing a new page starts from the nearest one.
+The **Examples** stories are copyable page examples, in the spirit of shadcn/ui Blocks and Primer patterns. They are examples, not a standard or a test: sample screens (home, files, a release catalog, a usage report, an MCP setup guide) built only from the public API, at 390 and 1440, light and dark. An agent writing a new page can start from the nearest one and change it freely.
 
 Parts carry `data-slot` (and `data-state` where there is one) so an app styles a part with a selector instead of overriding its classes.
 
@@ -113,12 +113,9 @@ account, or add a repository list to `.gui-check.json` (or a file passed to
 | E5 legibility | text below 11px | everywhere |
 | E6 pin | `@shcallaway/gui` pins that are a major, or on 0.x more than one minor, behind the latest published version (never gates `--ratchet`; it moves when gui publishes) | consumers |
 | E7 archetype | route files (`routes/`, `pages/`, `screens/`, `views/`, `app/**/page.tsx`) that render no page template; `eyebrow` outside `MarketingPage` | consumers |
-| V1 baselines | Golden Default stories without all four committed screenshots | gui |
 | A1 agents | `AGENTS.md` without the current gui block | consumers |
 
 `.gui-check.json` can list `{ "ignore": ["path/prefix"] }` for a documented exception (for example, generated code); say why in the PR. A consumer starts with `bunx gui-check --write-baseline`, commits the file and runs `bunx gui-check --ratchet` in CI: counts may only fall. After removing violations run `--write-baseline` again and commit it so the gain is locked in.
-
-**Golden screen screenshots.** `bun run check:visual` (`scripts/golden-shots.mjs`) renders each `Golden/*` Default story at 390 and 1440 px, dark and light, and diffs it against `baselines/golden/`. CI runs with `--strict` and uploads `visual-report/` (current renders and diff images) as an artifact. After an intended visual change run `node scripts/golden-shots.mjs --update` and commit the PNGs. `--strict` exits 1 on a diff (used when the ratchet turns on).
 
 **Agent instructions.** `AGENTS.md` (with `CLAUDE.md` importing it) tells coding agents how to work in this repo. `docs/consumer-agents.md` is the same for every app: canonical imports, nearest-template rule, forbidden raw literals, where tokens live, screenshots at 390 and 1440 in both themes for UI changes, no unit tests, how to bump gui. It ships as `@shcallaway/gui/consumer-agents.md`; `gui-check agents --install` copies it into a consumer's `AGENTS.md` between markers so a bump refreshes it.
 
