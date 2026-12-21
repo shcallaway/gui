@@ -1,0 +1,8 @@
+{
+  "mode": "pre",
+  "tag": "next",
+  "initialVersions": {
+    "@shcallaway/gui": "3.0.1"
+  },
+  "changesets": []
+}

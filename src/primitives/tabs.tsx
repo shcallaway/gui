@@ -6,8 +6,7 @@ import { cn } from "../lib/utils";
 const Tabs = TabsPrimitive.Root;
 
 /**
- * Compact segmented tab rail: a recessed track with a hairline border. The
- * selected trigger lifts onto a raised surface so it reads clearly in dark.
+ * Segmented tab rail as in shadcn/ui: a muted track, the selected trigger lifts.
  */
 const TabsList = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.List>,
@@ -16,7 +15,7 @@ const TabsList = React.forwardRef<
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      "inline-flex h-8 max-w-full items-center touch:h-11 gap-0.5 overflow-x-auto rounded-md border border-border-subtle bg-muted p-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+      "inline-flex h-9 max-w-full items-center touch:h-11 overflow-x-auto rounded-lg bg-muted p-0.75 text-muted-foreground [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
       className,
     )}
     {...props}
@@ -31,7 +30,7 @@ const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      "inline-flex h-full shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[5px] px-2.5 text-ui font-medium text-muted-foreground transition-[color,background-color,box-shadow] duration-fast hover:text-foreground data-[state=active]:bg-surface-selected data-[state=active]:text-foreground data-[state=active]:shadow-selected focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-3.5 [&_svg]:shrink-0",
+      "inline-flex h-full shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2 py-1 text-sm font-medium text-foreground/60 transition-[color,box-shadow] outline-none hover:text-foreground data-[state=active]:bg-surface-selected data-[state=active]:text-foreground data-[state=active]:shadow-sm focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-3.5 [&_svg]:shrink-0",
       className,
     )}
     {...props}
@@ -46,7 +45,7 @@ const TabsContent = React.forwardRef<
   <TabsPrimitive.Content
     ref={ref}
     className={cn(
-      "mt-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+      "mt-3 rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
       className,
     )}
     {...props}

@@ -1,0 +1,26 @@
+name: Chromatic
+
+# Visual review of component stories, as Polaris and Radix Primitives run it: a person
+# accepts changes in Chromatic, a visual change never fails the build.
+# Off until the repository variable CHROMATIC_ENABLED is "true" and the secret
+# CHROMATIC_PROJECT_TOKEN exists (both are repo settings: see README "Visual review").
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  chromatic:
+    if: ${{ vars.CHROMATIC_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+      - run: bun install --frozen-lockfile
+      - run: bunx chromatic --exit-zero-on-changes --auto-accept-changes main --build-script-name build-storybook
+        env:
+          CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}

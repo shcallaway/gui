@@ -34,7 +34,7 @@ const preview: Preview = {
             "Components",
             "Compositions",
             "Layouts",
-            "Golden",
+            "Examples",
           ],
         },
     },

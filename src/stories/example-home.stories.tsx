@@ -23,7 +23,7 @@ import { phone390 } from "./_helpers";
  * linked rows. Composed only from gui templates and components.
  */
 const meta = {
-  title: "Golden/Home",
+  title: "Examples/Home",
   parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

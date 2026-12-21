@@ -35,7 +35,7 @@ import {
  * view. Composed only from gui templates and components.
  */
 const meta = {
-  title: "Golden/Approval queue",
+  title: "Examples/Approval queue",
   parameters: { layout: "fullscreen" },
 } satisfies Meta;
 export default meta;

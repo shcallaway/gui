@@ -7,7 +7,7 @@ const Label = React.forwardRef<HTMLLabelElement, React.ComponentProps<"label">>(
     <label
       ref={ref}
       className={cn(
-        "min-w-0 text-ui font-medium leading-snug text-muted-foreground [overflow-wrap:anywhere] peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
+        "min-w-0 text-sm font-medium leading-snug text-foreground [overflow-wrap:anywhere] peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
         className,
       )}
       {...props}

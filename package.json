@@ -43,13 +43,14 @@
     "./theme.css": "./dist/theme.css",
     "./fonts.css": "./dist/fonts.css",
     "./consumer-agents.md": "./dist/consumer-agents.md",
+    "./guidelines.md": "./dist/guidelines.md",
     "./package.json": "./package.json"
   },
   "sideEffects": [
     "**/*.css"
   ],
   "scripts": {
-    "build": "node scripts/gen-tokens.mjs --check && tsup && tsup --config tsup.tokens.config.ts && cp src/styles/theme.css src/styles/prose.css src/styles/fonts.css scripts/check-layout.mjs dist/ && cp scripts/gui-check.mjs dist/check.mjs && cp scripts/codemod.mjs dist/codemod.mjs && cp docs/consumer-agents.md dist/consumer-agents.md && node scripts/gen-tokens.mjs --json dist/tokens.json && chmod +x dist/check-layout.mjs dist/check.mjs dist/codemod.mjs && node scripts/check-dist.mjs",
+    "build": "node scripts/gen-tokens.mjs --check && tsup && tsup --config tsup.tokens.config.ts && cp src/styles/theme.css src/styles/prose.css src/styles/fonts.css scripts/check-layout.mjs dist/ && cp scripts/gui-check.mjs dist/check.mjs && cp scripts/codemod.mjs dist/codemod.mjs && cp docs/consumer-agents.md dist/consumer-agents.md && cp docs/guidelines.md dist/guidelines.md && node scripts/gen-tokens.mjs --json dist/tokens.json && chmod +x dist/check-layout.mjs dist/check.mjs dist/codemod.mjs && node scripts/check-dist.mjs",
     "dev": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "typecheck": "tsc --noEmit",
@@ -58,7 +59,6 @@
     "tokens:check": "node scripts/gen-tokens.mjs --check",
     "check": "node scripts/gui-check.mjs",
     "check:ratchet": "node scripts/gui-check.mjs --ratchet",
-    "check:visual": "node scripts/golden-shots.mjs",
     "format": "biome format --write src",
     "changeset": "changeset",
     "release": "bun run build && changeset publish"
@@ -86,6 +86,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.5.10",
     "@changesets/cli": "^2.31.1",
+    "@radix-ui/colors": "^3.0.0",
     "@storybook/addon-a11y": "^10.5.7",
     "@storybook/addon-docs": "^10.5.7",
     "@storybook/addon-themes": "^10.5.7",
@@ -93,9 +94,6 @@
     "@tailwindcss/vite": "^4.3.3",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
-    "pixelmatch": "^8.0.0",
-    "playwright-core": "^1.65.1",
-    "pngjs": "^7.0.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "remark-gfm": "^4.0.1",

@@ -5,7 +5,7 @@ import { cva } from "class-variance-authority";
 import { cn } from "../lib/utils";
 
 const cardVariants = cva(
-  "min-w-0 rounded-lg border border-border bg-card text-card-foreground shadow-raised",
+  "min-w-0 rounded-xl border bg-card text-card-foreground shadow-sm",
 );
 
 const cardBodyVariants = cva("min-w-0", {

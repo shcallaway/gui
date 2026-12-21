@@ -18,7 +18,7 @@ addons.setConfig({
       "components",
       "compositions",
       "layouts",
-      "golden",
+      "examples",
     ],
   },
 });

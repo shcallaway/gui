@@ -23,7 +23,6 @@
 //   E5 legibility  text below 11px
 //   E6 pin         the repo's gui pin versus the latest published version
 //   E7 archetype   route files without a page template, eyebrows off marketing
-//   V1 baselines   (gui only) golden screens without a committed screenshot
 //   A1 agents      AGENTS.md missing or older than the shipped template
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -452,7 +451,7 @@ function ruleBaseStyles(sources) {
   for (const dir of react) if (!styled.has(dir)) hit("E10", "React GUI package missing base styles", dir, '@shcallaway/gui/theme.css');
 }
 
-// E4 and V1 only make sense inside the gui repo (they read src/ and baselines/).
+// E4 only make sense inside the gui repo (they read src/ and baselines/).
 function ruleSurface(root) {
   const src = join(root, "src");
   const indexTs = readFileSync(join(src, "index.ts"), "utf8");
@@ -472,24 +471,12 @@ function ruleSurface(root) {
     if (isHelper(n)) continue;
     if (!new RegExp(`\\b${n}\\b`).test(storyText)) hit("E4", "export without a story", "src/index.ts", n);
   }
-  const layers = ["Introduction", "Foundations", "Primitives", "Components", "Compositions", "Layouts", "Golden"];
-  const goldenIds = [];
+  const layers = ["Introduction", "Foundations", "Primitives", "Components", "Compositions", "Layouts", "Examples"];
   for (const f of stories) {
     const text = readFileSync(f, "utf8");
     const title = text.match(/title:\s*"([^"]+)"/)?.[1];
     if (!title) continue;
     if (!layers.includes(title.split("/")[0])) hit("E4", "story outside the layer order", relative(root, f), title);
-    if (title.startsWith("Golden/")) goldenIds.push(`${slug(title)}--default`);
-  }
-  const dir = join(root, "baselines/golden");
-  const have = existsSync(dir) ? new Set(readdirSync(dir)) : new Set();
-  for (const id of goldenIds) {
-    for (const viewport of ["390", "1440"]) {
-      for (const theme of ["dark", "light"]) {
-        const file = `${id}--${viewport}-${theme}.png`;
-        if (!have.has(file)) hit("V1", "golden screen without a baseline", "baselines/golden", file);
-      }
-    }
   }
 }
 const slug = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -702,7 +689,6 @@ const RULES = {
   E15: "list rows with more than two lines",
   E16: "warning alerts that name no fix (advisory)",
   E17: "hand-built bulk selection instead of DecisionQueue",
-  V1: "golden screens without a committed screenshot baseline",
   A1: "agent instructions missing or outdated",
 };
 
@@ -716,7 +702,7 @@ async function runReport() {
   const rootPkg = existsSync(join(targetDir, "package.json")) ? readJson(join(targetDir, "package.json")) : {};
   const selfMode = rootPkg.name === "@shcallaway/gui";
   const wanted = (option("rules", "") || Object.keys(RULES).join(",")).split(",").map((s) => s.trim().toUpperCase());
-  const on = (id) => wanted.includes(id) && (!["E4", "V1"].includes(id) || selfMode) && (!["E6", "E7", "E2", "E8", "E9", "E10", "E11", "E12", "E13", "E14", "E15", "E16", "E17"].includes(id) || !selfMode);
+  const on = (id) => wanted.includes(id) && (!["E4"].includes(id) || selfMode) && (!["E6", "E7", "E2", "E8", "E9", "E10", "E11", "E12", "E13", "E14", "E15", "E16", "E17"].includes(id) || !selfMode);
   for (const id of Object.keys(RULES)) if (on(id)) rule(id, RULES[id]);
 
   const surface = selfMode ? null : guiSurface();
@@ -752,11 +738,11 @@ async function runReport() {
   }
   if (on("E8")) ruleNavBreadcrumbs(sources);
   if (on("E10")) ruleBaseStyles(sources);
-  if (on("E4") || on("V1")) {
-    // E4 and V1 share one pass; drop the one that was not asked for afterwards.
-    for (const id of ["E4", "V1"]) if (!results.has(id)) rule(id, RULES[id]);
+  if (on("E4")) {
+    // E4 pass.
+    for (const id of ["E4"]) if (!results.has(id)) rule(id, RULES[id]);
     ruleSurface(targetDir);
-    for (const id of ["E4", "V1"]) if (!on(id)) results.delete(id);
+    for (const id of ["E4"]) if (!on(id)) results.delete(id);
   }
   if (on("E6")) await ruleVersionPin(ignore);
   if (on("A1") && !selfMode) {

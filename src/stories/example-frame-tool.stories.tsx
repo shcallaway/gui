@@ -73,7 +73,7 @@ function FramePage({ frame = "tool" }: { frame?: AppFrameWidth }) {
 }
 
 const meta = {
-  title: "Golden/Frame tool",
+  title: "Examples/Frame tool",
   component: FramePage,
   parameters: { layout: "fullscreen" },
 } satisfies Meta<typeof FramePage>;

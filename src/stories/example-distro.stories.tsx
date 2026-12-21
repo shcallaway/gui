@@ -28,7 +28,7 @@ import { phone390 } from "./_helpers";
  * gui templates and components.
  */
 const meta = {
-  title: "Golden/Distro catalog",
+  title: "Examples/Distro catalog",
   parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

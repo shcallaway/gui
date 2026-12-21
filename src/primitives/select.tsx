@@ -4,20 +4,19 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/utils";
 
 const selectVariants = cva(
-  "flex min-w-0 w-full select-chevron rounded-md transition-colors [&_option]:bg-popover [&_option]:text-popover-foreground duration-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/30 disabled:cursor-not-allowed disabled:opacity-50",
+  "flex min-w-0 w-full select-chevron rounded-md transition-[color,box-shadow] outline-none [&_option]:bg-popover [&_option]:text-popover-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       variant: {
-        default:
-          "border border-input bg-card shadow-raised hover:border-foreground/20",
+        default: "border border-input bg-transparent shadow-xs",
         // Toolbar/filter select: no chrome until interaction.
         ghost:
           "border border-transparent bg-transparent text-muted-foreground shadow-none hover:text-foreground",
       },
       size: {
-        sm: "h-7 py-0.5 pr-6 pl-1.5 text-xs [background-position:right_0.375rem_center] touch:h-9 touch:text-base",
-        default: "h-8 py-1 pr-7 pl-2.5 text-ui touch:h-10 touch:text-base",
-        lg: "h-9 py-1 pr-8 pl-3 text-sm [background-position:right_0.625rem_center] touch:h-11 touch:text-base",
+        sm: "h-8 py-0.5 pr-7 pl-2.5 text-sm [background-position:right_0.375rem_center] touch:h-9 touch:text-base",
+        default: "h-9 py-1 pr-8 pl-3 text-sm touch:h-10 touch:text-base",
+        lg: "h-10 py-2 pr-8 pl-3 text-sm [background-position:right_0.625rem_center] touch:h-11 touch:text-base",
       },
     },
     defaultVariants: {

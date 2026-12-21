@@ -31,7 +31,7 @@ const ActionBar = React.forwardRef<HTMLDivElement, ActionBarProps>(
         ref={ref}
         data-slot="action-bar"
         className={cn(
-          "z-10 flex items-center gap-2 bg-background/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-floating backdrop-blur max-sm:[&>*]:flex-1 sm:static sm:mx-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none",
+          "z-10 flex items-center gap-2 bg-background/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-md backdrop-blur max-sm:[&>*]:flex-1 sm:static sm:mx-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none",
           pinned ? "fixed inset-x-0 bottom-0" : "sticky bottom-0 -mx-4",
           className,
         )}
