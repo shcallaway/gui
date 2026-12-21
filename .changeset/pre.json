@@ -9,6 +9,7 @@
     "border-default-color",
     "html-font-stacks",
     "prose-reading-variant",
+    "sticky-footer",
     "stock-shadcn-theme"
   ]
 }
