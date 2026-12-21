@@ -635,7 +635,7 @@ function ruleSurface(root) {
   const src = join(root, "src");
   const indexTs = readFileSync(join(src, "index.ts"), "utf8");
   const isHelper = (n) =>
-    n.endsWith('Variants') ||
+    n.endsWith("Variants") ||
     /^use[A-Z]/.test(n) ||
     ["cn", "syncSystemTheme"].includes(n);
   const names = new Set();
@@ -993,9 +993,11 @@ async function runReport() {
     ? readJson(join(targetDir, "package.json"))
     : {};
   const selfMode = rootPkg.name === "@shcallaway/gui";
-  const wanted = new Set((option("rules", "") || Object.keys(RULES).join(","))
-    .split(",")
-    .map((s) => s.trim().toUpperCase()));
+  const wanted = new Set(
+    (option("rules", "") || Object.keys(RULES).join(","))
+      .split(",")
+      .map((s) => s.trim().toUpperCase()),
+  );
   const on = (id) =>
     wanted.has(id) &&
     (!["E4"].includes(id) || selfMode) &&
