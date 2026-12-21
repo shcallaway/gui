@@ -1,5 +1,11 @@
 # @shcallaway/gui
 
+## 4.0.0-next.4
+
+### Patch Changes
+
+- ecc4062: `AppFrame` content is a flex column and `AppFooter` uses `mt-auto`, so the footer sits at the bottom of the viewport on short pages instead of floating mid-screen.
+
 ## 4.0.0-next.3
 
 ### Patch Changes
