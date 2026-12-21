@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/utils";
 
 const selectVariants = cva(
-  "flex min-w-0 w-full select-chevron rounded-md transition-[color,box-shadow] outline-none [&_option]:bg-popover [&_option]:text-popover-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 disabled:cursor-not-allowed disabled:opacity-50",
+  "flex min-w-0 w-full select-chevron rounded-md transition-[color,box-shadow] outline-none [&_option]:bg-popover [&_option]:text-popover-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       variant: {

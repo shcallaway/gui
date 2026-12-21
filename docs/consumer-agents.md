@@ -1,5 +1,7 @@
 ## UI rules: @shcallaway/gui
 
+The full usage guide, with Do / Don't per component, is `@shcallaway/gui/guidelines.md` (Storybook: Introduction → Guidelines). Read it before building UI; this block is only the short pointer for agents.
+
 For projects using `@shcallaway/gui` (design system, Storybook at https://gui.sherwoodcallaway.com), prefer the documented components and tokens over local equivalents.
 
 **Before building or changing a page**
@@ -22,8 +24,8 @@ For projects using `@shcallaway/gui` (design system, Storybook at https://gui.sh
 - Before writing a component, search the exports (`Layouts`, `Compositions`, `Components`, `Primitives` in Storybook). If gui has it, use it; if you build a second one (a `StatusBadge`, `Stat`, `Avatar`, `PageHeader`), you made a duplicate.
 
 **Colour, size, motion: tokens only**
-- Tokens live in `@shcallaway/gui/theme.css` (source: gui `src/styles/theme.css`). Use the named utilities: `bg-surface-default|raised|overlay`, `text-text-default|muted|faint`, `border-border-default|subtle`, `text-status-danger`, `bg-action-primary`; type `text-2xs|xs|ui|sm|ui-lg|base`; motion `duration-fast|normal|slow`.
-- Forbidden: hex/rgb/oklch values, Tailwind palette classes (`bg-zinc-900`, `text-stone-500`), `bg-white`/`text-black`, `text-[13px]`, `duration-[120ms]`, arbitrary radius or shadow, text under 11px, `dark:` utilities, redeclaring a gui token or `color-scheme` in app CSS. If a token is missing, add it to gui first, then bump.
+- Tokens live in `@shcallaway/gui/theme.css` in three layers: base (Radix 12-step scales, e.g. `--slate-9`), functional (shadcn names: `bg-background`, `bg-card`, `bg-primary`, `text-muted-foreground`, `border-border`, `ring-ring`) and component. Apps use the functional names. Type `text-2xs|xs|ui|sm|ui-lg|base`; motion `duration-fast|normal|slow`.
+- Forbidden: hex/rgb/oklch values, Tailwind palette classes (`bg-zinc-900`), `bg-white`/`text-black`, `text-[13px]`, `duration-[120ms]`, arbitrary radius or shadow, text under 11px, `dark:` utilities, redeclaring a gui token or `color-scheme` in app CSS. If a token is missing, add it to gui first, then bump.
 - Light and dark must both work with no class on the root (it follows the OS); `.light` or `.dark` on the root forces one.
 
 **Evidence for any UI change**
