@@ -3,7 +3,7 @@ import * as React from "react";
 import { PageHeader } from "../components/page-header";
 import { cn } from "../lib/utils";
 import { Prose } from "../compositions/prose";
-import { Page } from "./page";
+import { SitePage } from "./site";
 
 interface DocsTocItem {
   /** Id of the heading on this page. */
@@ -17,7 +17,7 @@ interface DocsPageLink {
 }
 
 interface DocsPageProps
-  extends Omit<React.ComponentProps<typeof Page>, "archetype" | "title"> {
+  extends Omit<React.ComponentProps<"div">, "title"> {
   title: React.ReactNode;
   description?: React.ReactNode;
   /** Header actions; at most one primary. */
@@ -40,12 +40,12 @@ interface DocsPageProps
 }
 
 /**
- * Documentation page template: header (title, description, actions), the
+ * Documentation page template (a content-site page, inside SiteShell or none): header (title, description, actions), the
  * content as long-form `Prose`, an optional table of contents, previous/next
  * links and a footer. The `/html` `renderDocsPage` renders the same layout
  * for servers without React.
  */
-const DocsPage = React.forwardRef<HTMLElement, DocsPageProps>(
+const DocsPage = React.forwardRef<HTMLDivElement, DocsPageProps>(
   (
     {
       title,
@@ -65,12 +65,7 @@ const DocsPage = React.forwardRef<HTMLElement, DocsPageProps>(
   ) => {
     const showToc = (toc?.length ?? 0) >= 3;
     return (
-      <Page
-        ref={ref}
-        archetype="app"
-        className={cn("sm:py-12", className)}
-        {...props}
-      >
+      <SitePage ref={ref} className={className} {...props}>
         <div data-slot="docs-page-header" className="min-w-0 space-y-3">
           <PageHeader
             title={title}
@@ -158,7 +153,7 @@ const DocsPage = React.forwardRef<HTMLElement, DocsPageProps>(
             </aside>
           ) : null}
         </div>
-      </Page>
+      </SitePage>
     );
   },
 );

@@ -2,9 +2,9 @@ import * as React from "react";
 
 import { Facts, type FactItem } from "../components/facts";
 import { SectionHeader } from "../compositions/section-header";
-import { AppPage, type AppPageProps } from "./app-page";
+import { Page, type PageProps } from "./page";
 
-interface DetailPageProps extends AppPageProps {
+interface DetailPageProps extends PageProps {
   /** One entity's attributes (at most 12), beside the body from `lg` up. */
   facts?: FactItem[];
   /** Heading of the related section; defaults to "Related". */
@@ -18,17 +18,17 @@ interface DetailPageProps extends AppPageProps {
  * then a related section at the end. The facts column holds attributes only;
  * links to other pages go in `related`.
  */
-const DetailPage = React.forwardRef<HTMLElement, DetailPageProps>(
+const DetailPage = React.forwardRef<HTMLDivElement, DetailPageProps>(
   (
-    { facts, relatedTitle = "Related", related, rhythm, children, ...props },
+    { facts, relatedTitle = "Related", related, children, ...props },
     ref,
   ) => (
-    <AppPage ref={ref} rhythm={rhythm ?? "default"} {...props}>
+    <Page ref={ref} {...props}>
       <div
         data-slot="detail-body"
         className={
           facts?.length
-            ? "grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-12"
+            ? "grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-12"
             : "min-w-0"
         }
       >
@@ -51,7 +51,7 @@ const DetailPage = React.forwardRef<HTMLElement, DetailPageProps>(
           {related}
         </section>
       ) : null}
-    </AppPage>
+    </Page>
   ),
 );
 DetailPage.displayName = "DetailPage";
