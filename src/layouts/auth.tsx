@@ -44,8 +44,7 @@ const AuthDivider = React.forwardRef<
 ));
 AuthDivider.displayName = "AuthDivider";
 
-interface AuthScreenProps
-  extends Omit<React.ComponentProps<"main">, "title"> {
+interface AuthScreenProps extends Omit<React.ComponentProps<"main">, "title"> {
   title: React.ReactNode;
   description?: React.ReactNode;
   icon?: React.ReactNode;

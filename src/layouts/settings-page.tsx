@@ -9,7 +9,10 @@ import { Page, type PageProps } from "./page";
 const SettingsPage = React.forwardRef<HTMLDivElement, PageProps>(
   ({ children, ...props }, ref) => (
     <Page ref={ref} {...props}>
-      <div data-slot="settings" className="flex min-w-0 max-w-2xl flex-col gap-8">
+      <div
+        data-slot="settings"
+        className="flex min-w-0 max-w-2xl flex-col gap-8"
+      >
         {children}
       </div>
     </Page>

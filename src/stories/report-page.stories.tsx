@@ -1,5 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import {
+  DataList,
+  DataListItem,
+  ListRow,
+  ListRowContent,
+  ListRowDescription,
+  ListRowTitle,
+} from "../components/list-row";
+import { Stat, StatGrid, StatLabel, StatValue } from "../components/stat";
+import { SectionDescription } from "../compositions/section-description";
 import { EmptyState } from "../compositions/empty-state";
 import { PageSection } from "../compositions/page-section";
 import { SectionHeader } from "../compositions/section-header";
@@ -38,7 +48,6 @@ const section = (
 );
 
 const common = {
-  breadcrumbs: [{ label: "Busytown", href: "#busytown" }, { label: "Usage" }],
   title: "Usage",
   window: "Last 30 days · updated 2 minutes ago",
 };
@@ -88,3 +97,40 @@ export const LongText: Story = {
 };
 
 export const Mobile390: Story = { ...phone390, ...Default };
+
+/** The dashboard pattern: a section with a description, a stat grid, then a list. */
+export const Dashboard: Story = {
+  render: () => (
+    <ReportPage title="Overview" description="Your workspace at a glance.">
+      <PageSection>
+        <SectionHeader title="This week">
+          <SectionDescription>Context saved by your agents.</SectionDescription>
+        </SectionHeader>
+        <StatGrid columns={3}>
+          <Stat>
+            <StatLabel>Memories</StatLabel>
+            <StatValue>128</StatValue>
+          </Stat>
+          <Stat>
+            <StatLabel>Agents</StatLabel>
+            <StatValue>4</StatValue>
+          </Stat>
+          <Stat>
+            <StatLabel>Searches</StatLabel>
+            <StatValue>1,204</StatValue>
+          </Stat>
+        </StatGrid>
+        <DataList>
+          <DataListItem>
+            <ListRow>
+              <ListRowContent>
+                <ListRowTitle>Deployment conventions</ListRowTitle>
+                <ListRowDescription>Saved by Hermes</ListRowDescription>
+              </ListRowContent>
+            </ListRow>
+          </DataListItem>
+        </DataList>
+      </PageSection>
+    </ReportPage>
+  ),
+};

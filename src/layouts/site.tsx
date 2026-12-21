@@ -45,25 +45,26 @@ const SiteHeader = React.forwardRef<HTMLElement, SiteHeaderProps>(
 SiteHeader.displayName = "SiteHeader";
 
 /** The content-site footer: one muted line of copy and links. */
-const SiteFooter = React.forwardRef<HTMLElement, React.ComponentProps<"footer">>(
-  ({ className, children, ...props }, ref) => (
-    <footer
-      ref={ref}
-      data-slot="site-footer"
-      className={cn("mt-auto border-t", className)}
-      {...props}
+const SiteFooter = React.forwardRef<
+  HTMLElement,
+  React.ComponentProps<"footer">
+>(({ className, children, ...props }, ref) => (
+  <footer
+    ref={ref}
+    data-slot="site-footer"
+    className={cn("mt-auto border-t", className)}
+    {...props}
+  >
+    <div
+      className={cn(
+        gutter,
+        "flex flex-wrap items-center justify-between gap-2 py-6 text-sm text-muted-foreground",
+      )}
     >
-      <div
-        className={cn(
-          gutter,
-          "flex flex-wrap items-center justify-between gap-2 py-6 text-sm text-muted-foreground",
-        )}
-      >
-        {children}
-      </div>
-    </footer>
-  ),
-);
+      {children}
+    </div>
+  </footer>
+));
 SiteFooter.displayName = "SiteFooter";
 
 /**

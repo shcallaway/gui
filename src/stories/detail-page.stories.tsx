@@ -53,10 +53,6 @@ const related = (
 );
 
 const common = {
-  breadcrumbs: [
-    { label: "Approvals", href: "#approvals" },
-    { label: "Send email" },
-  ],
   title: "Send email",
   actions: (
     <>

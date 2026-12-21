@@ -1,6 +1,5 @@
 import * as React from "react";
 
-import { Page as PageFrame } from "../layouts/page";
 import { cn } from "../lib/utils";
 
 /**
@@ -40,10 +39,7 @@ export function Page({
   children: React.ReactNode;
 }) {
   return (
-    <PageFrame
-      archetype="container"
-      className="max-w-4xl px-8 py-10 text-foreground"
-    >
+    <div className="mx-auto w-full max-w-4xl px-8 py-10 text-foreground">
       <h1 className="mb-2 text-2xl font-semibold tracking-tight">{title}</h1>
       {intro ? (
         <p className="mb-8 max-w-2xl text-ui leading-relaxed text-muted-foreground">
@@ -51,7 +47,7 @@ export function Page({
         </p>
       ) : null}
       {children}
-    </PageFrame>
+    </div>
   );
 }
 

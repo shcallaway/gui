@@ -16,8 +16,7 @@ interface DocsPageLink {
   href: string;
 }
 
-interface DocsPageProps
-  extends Omit<React.ComponentProps<"div">, "title"> {
+interface DocsPageProps extends Omit<React.ComponentProps<"div">, "title"> {
   title: React.ReactNode;
   description?: React.ReactNode;
   /** Header actions; at most one primary. */

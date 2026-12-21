@@ -19,10 +19,7 @@ interface DetailPageProps extends PageProps {
  * links to other pages go in `related`.
  */
 const DetailPage = React.forwardRef<HTMLDivElement, DetailPageProps>(
-  (
-    { facts, relatedTitle = "Related", related, children, ...props },
-    ref,
-  ) => (
+  ({ facts, relatedTitle = "Related", related, children, ...props }, ref) => (
     <Page ref={ref} {...props}>
       <div
         data-slot="detail-body"

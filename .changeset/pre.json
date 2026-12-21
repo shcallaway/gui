@@ -11,6 +11,7 @@
     "html-font-stacks",
     "prose-reading-variant",
     "sticky-footer",
-    "stock-shadcn-theme"
+    "stock-shadcn-theme",
+    "one-app-shell"
   ]
 }
