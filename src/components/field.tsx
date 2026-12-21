@@ -5,11 +5,11 @@ import { Label } from "../primitives/label";
 import { FieldError } from "./field-error";
 
 type ControlProps = {
-  id?: string;
-  required?: boolean;
-  disabled?: boolean;
-  "aria-invalid"?: boolean;
-  "aria-describedby"?: string;
+  id?: string | undefined;
+  required?: boolean | undefined;
+  disabled?: boolean | undefined;
+  "aria-invalid"?: boolean | undefined;
+  "aria-describedby"?: string | undefined;
 };
 
 export interface FieldProps {

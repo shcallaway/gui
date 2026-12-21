@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { isPresent } from "../lib/present";
 import { cn } from "../lib/utils";
 import { PageDescription, PageTitle } from "../primitives/typography";
 
@@ -63,8 +64,8 @@ PageHeaderFrame.displayName = "PageHeaderFrame";
 const PageHeader = React.forwardRef<HTMLDivElement, PageHeaderProps>(
   ({ title, description, children, ...props }, ref) => (
     <PageHeaderFrame ref={ref} {...props}>
-      {title != null ? <PageTitle>{title}</PageTitle> : null}
-      {description != null ? (
+      {isPresent(title) ? <PageTitle>{title}</PageTitle> : null}
+      {isPresent(description) ? (
         <PageDescription>{description}</PageDescription>
       ) : null}
       {children}

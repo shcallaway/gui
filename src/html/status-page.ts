@@ -59,15 +59,17 @@ export interface StatusPageOptions {
 /** Inline stylesheet shared by every /html page. Generated from theme.css. */
 export const statusPageCss = htmlCss;
 
+function toMessages(
+  message: StatusPageOptions["message"],
+): readonly string[] {
+  if (message === undefined) return [];
+  return typeof message === "string" ? [message] : message;
+}
+
 /** Render a complete HTML document for a one-screen status message. */
 export function renderStatusPage(options: StatusPageOptions): string {
   const tone = normalizeTone(options.tone);
-  const messages =
-    options.message === undefined
-      ? []
-      : typeof options.message === "string"
-        ? [options.message]
-        : options.message;
+  const messages = toMessages(options.message);
   const documentTitle =
     options.documentTitle ??
     (options.brand ? `${options.title} · ${options.brand}` : options.title);

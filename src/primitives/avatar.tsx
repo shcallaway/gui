@@ -4,8 +4,10 @@ import { cn } from "../lib/utils";
 
 function nameToInitials(name: string): string {
   const parts = name.trim().split(/\s+/);
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  const first = parts[0] ?? "";
+  const last = parts.at(-1) ?? first;
+  if (parts.length === 1) return first.slice(0, 2).toUpperCase();
+  return ((first[0] ?? "") + (last[0] ?? "")).toUpperCase();
 }
 
 function nameToHue(name: string): number {
@@ -36,6 +38,7 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
             color: `hsl(${nameToHue(name)} 45% 32%)`,
           }
         : {};
+    const fallback = name ? nameToInitials(name) : children;
     return (
       <span
         ref={ref}
@@ -58,10 +61,8 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
             alt={alt ?? ""}
             className="aspect-square h-full w-full object-cover"
           />
-        ) : name ? (
-          nameToInitials(name)
         ) : (
-          children
+          fallback
         )}
       </span>
     );

@@ -2,6 +2,7 @@ import * as React from "react";
 
 import { LoadingState } from "../components/loading-state";
 import { PageHeader } from "../components/page-header";
+import { isPresent } from "../lib/present";
 import { cn } from "../lib/utils";
 import {
   Alert,
@@ -28,6 +29,38 @@ interface PageProps extends Omit<React.ComponentProps<"div">, "title"> {
   error?: React.ReactNode;
   /** Adds a single Try again action to the error state. */
   onRetry?: () => void;
+}
+
+function PageBody({
+  status,
+  error,
+  onRetry,
+  children,
+}: {
+  status: PageStatus | undefined;
+  error: React.ReactNode;
+  onRetry: (() => void) | undefined;
+  children: React.ReactNode;
+}) {
+  if (status === "loading") {
+    return <LoadingState className="min-h-40 py-0" aria-busy />;
+  }
+  if (status === "error") {
+    return (
+      <Alert tone="danger" data-slot="page-error">
+        <AlertTitle>Couldn&apos;t load this page</AlertTitle>
+        {error ? <AlertDescription>{error}</AlertDescription> : null}
+        {onRetry ? (
+          <AlertActions>
+            <Button type="button" size="sm" variant="outline" onClick={onRetry}>
+              Try again
+            </Button>
+          </AlertActions>
+        ) : null}
+      </Alert>
+    );
+  }
+  return children;
 }
 
 /**
@@ -63,7 +96,7 @@ const Page = React.forwardRef<HTMLDivElement, PageProps>(
       )}
       {...props}
     >
-      {title != null || description != null || actions ? (
+      {isPresent(title) || isPresent(description) || actions ? (
         <PageHeader title={title} description={description} actions={actions} />
       ) : null}
       {meta ? (
@@ -72,28 +105,9 @@ const Page = React.forwardRef<HTMLDivElement, PageProps>(
         </div>
       ) : null}
       {tabs}
-      {status === "loading" ? (
-        <LoadingState className="min-h-40 py-0" aria-busy />
-      ) : status === "error" ? (
-        <Alert tone="danger" data-slot="page-error">
-          <AlertTitle>Couldn&apos;t load this page</AlertTitle>
-          {error ? <AlertDescription>{error}</AlertDescription> : null}
-          {onRetry ? (
-            <AlertActions>
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                onClick={onRetry}
-              >
-                Try again
-              </Button>
-            </AlertActions>
-          ) : null}
-        </Alert>
-      ) : (
-        children
-      )}
+      <PageBody status={status} error={error} onRetry={onRetry}>
+        {children}
+      </PageBody>
     </div>
   ),
 );

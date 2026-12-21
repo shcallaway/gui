@@ -27,12 +27,12 @@ function SettingRow({
   id,
   title,
   hint,
-  defaultChecked,
+  defaultChecked = false,
 }: {
   id: string;
   title: string;
   hint: string;
-  defaultChecked?: boolean;
+  defaultChecked?: boolean | undefined;
 }) {
   return (
     <div className="flex items-center justify-between gap-6 py-2.5">

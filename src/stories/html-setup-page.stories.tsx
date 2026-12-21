@@ -30,13 +30,14 @@ type Story = StoryObj<typeof meta>;
 const page = (
   overrides: Partial<SetupPageOptions> = {},
   frame: { theme?: "light" | "dark"; height?: number } = {},
+  fixture: SetupPageOptions = setupFixture,
 ): Story => ({
   render: (_args, { globals }) => (
     <HtmlFrame
       title="Setup page"
       height={frame.height}
       html={renderSetupPage({
-        ...setupFixture,
+        ...fixture,
         theme: frame.theme ?? themeOf(globals),
         ...overrides,
       })}
@@ -62,19 +63,16 @@ export const Default: Story = page({
   ],
 });
 
+const { status: _status, connections: _connections, notice: _notice, troubleshooting: _troubleshooting, endpoint: _endpoint, ...bare } = setupFixture;
+
 export const Empty: Story = page({
-  status: undefined,
-  connections: undefined,
-  notice: undefined,
-  troubleshooting: undefined,
-  endpoint: undefined,
   steps: [
     {
       title: "Add the endpoint to your client",
       blocks: ["Ask whoever runs this server for its address and a token."],
     },
   ],
-});
+}, {}, bare);
 
 export const NeedsSetup: Story = page({
   status: {

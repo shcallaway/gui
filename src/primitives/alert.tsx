@@ -59,24 +59,34 @@ export interface AlertProps
  * a connection that is up). That is a `StatusLine`. A cancelled prompt is not
  * an error and shows nothing.
  */
+function liveRegion(
+  announce: AlertProps["announce"],
+  variant: AlertProps["variant"],
+): "polite" | "assertive" | undefined {
+  if (announce === false) return undefined;
+  if (typeof announce === "string") return announce;
+  return variant === "destructive" ? "assertive" : "polite";
+}
+
+function liveRole(
+  live: "polite" | "assertive" | undefined,
+): "alert" | "status" | undefined {
+  if (!live) return undefined;
+  return live === "assertive" ? "alert" : "status";
+}
+
 const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
   (
     { announce = true, className, variant: variantProp, tone, ...props },
     ref,
   ) => {
     const variant = tone ? toneVariant[tone] : variantProp;
-    const live =
-      announce === false
-        ? undefined
-        : typeof announce === "string"
-          ? announce
-          : variant === "destructive"
-            ? "assertive"
-            : "polite";
+    const live = liveRegion(announce, variant);
     return (
       <div
         ref={ref}
-        role={live ? (live === "assertive" ? "alert" : "status") : undefined}
+        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- Alert is a div by contract; role carries the live-region semantics
+        role={liveRole(live)}
         aria-live={live}
         aria-atomic={live ? "true" : undefined}
         data-slot="alert"

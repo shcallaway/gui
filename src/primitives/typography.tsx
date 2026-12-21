@@ -6,7 +6,7 @@ import { cn } from "../lib/utils";
 const PageTitle = React.forwardRef<
   HTMLHeadingElement,
   React.ComponentProps<"h1"> & { align?: "start" | "center" }
->(({ className, align = "start", ...props }, ref) => (
+>(({ className, align = "start", children, ...props }, ref) => (
   <h1
     ref={ref}
     className={cn(
@@ -15,7 +15,9 @@ const PageTitle = React.forwardRef<
       className,
     )}
     {...props}
-  />
+  >
+    {children}
+  </h1>
 ));
 PageTitle.displayName = "PageTitle";
 

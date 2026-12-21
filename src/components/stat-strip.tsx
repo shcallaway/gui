@@ -19,17 +19,25 @@ interface StatStripProps extends Omit<React.ComponentProps<"div">, "children"> {
  * The headline numbers of a report: value large, label small, one optional
  * line of detail. Two to four items; more than that is a table.
  */
+function columnsFor(count: number): 2 | 3 | 4 {
+  if (count >= 4) return 4;
+  return count === 3 ? 3 : 2;
+}
+
 const StatStrip = React.forwardRef<HTMLDivElement, StatStripProps>(
   ({ className, items, ...props }, ref) => (
     <StatGrid
-      columns={items.length >= 4 ? 4 : items.length === 3 ? 3 : 2}
+      columns={columnsFor(items.length)}
       ref={ref}
       data-slot="stat-strip"
       className={cn("grid-cols-2", className)}
       {...props}
     >
       {items.map((item, index) => (
-        <Stat key={index}>
+        <Stat
+          // oxlint-disable-next-line react/no-array-index-key -- items have no id and the list is static per render
+          key={index}
+        >
           <StatValue>{item.value}</StatValue>
           <StatLabel>{item.label}</StatLabel>
           {item.detail ? (

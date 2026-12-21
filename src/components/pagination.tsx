@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { isPresent } from "../lib/present";
 import { cn } from "../lib/utils";
 import { Button } from "../primitives/button";
 
@@ -38,7 +39,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
     },
     ref,
   ) => {
-    const hasRange = total != null && pageSize != null && total > 0;
+    const hasRange = isPresent(total) && isPresent(pageSize) && total > 0;
     const from = hasRange ? (page - 1) * pageSize + 1 : 0;
     const to = hasRange ? Math.min(page * pageSize, total) : 0;
     const step = (label: string, target: number, disabled: boolean) =>

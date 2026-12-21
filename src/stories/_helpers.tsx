@@ -28,7 +28,7 @@ export function HtmlFrame({
   title,
 }: {
   html: string;
-  height?: number;
+  height?: number | undefined;
   title: string;
 }) {
   return (

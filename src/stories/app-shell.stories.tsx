@@ -136,19 +136,21 @@ function ListBody() {
   );
 }
 
+const renderList: Story["render"] = (args) => (
+  <AppShell {...args}>
+    <ListPage
+      title="Approvals"
+      description="Requests waiting for your decision."
+      actions={<Button>New request</Button>}
+    >
+      <ListBody />
+    </ListPage>
+  </AppShell>
+);
+
 export const List: Story = {
   args: { ...shell, nav: nav("/"), breadcrumb: [{ label: "Approvals" }] },
-  render: (args) => (
-    <AppShell {...args}>
-      <ListPage
-        title="Approvals"
-        description="Requests waiting for your decision."
-        actions={<Button>New request</Button>}
-      >
-        <ListBody />
-      </ListPage>
-    </AppShell>
-  ),
+  render: renderList,
 };
 
 export const Detail: Story = {
@@ -282,5 +284,5 @@ export const Collapsed: Story = {
     breadcrumb: [{ label: "Approvals" }],
     defaultOpen: false,
   },
-  render: List.render,
+  render: renderList,
 };

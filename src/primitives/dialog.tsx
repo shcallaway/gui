@@ -43,7 +43,7 @@ export interface DialogContentProps
    * When false, disables the built-in close button and prevents Escape or
    * outside-pointer dismissal. Explicit DialogClose controls still work.
    */
-  dismissible?: boolean;
+  dismissible?: boolean | undefined;
 }
 
 const DialogContent = React.forwardRef<
@@ -159,7 +159,7 @@ export interface DialogProps extends DialogPrimitive.DialogProps {
   /** Called when the dialog closes (Escape, backdrop, close button). */
   onClose?: () => void;
   /** Shorthand only: see DialogContent `dismissible`. */
-  dismissible?: boolean;
+  dismissible?: boolean | undefined;
   /** Shorthand only: content width. */
   size?: DialogContentProps["size"];
   /** Shorthand only: classes for the content panel. */

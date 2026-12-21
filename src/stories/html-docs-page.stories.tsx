@@ -30,13 +30,14 @@ type Story = StoryObj<typeof meta>;
 const page = (
   overrides: Partial<DocsPageOptions> = {},
   frame: { theme?: "light" | "dark"; height?: number } = {},
+  fixture: DocsPageOptions = docsFixture,
 ): Story => ({
   render: (_args, { globals }) => (
     <HtmlFrame
       title="Docs page"
       height={frame.height}
       html={renderDocsPage({
-        ...docsFixture,
+        ...fixture,
         theme: frame.theme ?? themeOf(globals),
         ...overrides,
       })}
@@ -48,12 +49,11 @@ export const Default: Story = page({
   status: { live: { url: liveAnswer({ status: "ok" }) } },
 });
 
+const { previous: _previous, next: _next, meta: _meta, ...bare } = docsFixture;
+
 export const Empty: Story = page({
   sections: [],
-  previous: undefined,
-  next: undefined,
-  meta: undefined,
-});
+}, {}, bare);
 
 export const ErrorState: Story = page({
   status: { live: { url: deadHealthUrl } },

@@ -59,7 +59,11 @@ const TooltipContent = React.forwardRef<
       {shortcut && shortcut.length > 0 ? (
         <KbdGroup>
           {shortcut.map((key, i) => (
-            <Kbd key={`${key}-${i}`} className="h-4 min-w-4 text-2xs">
+            <Kbd
+              // oxlint-disable-next-line react/no-array-index-key -- keys are plain strings that may repeat; the list is static and order-significant
+              key={`${key}-${i}`}
+              className="h-4 min-w-4 text-2xs"
+            >
               {key}
             </Kbd>
           ))}

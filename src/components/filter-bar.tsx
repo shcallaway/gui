@@ -23,6 +23,7 @@ const FilterBar = React.forwardRef<HTMLDivElement, FilterBarProps>(
   ({ className, search, trailing, children, ...props }, ref) => (
     <div
       ref={ref}
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- FilterBar is a div by contract; <search> is not yet in every supported browser
       role="search"
       data-slot="filter-bar"
       className={cn(

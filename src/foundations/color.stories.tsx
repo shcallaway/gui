@@ -56,7 +56,7 @@ const GROUPS: { title: string; tokens: string[] }[] = [
 /** The semantic ladder, grouped by prefix. Names come from tokens.ts, which is generated from theme.css. */
 const LADDER = Object.entries(
   Object.keys(tokens.semantic).reduce<Record<string, string[]>>((acc, name) => {
-    const group = name.split("-")[0];
+    const group = name.split("-")[0] ?? name;
     acc[group] = [...(acc[group] ?? []), `--${name}`];
     return acc;
   }, {}),

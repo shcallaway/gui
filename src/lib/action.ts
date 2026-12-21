@@ -39,7 +39,9 @@ function useAction(
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const latest = React.useRef(action);
-  latest.current = action;
+  React.useEffect(() => {
+    latest.current = action;
+  });
   const run = React.useCallback(async () => {
     setBusy(true);
     setError(null);

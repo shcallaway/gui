@@ -30,13 +30,14 @@ type Story = StoryObj<typeof meta>;
 const page = (
   overrides: Partial<PortalPageOptions> = {},
   frame: { theme?: "light" | "dark"; height?: number } = {},
+  fixture: PortalPageOptions = portalFixture,
 ): Story => ({
   render: (_args, { globals }) => (
     <HtmlFrame
       title="Portal page"
       height={frame.height}
       html={renderPortalPage({
-        ...portalFixture,
+        ...fixture,
         theme: frame.theme ?? themeOf(globals),
         ...overrides,
       })}
@@ -48,11 +49,12 @@ export const Default: Story = page({
   status: { live: { url: liveAnswer({ status: "ok" }) } },
 });
 
+const { copy: _copy, ...bare } = portalFixture;
+
 export const Empty: Story = page({
   sections: [],
-  copy: undefined,
   actions: [{ label: "Sign in", href: "/login", variant: "primary" }],
-});
+}, {}, bare);
 
 export const ErrorState: Story = page({
   status: { live: { url: deadHealthUrl } },
