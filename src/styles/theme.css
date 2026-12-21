@@ -608,6 +608,14 @@
 }
 
 @layer base {
+  /* shadcn/ui base: Tailwind v4 borders default to currentColor; use the border token. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop {
+    border-color: var(--border);
+  }
+
   @supports (scrollbar-gutter: stable) {
     /* Radix (react-remove-scroll-bar) still locks scrolling. The root gutter
        already reserves the space, so don't compensate for it again on body. */
