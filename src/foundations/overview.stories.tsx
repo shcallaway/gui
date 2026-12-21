@@ -46,7 +46,7 @@ export const Overview: Story = {
           <strong className="text-foreground">Typography</strong>
           <span className="text-muted-foreground">
             {" "}
-            — Inter Variable and JetBrains Mono, and the type scale.
+            — the default system font stacks, and the type scale.
           </span>
         </li>
       </ul>
