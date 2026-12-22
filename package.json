@@ -78,7 +78,7 @@
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
-    "@shcallaway/lint": "https://github.com/shcallaway/lint/releases/download/v0.3.7/shcallaway-lint-0.3.7.tgz",
+    "@shcallaway/lint": "https://github.com/shcallaway/lint/releases/download/v0.4.0/shcallaway-lint-0.4.0.tgz",
     "@storybook/addon-a11y": "^10.5.7",
     "@storybook/addon-docs": "^10.5.7",
     "@storybook/addon-themes": "^10.5.7",
