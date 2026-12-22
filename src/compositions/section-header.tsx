@@ -14,6 +14,10 @@ type SectionHeaderProps = Omit<React.ComponentProps<"div">, "title"> & {
   title?: React.ReactNode;
   description?: React.ReactNode;
   actions?: React.ReactNode;
+  /** The one optional link beside the title ("See all"), in a fixed slot. */
+  link?: { label: string; href?: string; to?: string };
+  /** Component that renders `to` links (e.g. React Router's `Link`). */
+  linkAs?: React.ElementType;
   /** Heading level of `title`. */
   level?: 2 | 3 | 4;
 };
@@ -24,7 +28,17 @@ type SectionHeaderProps = Omit<React.ComponentProps<"div">, "title"> & {
  */
 const SectionHeader = React.forwardRef<HTMLDivElement, SectionHeaderProps>(
   (
-    { className, title, description, actions, level = 2, children, ...props },
+    {
+      className,
+      title,
+      description,
+      actions,
+      link,
+      linkAs,
+      level = 2,
+      children,
+      ...props
+    },
     ref,
   ) => {
     const Heading = `h${level}` as const;
@@ -52,6 +66,23 @@ const SectionHeader = React.forwardRef<HTMLDivElement, SectionHeaderProps>(
           ) : null}
           {children}
         </div>
+        {isPresent(link) ? (
+          <div data-slot="section-header-link" className="shrink-0 text-sm">
+            {(() => {
+              const Link = linkAs ?? "a";
+              return (
+                <Link
+                  {...(isPresent(linkAs)
+                    ? { to: link.to ?? link.href }
+                    : { href: link.href ?? link.to })}
+                  className="text-primary underline-offset-4 hover:underline"
+                >
+                  {link.label}
+                </Link>
+              );
+            })()}
+          </div>
+        ) : null}
         {hasNode(actions) ? (
           <div
             data-slot="section-header-actions"

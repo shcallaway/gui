@@ -145,9 +145,21 @@ export {
   type ResourceListItem,
   type ResourceListProps,
   type ResourceMenuItem,
+  type ResourceTimestamp,
 } from "./components/resource-list";
 export { StatusBadge, type StatusBadgeProps } from "./components/status-badge";
 export type { Status } from "./lib/status";
+export { FormActions, type FormActionsProps } from "./components/form-actions";
+export {
+  ChoiceGroup,
+  type ChoiceGroupProps,
+  type ChoiceOption,
+} from "./components/choice-group";
+export { Timestamp, type TimestampProps } from "./components/timestamp";
+export {
+  OverflowMenu,
+  type OverflowMenuItem,
+} from "./components/overflow-menu";
 export { ActionBar, type ActionBarProps } from "./components/action-bar";
 export {
   ActionMessage,
@@ -255,7 +267,6 @@ export {
   CompactToolbar,
   ControlGroup,
   FormGrid,
-  FormGridActions,
   FormGridItem,
   Inline,
   Stack,

@@ -18,7 +18,7 @@ const meta = {
         title: "Calendar",
         description: "Events and invites.",
         status: "ok",
-        timestamp: "2026-12-01T18:30:00Z",
+        timestamps: [{ at: "2026-12-01T18:30:00Z" }],
         action: { label: "Open", href: "#calendar" },
       },
       {
@@ -26,7 +26,7 @@ const meta = {
         title: "Mail",
         description: "Inbox and drafts.",
         status: "failing",
-        timestamp: "2026-11-28T09:05:00Z",
+        timestamps: [{ at: "2026-11-28T09:05:00Z" }],
         menu: [
           {
             label: "Remove",

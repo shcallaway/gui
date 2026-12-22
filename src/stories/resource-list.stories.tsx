@@ -19,7 +19,7 @@ const meta = {
         title: "Calendar",
         description: "Reads and writes events on your calendar.",
         status: "ok",
-        timestamp: "2026-12-01T18:30:00Z",
+        timestamps: [{ at: "2026-12-01T18:30:00Z" }],
         action: { label: "Open", href: "#calendar" },
         menu: [
           {
@@ -38,7 +38,7 @@ const meta = {
         title: "Mail",
         description: "Needs a new sign-in before it works again.",
         status: "attention",
-        timestamp: "2026-11-28T09:05:00Z",
+        timestamps: [{ at: "2026-11-28T09:05:00Z" }],
         action: { label: "Reconnect", onClick: noop },
       },
       {

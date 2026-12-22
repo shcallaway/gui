@@ -105,7 +105,7 @@ const items: ResourceListItem[] = [
     title: "Send email",
     description: "From Hermes",
     status: "pending",
-    timestamp: "2026-11-22T17:14:00Z",
+    timestamps: [{ at: "2026-11-22T17:14:00Z" }],
     action: { label: "Review", href: "#review" },
     menu: [
       {
@@ -120,7 +120,7 @@ const items: ResourceListItem[] = [
     title: "Create invoice",
     description: "From Hermes",
     status: "pending",
-    timestamp: "2026-11-22T16:52:00Z",
+    timestamps: [{ at: "2026-11-22T16:52:00Z" }],
     action: { label: "Review", href: "#review" },
   },
   {
@@ -128,7 +128,7 @@ const items: ResourceListItem[] = [
     title: "Delete branch",
     description: "From Deploy bot",
     status: "ok",
-    timestamp: "2026-11-21T10:00:00Z",
+    timestamps: [{ at: "2026-11-21T10:00:00Z" }],
   },
 ];
 

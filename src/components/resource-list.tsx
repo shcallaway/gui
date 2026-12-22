@@ -1,17 +1,12 @@
-import { MoreHorizontal } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import * as React from "react";
 
 import { hasText } from "../lib/has-text";
 import { isPresent } from "../lib/present";
 import type { Status } from "../lib/status";
+import { formatTimestamp } from "../lib/time";
 import { BaseButton } from "../primitives/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "../primitives/dropdown-menu";
-import { ConfirmDialog } from "./confirm-dialog";
+import { OverflowMenu, type OverflowMenuItem } from "./overflow-menu";
 import { StatusBadge } from "./status-badge";
 
 /** A row's one primary action: a button, or a link when `href` or `to` is set. */
@@ -24,14 +19,13 @@ interface ResourceAction {
 }
 
 /** An overflow-menu item. `confirm` makes it destructive and asks first (Primer). */
-interface ResourceMenuItem {
-  label: string;
-  onSelect: () => void;
-  confirm?: {
-    title: string;
-    description?: string;
-    confirmLabel?: string;
-  };
+type ResourceMenuItem = OverflowMenuItem;
+
+interface ResourceTimestamp {
+  /** "Added", "Last used", "Ran": gui puts it before the date. */
+  label?: string;
+  /** A Date, an ISO string or epoch milliseconds; gui formats it. */
+  at: Date | string | number;
 }
 
 interface ResourceListItem {
@@ -39,11 +33,15 @@ interface ResourceListItem {
   title: string;
   description?: string;
   status?: Status;
-  /** A Date, an ISO string or epoch milliseconds; gui formats it. */
-  timestamp?: Date | string | number;
-  /** Makes the title a link. */
+  /** Dates for the row, in the one format. Never pass a preformatted string. */
+  timestamps?: ResourceTimestamp[];
+  /**
+   * Makes the whole row a link with a chevron (Polaris, Atlassian). Use it to
+   * open the thing; there is no "Details" button.
+   */
   href?: string;
   to?: string;
+  /** A real action on the thing ("Approve", "Retry"), not navigation. */
   action?: ResourceAction;
   menu?: ResourceMenuItem[];
 }
@@ -53,21 +51,6 @@ interface ResourceListProps {
   /** Component that renders links (e.g. React Router's `Link`); defaults to `<a>`. */
   linkAs?: React.ElementType | undefined;
   "aria-label"?: string | undefined;
-}
-
-const timestampFormat = new Intl.DateTimeFormat("en-US", {
-  dateStyle: "medium",
-  timeStyle: "short",
-});
-
-function formatTimestamp(value: Date | string | number): {
-  iso: string | undefined;
-  text: string;
-} {
-  const date = value instanceof Date ? value : new Date(value);
-  if (Number.isNaN(date.getTime()))
-    return { iso: undefined, text: String(value) };
-  return { iso: date.toISOString(), text: timestampFormat.format(date) };
 }
 
 function renderLink(
@@ -117,69 +100,14 @@ function RowAction({
   );
 }
 
-function RowMenu({
-  title,
-  items,
-}: {
-  title: string;
-  items: ResourceMenuItem[];
-}) {
-  const [pending, setPending] = React.useState<ResourceMenuItem | null>(null);
-  return (
-    <>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <BaseButton
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label={`More actions for ${title}`}
-          >
-            <MoreHorizontal />
-          </BaseButton>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          {items.map((item) => (
-            <DropdownMenuItem
-              key={item.label}
-              {...(item.confirm ? { variant: "destructive" as const } : {})}
-              onSelect={() => {
-                if (item.confirm) setPending(item);
-                else item.onSelect();
-              }}
-            >
-              {item.label}
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
-      <ConfirmDialog
-        open={pending !== null}
-        onOpenChange={(open) => {
-          if (!open) setPending(null);
-        }}
-        title={pending?.confirm?.title ?? ""}
-        description={pending?.confirm?.description}
-        confirmLabel={
-          pending?.confirm?.confirmLabel ?? pending?.label ?? "Confirm"
-        }
-        destructive
-        onConfirm={() => {
-          pending?.onSelect();
-          setPending(null);
-        }}
-      />
-    </>
-  );
-}
-
 /**
  * The one list for a page of things (Polaris ResourceList): pass data, gui
- * decides the layout. Each row is a title (a link when it has `href`), one
- * description line, a status and a timestamp, then at most one primary action
- * and an overflow menu. Row destructive actions live in the menu and always
- * confirm (Primer). Rows wrap on a phone and the timestamp format is fixed. It
- * takes no className and no row renderer, so two apps' lists cannot differ.
+ * decides the layout. Each row is a title, one description line, a status and
+ * dates, with trailing actions on the title line at every width: a row that
+ * opens something is a whole-row link with a chevron, a row with a real action
+ * has one outline button, and extra or destructive actions live in the "…"
+ * menu and always confirm (Primer). Dates are data (Date or ISO), formatted
+ * here. It takes no className and no row renderer, so two apps' lists cannot differ.
  */
 function ResourceList({
   items,
@@ -193,25 +121,26 @@ function ResourceList({
       className="grid min-w-0 divide-y divide-border overflow-hidden rounded-lg border border-border bg-card"
     >
       {items.map((item) => {
-        const stamp = isPresent(item.timestamp)
-          ? formatTimestamp(item.timestamp)
-          : null;
-        const hasActions =
-          isPresent(item.action) ||
-          (item.menu !== undefined && item.menu.length > 0);
+        const stamps = (item.timestamps ?? []).map((stamp) => ({
+          label: stamp.label,
+          ...formatTimestamp(stamp.at),
+        }));
+        const navigable = item.href !== undefined || item.to !== undefined;
+        const hasMenu = item.menu !== undefined && item.menu.length > 0;
         return (
           <li
             key={item.id}
             data-slot="resource-list-item"
-            className="grid min-w-0 gap-x-4 gap-y-3 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
+            className="relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 px-4 py-3"
           >
             <div className="min-w-0 space-y-1">
               <div className="text-sm font-medium [overflow-wrap:anywhere]">
-                {item.href !== undefined || item.to !== undefined
+                {navigable
                   ? renderLink(
                       item,
                       linkAs,
-                      "underline-offset-4 hover:underline",
+                      // The link covers the row; buttons sit above it.
+                      "outline-none after:absolute after:inset-0 focus-visible:underline",
                       item.title,
                     )
                   : item.title}
@@ -221,24 +150,35 @@ function ResourceList({
                   {item.description}
                 </p>
               ) : null}
-              {isPresent(item.status) || stamp !== null ? (
+              {isPresent(item.status) || stamps.length > 0 ? (
                 <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground tabular-nums">
                   {isPresent(item.status) ? (
                     <StatusBadge status={item.status} />
                   ) : null}
-                  {stamp !== null ? (
-                    <time dateTime={stamp.iso}>{stamp.text}</time>
-                  ) : null}
+                  {stamps.map((stamp) => (
+                    <span
+                      key={`${stamp.label ?? ""}${stamp.iso ?? stamp.text}`}
+                    >
+                      {hasText(stamp.label) ? `${stamp.label} ` : ""}
+                      <time dateTime={stamp.iso}>{stamp.text}</time>
+                    </span>
+                  ))}
                 </div>
               ) : null}
             </div>
-            {hasActions ? (
-              <div className="flex shrink-0 items-center gap-1 sm:justify-end">
+            {isPresent(item.action) || hasMenu || navigable ? (
+              <div className="relative z-10 -my-1 flex shrink-0 items-center gap-1 self-start">
                 {isPresent(item.action) ? (
                   <RowAction action={item.action} linkAs={linkAs} />
                 ) : null}
-                {item.menu !== undefined && item.menu.length > 0 ? (
-                  <RowMenu title={item.title} items={item.menu} />
+                {hasMenu ? (
+                  <OverflowMenu label={item.title} items={item.menu ?? []} />
+                ) : null}
+                {navigable && !isPresent(item.action) ? (
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="pointer-events-none size-4 text-muted-foreground"
+                  />
                 ) : null}
               </div>
             ) : null}
@@ -255,4 +195,5 @@ export type {
   ResourceListItem,
   ResourceListProps,
   ResourceMenuItem,
+  ResourceTimestamp,
 };
