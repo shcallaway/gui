@@ -5,7 +5,7 @@ import * as React from "react";
 import { cn } from "../lib/utils";
 
 const sheetVariants = cva(
-  "fixed z-50 min-w-0 max-w-full overflow-x-hidden overflow-y-auto overscroll-contain border-border bg-card text-card-foreground shadow-2xl focus:outline-none",
+  "fixed z-50 min-w-0 max-w-full overflow-x-hidden overflow-y-auto overscroll-contain border-border bg-background text-foreground shadow-2xl focus:outline-none",
   {
     variants: {
       side: {

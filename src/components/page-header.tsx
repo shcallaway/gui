@@ -6,8 +6,8 @@ import { PageDescription, PageTitle } from "../primitives/typography";
 /**
  * Title block with optional actions: the first thing on a page. Pass
  * `title` and `description` for the common case, or compose PageTitle and
- * PageDescription as children. `action` sits to the right from `sm` up and
- * wrap below the text on a phone.
+ * PageDescription as children. `action` is always right-aligned on the title row,
+ * on a phone too (shadcn, Primer PageHeader actions).
  */
 interface PageHeaderProps extends Omit<
   React.ComponentProps<"div">,
@@ -32,7 +32,7 @@ const PageHeaderFrame = React.forwardRef<HTMLDivElement, PageHeaderFrameProps>(
       <div
         ref={ref}
         data-slot="page-header"
-        className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between"
+        className="flex min-w-0 items-start justify-between gap-3"
         {...props}
       >
         <div data-slot="page-header-text" className="min-w-0 space-y-1">

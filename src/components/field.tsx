@@ -62,7 +62,7 @@ const Field = React.forwardRef<HTMLDivElement, FieldProps>(
           data-slot="field"
           className="grid min-w-0 grid-cols-[auto_1fr] items-start gap-x-3 gap-y-1"
         >
-          <div className="pt-0.5">{control}</div>
+          <div className="flex pt-0.5">{control}</div>
           <div className="grid min-w-0 gap-1">
             {hasNode(label) ? (
               <Label htmlFor={id} className="leading-5">

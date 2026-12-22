@@ -22,7 +22,7 @@ const DialogOverlay = React.forwardRef<
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
 const dialogContentClass =
-  "fixed left-1/2 top-1/2 z-50 min-w-0 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-lg border bg-background p-6 text-foreground shadow-lg focus:outline-none max-w-md";
+  "fixed left-1/2 top-1/2 z-50 min-w-0 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain grid gap-4 rounded-lg border bg-background p-6 text-foreground shadow-lg focus:outline-none max-w-md";
 
 /**
  * Centered modal dialog built on Radix. Renders its own overlay and a close
@@ -87,7 +87,7 @@ DialogContent.displayName = DialogPrimitive.Content.displayName;
 const DialogHeader = ({ className, ...props }: React.ComponentProps<"div">) => (
   <div
     data-slot="dialog-header"
-    className={cn("mb-4 flex min-w-0 flex-col gap-1.5", className)}
+    className={cn("flex min-w-0 flex-col gap-1.5", className)}
     {...props}
   />
 );
@@ -97,7 +97,7 @@ const DialogFooter = ({ className, ...props }: React.ComponentProps<"div">) => (
   <div
     data-slot="dialog-footer"
     className={cn(
-      "mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end",
+      "flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end",
       className,
     )}
     {...props}
