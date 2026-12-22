@@ -1,3 +1,4 @@
+import type { PlainProps } from "../lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
@@ -29,13 +30,13 @@ const inputVariants = cva(
 
 const Input = React.forwardRef<
   HTMLInputElement,
-  Omit<React.ComponentProps<"input">, "size"> &
+  Omit<PlainProps<"input">, "size"> &
     VariantProps<typeof inputVariants>
->(({ className, variant, size, type, ...props }, ref) => {
+>(({ variant, size, type, ...props }, ref) => {
   return (
     <input
       type={type}
-      className={cn(inputVariants({ variant, size }), className)}
+      className={cn(inputVariants({ variant, size }))}
       ref={ref}
       {...props}
     />

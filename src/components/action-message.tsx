@@ -1,10 +1,11 @@
+import type { PlainProps } from "../lib/utils";
 import { CircleAlert } from "lucide-react";
 import * as React from "react";
 
 import { hasNode } from "../lib/present";
 import { cn } from "../lib/utils";
 
-interface ActionMessageProps extends React.ComponentProps<"p"> {
+interface ActionMessageProps extends PlainProps<"p"> {
   /**
    * - `error`: the action failed and the person must know (announced, red).
    * - `notice`: a neutral outcome of what they just did ("3 approved, 1
@@ -23,7 +24,7 @@ interface ActionMessageProps extends React.ComponentProps<"p"> {
 const ActionMessage = React.forwardRef<
   HTMLParagraphElement,
   ActionMessageProps
->(({ tone, className, children, ...props }, ref) => {
+>(({ tone, children, ...props }, ref) => {
   if (!hasNode(children)) return null;
   return (
     <p
@@ -34,7 +35,6 @@ const ActionMessage = React.forwardRef<
       className={cn(
         "flex min-w-0 items-start gap-1.5 text-ui [overflow-wrap:anywhere]",
         tone === "error" ? "text-destructive" : "text-muted-foreground",
-        className,
       )}
       {...props}
     >

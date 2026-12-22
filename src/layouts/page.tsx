@@ -1,3 +1,4 @@
+import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
 import { LoadingState } from "../components/loading-state";
@@ -19,7 +20,7 @@ import { BaseButton } from "../primitives/button";
 type PageStatus = "ready" | "loading" | "error";
 
 interface PageProps extends Omit<
-  React.ComponentProps<"div">,
+  PlainProps<"div">,
   "title" | "className" | "style"
 > {
   title?: React.ReactNode;

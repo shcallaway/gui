@@ -1,3 +1,4 @@
+import type { PlainProps } from "../lib/utils";
 import { Slot } from "@radix-ui/react-slot";
 import { cva } from "class-variance-authority";
 import * as React from "react";
@@ -23,18 +24,17 @@ const listRowVariants = cva(
 /** Responsive collection with one outer outline and no row rules by default. */
 const DataList = React.forwardRef<
   HTMLUListElement,
-  React.ComponentProps<"ul"> & {
+  PlainProps<"ul"> & {
     /** Opt in to rules for a dense list that reads like a table. */
     divided?: boolean;
   }
->(({ className, divided = false, ...props }, ref) => (
+>(({ divided = false, ...props }, ref) => (
   <ul
     ref={ref}
     data-slot="data-list"
     className={cn(
       "grid min-w-0 overflow-hidden rounded-lg border border-border bg-card [&>li>.group]:rounded-none",
       divided ? "divide-y divide-border-subtle" : "gap-1",
-      className,
     )}
     {...props}
   />
@@ -43,9 +43,9 @@ DataList.displayName = "DataList";
 
 const DataListItem = React.forwardRef<
   HTMLLIElement,
-  React.ComponentProps<"li">
->(({ className, ...props }, ref) => (
-  <li ref={ref} className={cn("min-w-0", className)} {...props} />
+  PlainProps<"li">
+>((props, ref) => (
+  <li ref={ref} className={cn("min-w-0")} {...props} />
 ));
 DataListItem.displayName = "DataListItem";
 
@@ -62,7 +62,7 @@ DataListItem.displayName = "DataListItem";
  */
 const ListRow = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<"div"> & {
+  PlainProps<"div"> & {
     /** Muted highlight on hover. Turn off for rows that do nothing on click. */
     interactive?: boolean;
     /** The current row: one step above the hover tint. */
@@ -70,7 +70,7 @@ const ListRow = React.forwardRef<
     /** Render the row as its child, e.g. `<a href>` or a router `Link`, so the whole row is the link. */
     asChild?: boolean;
   }
->(({ className, interactive, active, asChild = false, ...props }, ref) => {
+>(({ interactive, active, asChild = false, ...props }, ref) => {
   const Comp = asChild ? Slot : "div";
   return (
     <Comp
@@ -81,7 +81,6 @@ const ListRow = React.forwardRef<
         listRowVariants({ interactive, active }),
         asChild &&
           "text-foreground no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-        className,
       )}
       {...props}
     />
@@ -91,12 +90,12 @@ ListRow.displayName = "ListRow";
 
 const ListRowContent = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<"div">
->(({ className, ...props }, ref) => (
+  PlainProps<"div">
+>((props, ref) => (
   <div
     ref={ref}
     data-slot="list-row-content"
-    className={cn("min-w-0", className)}
+    className={cn("min-w-0")}
     {...props}
   />
 ));
@@ -104,14 +103,13 @@ ListRowContent.displayName = "ListRowContent";
 
 const ListRowTitle = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<"div">
->(({ className, ...props }, ref) => (
+  PlainProps<"div">
+>((props, ref) => (
   <div
     ref={ref}
     data-slot="list-row-title"
     className={cn(
       "flex min-w-0 flex-wrap items-baseline gap-2 [overflow-wrap:anywhere]",
-      className,
     )}
     {...props}
   />
@@ -121,14 +119,13 @@ ListRowTitle.displayName = "ListRowTitle";
 /** The row's one line of description, under its title. */
 const ListRowDescription = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<"div">
->(({ className, ...props }, ref) => (
+  PlainProps<"div">
+>((props, ref) => (
   <div
     ref={ref}
     data-slot="list-row-description"
     className={cn(
       "mt-0.5 min-w-0 text-muted-foreground [overflow-wrap:anywhere]",
-      className,
     )}
     {...props}
   />
@@ -137,14 +134,13 @@ ListRowDescription.displayName = "ListRowDescription";
 
 const ListRowMeta = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<"div">
->(({ className, ...props }, ref) => (
+  PlainProps<"div">
+>((props, ref) => (
   <div
     ref={ref}
     data-slot="list-row-meta"
     className={cn(
       "mt-0.5 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground tabular-nums [overflow-wrap:anywhere]",
-      className,
     )}
     {...props}
   />

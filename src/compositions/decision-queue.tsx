@@ -1,3 +1,4 @@
+import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
 import { ActionBar } from "../components/action-bar";
@@ -49,7 +50,7 @@ interface QueueItem {
 }
 
 interface DecisionQueueProps extends Omit<
-  React.ComponentProps<"section">,
+  PlainProps<"section">,
   "children"
 > {
   /** Accessible name of the queue, e.g. "Waiting for you". */
@@ -331,7 +332,6 @@ function DecisionQueue({
   empty,
   linkAs: LinkAs,
   maxSelection = 100,
-  className,
   ...props
 }: DecisionQueueProps) {
   const queueId = React.useId();
@@ -378,7 +378,7 @@ function DecisionQueue({
     <section
       aria-label={label}
       data-slot="decision-queue"
-      className={cn("flex min-w-0 flex-col gap-3", className)}
+      className={cn("flex min-w-0 flex-col gap-3")}
       {...props}
     >
       {hasNode(status) ? (

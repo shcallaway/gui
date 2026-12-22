@@ -1,29 +1,29 @@
+import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
 import { cn } from "../lib/utils";
 
 const StatGrid = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<"div"> & { columns?: 2 | 3 | 4 }
->(({ className, columns = 3, ...props }, ref) => (
+  PlainProps<"div"> & { columns?: 2 | 3 | 4 }
+>(({ columns = 3, ...props }, ref) => (
   <div
     ref={ref}
     className={cn(
       "grid grid-cols-1 gap-3 sm:grid-cols-2",
       columns === 3 && "lg:grid-cols-3",
       columns === 4 && "lg:grid-cols-4",
-      className,
     )}
     {...props}
   />
 ));
 StatGrid.displayName = "StatGrid";
 
-const Stat = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>(
-  ({ className, ...props }, ref) => (
+const Stat = React.forwardRef<HTMLDivElement, PlainProps<"div">>(
+  (props, ref) => (
     <div
       ref={ref}
-      className={cn("min-w-0 rounded-lg bg-muted/40 px-4 py-3", className)}
+      className={cn("min-w-0 rounded-lg bg-muted/40 px-4 py-3")}
       {...props}
     />
   ),
@@ -36,27 +36,25 @@ Stat.displayName = "Stat";
  */
 const StatValue = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<"div"> & { mono?: boolean }
->(({ className, mono = false, ...props }, ref) => (
+  PlainProps<"div"> & { mono?: boolean }
+>(({ mono = false, ...props }, ref) => (
   <div
     ref={ref}
     className={cn(
       "text-2xl leading-8 font-semibold tabular-nums",
       mono ? "font-mono tracking-tight" : "font-sans tracking-[-0.02em]",
-      className,
     )}
     {...props}
   />
 ));
 StatValue.displayName = "StatValue";
 
-const StatLabel = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>(
-  ({ className, ...props }, ref) => (
+const StatLabel = React.forwardRef<HTMLDivElement, PlainProps<"div">>(
+  (props, ref) => (
     <div
       ref={ref}
       className={cn(
         "mt-0.5 text-xs font-medium text-muted-foreground",
-        className,
       )}
       {...props}
     />

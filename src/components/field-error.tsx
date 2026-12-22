@@ -1,3 +1,4 @@
+import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
 import { hasNode } from "../lib/present";
@@ -9,8 +10,8 @@ import { cn } from "../lib/utils";
  */
 const FieldError = React.forwardRef<
   HTMLParagraphElement,
-  React.ComponentProps<"p">
->(({ className, children, ...props }, ref) => {
+  PlainProps<"p">
+>(({ children, ...props }, ref) => {
   if (!hasNode(children)) return null;
   return (
     <p
@@ -18,7 +19,6 @@ const FieldError = React.forwardRef<
       role="alert"
       className={cn(
         "text-xs text-destructive [overflow-wrap:anywhere]",
-        className,
       )}
       {...props}
     >

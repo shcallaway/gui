@@ -1,3 +1,4 @@
+import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
 import { hasNode } from "../lib/present";
@@ -5,9 +6,9 @@ import { cn } from "../lib/utils";
 import { Card, CardBody } from "../primitives/card";
 import { PageDescription, PageTitle } from "../primitives/typography";
 
-const AuthCard = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>(
-  ({ className, children, ...props }, ref) => (
-    <Card ref={ref} className={cn("w-full max-w-sm", className)} {...props}>
+const AuthCard = React.forwardRef<HTMLDivElement, PlainProps<"div">>(
+  ({ children, ...props }, ref) => (
+    <Card ref={ref} className={cn("w-full max-w-sm")} {...props}>
       <CardBody>{children}</CardBody>
     </Card>
   ),
@@ -16,11 +17,11 @@ AuthCard.displayName = "AuthCard";
 
 const AuthHeader = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<"div">
->(({ className, ...props }, ref) => (
+  PlainProps<"div">
+>((props, ref) => (
   <div
     ref={ref}
-    className={cn("mb-6 space-y-1 text-center", className)}
+    className={cn("mb-6 space-y-1 text-center")}
     {...props}
   />
 ));
@@ -28,13 +29,12 @@ AuthHeader.displayName = "AuthHeader";
 
 const AuthDivider = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<"div">
->(({ className, children = "or", ...props }, ref) => (
+  PlainProps<"div">
+>(({ children = "or", ...props }, ref) => (
   <div
     ref={ref}
     className={cn(
       "my-4 flex items-center gap-3 text-xs text-muted-foreground",
-      className,
     )}
     {...props}
   >
@@ -45,7 +45,7 @@ const AuthDivider = React.forwardRef<
 ));
 AuthDivider.displayName = "AuthDivider";
 
-interface AuthScreenProps extends Omit<React.ComponentProps<"main">, "title"> {
+interface AuthScreenProps extends Omit<PlainProps<"main">, "title"> {
   title: React.ReactNode;
   description?: React.ReactNode;
   icon?: React.ReactNode;

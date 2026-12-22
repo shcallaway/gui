@@ -1,3 +1,4 @@
+import type { PlainProps } from "../lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
@@ -29,12 +30,12 @@ const textareaVariants = cva(
 /** Styled native `<textarea>` that mirrors Input's chrome. */
 const Textarea = React.forwardRef<
   HTMLTextAreaElement,
-  Omit<React.ComponentProps<"textarea">, "size"> &
+  Omit<PlainProps<"textarea">, "size"> &
     VariantProps<typeof textareaVariants>
->(({ className, variant, size, ...props }, ref) => (
+>(({ variant, size, ...props }, ref) => (
   <textarea
     ref={ref}
-    className={cn(textareaVariants({ variant, size }), className)}
+    className={cn(textareaVariants({ variant, size }))}
     {...props}
   />
 ));

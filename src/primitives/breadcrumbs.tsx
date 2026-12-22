@@ -1,14 +1,15 @@
+import type { PlainProps } from "../lib/utils";
 import { ChevronRight } from "lucide-react";
 import * as React from "react";
 
 import { cn } from "../lib/utils";
 
-const Breadcrumbs = React.forwardRef<HTMLElement, React.ComponentProps<"nav">>(
-  ({ className, ...props }, ref) => (
+const Breadcrumbs = React.forwardRef<HTMLElement, PlainProps<"nav">>(
+  (props, ref) => (
     <nav
       ref={ref}
       aria-label="Breadcrumb"
-      className={cn("min-w-0", className)}
+      className={cn("min-w-0")}
       {...props}
     />
   ),
@@ -17,13 +18,12 @@ Breadcrumbs.displayName = "Breadcrumbs";
 
 const BreadcrumbList = React.forwardRef<
   HTMLOListElement,
-  React.ComponentProps<"ol">
->(({ className, ...props }, ref) => (
+  PlainProps<"ol">
+>((props, ref) => (
   <ol
     ref={ref}
     className={cn(
       "flex min-w-0 items-center gap-1 overflow-x-auto whitespace-nowrap text-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-      className,
     )}
     {...props}
   />
@@ -32,31 +32,31 @@ BreadcrumbList.displayName = "BreadcrumbList";
 
 const BreadcrumbItem = React.forwardRef<
   HTMLLIElement,
-  React.ComponentProps<"li">
->(({ className, ...props }, ref) => (
+  PlainProps<"li">
+>((props, ref) => (
   <li
     ref={ref}
-    className={cn("flex min-w-0 items-center gap-1", className)}
+    className={cn("flex min-w-0 items-center gap-1")}
     {...props}
   />
 ));
 BreadcrumbItem.displayName = "BreadcrumbItem";
 
-const BreadcrumbSeparator = ({ className }: { className?: string }) => (
+const BreadcrumbSeparator = ({}: { className?: string }) => (
   <ChevronRight
     aria-hidden="true"
-    className={cn("size-3.5 shrink-0 text-muted-foreground", className)}
+    className={cn("size-3.5 shrink-0 text-muted-foreground")}
   />
 );
 
 const BreadcrumbCurrent = React.forwardRef<
   HTMLSpanElement,
-  React.ComponentProps<"span">
->(({ className, ...props }, ref) => (
+  PlainProps<"span">
+>((props, ref) => (
   <span
     ref={ref}
     aria-current="page"
-    className={cn("truncate font-medium text-foreground", className)}
+    className={cn("truncate font-medium text-foreground")}
     {...props}
   />
 ));

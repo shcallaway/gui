@@ -1,3 +1,4 @@
+import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
 import { CodeBlock } from "../components/code-block";
@@ -6,7 +7,7 @@ import { cn } from "../lib/utils";
 import { Alert, AlertDescription, AlertTitle } from "../primitives/alert";
 
 interface SecretRevealProps extends Omit<
-  React.ComponentProps<typeof Alert>,
+  PlainProps<typeof Alert>,
   "title" | "variant"
 > {
   /** The one-time secret (API token, key, …). */
@@ -29,7 +30,6 @@ const SecretReveal = React.forwardRef<HTMLDivElement, SecretRevealProps>(
       title = "Copy it now",
       description = "It won't be shown again.",
       label = "Token",
-      className,
       children,
       ...props
     },
@@ -38,7 +38,7 @@ const SecretReveal = React.forwardRef<HTMLDivElement, SecretRevealProps>(
     <Alert
       ref={ref}
       variant="success"
-      className={cn("space-y-3", className)}
+      className={cn("space-y-3")}
       {...props}
     >
       <div>

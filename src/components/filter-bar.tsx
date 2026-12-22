@@ -1,3 +1,4 @@
+import type { PlainProps } from "../lib/utils";
 import { Search } from "lucide-react";
 import * as React from "react";
 
@@ -6,14 +7,14 @@ import { cn } from "../lib/utils";
 import { Input } from "../primitives/input";
 
 interface FilterBarProps extends Omit<
-  React.ComponentProps<"div">,
+  PlainProps<"div">,
   "className" | "style"
 > {
   /**
    * The search field. Omit it for a bar of filters only. `aria-label` defaults
    * to "Search"; pass `value` and `onChange` to control it.
    */
-  search?: Omit<React.ComponentProps<"input">, "size" | "type">;
+  search?: Omit<PlainProps<"input">, "size" | "type">;
   /** Result count or the active-filter summary, pushed to the end. */
   trailing?: React.ReactNode;
 }

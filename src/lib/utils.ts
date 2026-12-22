@@ -1,3 +1,4 @@
+import type * as React from "react";
 import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
@@ -20,3 +21,13 @@ const twMerge = extendTailwindMerge({
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
+
+/** Props of an element or component minus `className` and `style`: gui parts cannot be restyled. */
+export type PlainProps<T extends React.ElementType> = Omit<
+  React.ComponentProps<T>,
+  "className" | "style"
+>;
+export type PlainPropsWithoutRef<T extends React.ElementType> = Omit<
+  React.ComponentPropsWithoutRef<T>,
+  "className" | "style"
+>;

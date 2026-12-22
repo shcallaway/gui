@@ -1,3 +1,4 @@
+import type { PlainProps } from "../lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
@@ -19,9 +20,9 @@ const spinnerVariants = cva("animate-spin text-muted-foreground", {
 /** Indeterminate loading indicator. */
 const Spinner = React.forwardRef<
   SVGSVGElement,
-  React.ComponentProps<"svg"> &
+  PlainProps<"svg"> &
     VariantProps<typeof spinnerVariants> & { decorative?: boolean }
->(({ className, size, decorative = false, ...props }, ref) => (
+>(({ size, decorative = false, ...props }, ref) => (
   <svg
     ref={ref}
     viewBox="0 0 24 24"
@@ -29,7 +30,7 @@ const Spinner = React.forwardRef<
     role={decorative ? undefined : "status"}
     aria-label={decorative ? undefined : "Loading"}
     aria-hidden={decorative || undefined}
-    className={cn(spinnerVariants({ size }), className)}
+    className={cn(spinnerVariants({ size }))}
     {...props}
   >
     <circle

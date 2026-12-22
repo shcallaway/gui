@@ -1,3 +1,4 @@
+import type { PlainProps, PlainPropsWithoutRef } from "../lib/utils";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import * as React from "react";
 
@@ -13,7 +14,7 @@ const TooltipProvider = ({
   delayDuration = 300,
   skipDelayDuration = 200,
   ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Provider>) => (
+}: PlainProps<typeof TooltipPrimitive.Provider>) => (
   <TooltipPrimitive.Provider
     delayDuration={delayDuration}
     skipDelayDuration={skipDelayDuration}
@@ -25,7 +26,7 @@ TooltipProvider.displayName = "TooltipProvider";
 const Tooltip = ({
   delayDuration,
   ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Root>) => (
+}: PlainProps<typeof TooltipPrimitive.Root>) => (
   <TooltipProvider delayDuration={delayDuration}>
     <TooltipPrimitive.Root {...props} />
   </TooltipProvider>
@@ -34,7 +35,7 @@ Tooltip.displayName = "Tooltip";
 
 const TooltipTrigger = TooltipPrimitive.Trigger;
 
-export interface TooltipContentProps extends React.ComponentPropsWithoutRef<
+export interface TooltipContentProps extends PlainPropsWithoutRef<
   typeof TooltipPrimitive.Content
 > {
   /** Keyboard shortcut rendered as Kbd chips after the label, e.g. ["⌘", "K"]. */
@@ -45,14 +46,13 @@ export interface TooltipContentProps extends React.ComponentPropsWithoutRef<
 const TooltipContent = React.forwardRef<
   React.ComponentRef<typeof TooltipPrimitive.Content>,
   TooltipContentProps
->(({ className, sideOffset = 6, shortcut, children, ...props }, ref) => (
+>(({ sideOffset = 6, shortcut, children, ...props }, ref) => (
   <TooltipPrimitive.Portal>
     <TooltipPrimitive.Content
       ref={ref}
       sideOffset={sideOffset}
       className={cn(
         "z-50 flex max-w-xs items-center gap-2 rounded-md bg-foreground px-3 py-1.5 text-xs text-background [overflow-wrap:anywhere]",
-        className,
       )}
       {...props}
     >

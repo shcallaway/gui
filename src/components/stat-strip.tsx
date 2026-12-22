@@ -1,3 +1,4 @@
+import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
 import { positional } from "../lib/positional";
@@ -13,7 +14,7 @@ interface StatStripItem {
   detail?: React.ReactNode;
 }
 
-interface StatStripProps extends Omit<React.ComponentProps<"div">, "children"> {
+interface StatStripProps extends Omit<PlainProps<"div">, "children"> {
   items: StatStripItem[];
 }
 
@@ -27,12 +28,12 @@ function columnsFor(count: number): 2 | 3 | 4 {
 }
 
 const StatStrip = React.forwardRef<HTMLDivElement, StatStripProps>(
-  ({ className, items, ...props }, ref) => (
+  ({ items, ...props }, ref) => (
     <StatGrid
       columns={columnsFor(items.length)}
       ref={ref}
       data-slot="stat-strip"
-      className={cn("grid-cols-2", className)}
+      className={cn("grid-cols-2")}
       {...props}
     >
       {positional(items, (item) => (

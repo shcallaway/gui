@@ -1,9 +1,10 @@
+import type { PlainProps } from "../lib/utils";
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react";
 import * as React from "react";
 
 import { cn } from "../lib/utils";
 
-export interface TableProps extends React.ComponentProps<"table"> {
+export interface TableProps extends PlainProps<"table"> {
   /**
    * Pin the header row while the body scrolls. Give the scroll container a
    * height via `containerClassName` (e.g. `max-h-80`). The header paints
@@ -16,7 +17,7 @@ export interface TableProps extends React.ComponentProps<"table"> {
 }
 
 const Table = React.forwardRef<HTMLTableElement, TableProps>(
-  ({ className, stickyHeader = false, containerClassName, ...props }, ref) => (
+  ({ stickyHeader = false, containerClassName, ...props }, ref) => (
     <div
       className={cn("relative w-full overflow-auto", containerClassName)}
       data-sticky-header={stickyHeader ? "" : undefined}
@@ -27,7 +28,6 @@ const Table = React.forwardRef<HTMLTableElement, TableProps>(
           "w-full caption-bottom border-collapse text-ui tabular-nums",
           stickyHeader &&
             "[&_thead_th]:sticky [&_thead_th]:top-0 [&_thead_th]:z-10 [&_thead_th]:bg-(--table-header-bg,var(--background)) [&_thead_th]:shadow-[inset_0_-1px_0_0_var(--border)]",
-          className,
         )}
         {...props}
       />
@@ -38,13 +38,12 @@ Table.displayName = "Table";
 
 const TableHeader = React.forwardRef<
   HTMLTableSectionElement,
-  React.ComponentProps<"thead">
->(({ className, ...props }, ref) => (
+  PlainProps<"thead">
+>((props, ref) => (
   <thead
     ref={ref}
     className={cn(
       "[&_tr]:border-t-0 [&_tr]:border-b [&_tr]:border-border [&_tr]:hover:bg-transparent",
-      className,
     )}
     {...props}
   />
@@ -53,11 +52,11 @@ TableHeader.displayName = "TableHeader";
 
 const TableBody = React.forwardRef<
   HTMLTableSectionElement,
-  React.ComponentProps<"tbody">
->(({ className, ...props }, ref) => (
+  PlainProps<"tbody">
+>((props, ref) => (
   <tbody
     ref={ref}
-    className={cn("[&_tr:first-child]:border-t-0", className)}
+    className={cn("[&_tr:first-child]:border-t-0")}
     {...props}
   />
 ));
@@ -65,33 +64,31 @@ TableBody.displayName = "TableBody";
 
 const TableFooter = React.forwardRef<
   HTMLTableSectionElement,
-  React.ComponentProps<"tfoot">
->(({ className, ...props }, ref) => (
+  PlainProps<"tfoot">
+>((props, ref) => (
   <tfoot
     ref={ref}
     className={cn(
       "border-t border-border font-medium [&_tr]:hover:bg-transparent",
-      className,
     )}
     {...props}
   />
 ));
 TableFooter.displayName = "TableFooter";
 
-export interface TableRowProps extends React.ComponentProps<"tr"> {
+export interface TableRowProps extends PlainProps<"tr"> {
   /** Highlight the row as selected (sets `data-state="selected"`). */
   selected?: boolean;
 }
 
 /** Dense 32px row with a faint divider and a quiet hover highlight. */
 const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
-  ({ className, selected, ...props }, ref) => (
+  ({ selected, ...props }, ref) => (
     <tr
       ref={ref}
       data-state={selected === true ? "selected" : undefined}
       className={cn(
         "border-t border-border-subtle transition-colors duration-fast hover:bg-muted data-[state=selected]:bg-accent data-[state=selected]:bg-primary/[0.08] data-[state=selected]:hover:bg-primary/[0.12]",
-        className,
       )}
       {...props}
     />
@@ -111,7 +108,7 @@ const checkboxColumn = "w-8 min-w-8 pr-0 [&>[role=checkbox]]:align-middle";
 export type TableSortDirection = "asc" | "desc" | "none";
 
 export interface TableHeadProps
-  extends React.ComponentProps<"th">, NumericProp {
+  extends PlainProps<"th">, NumericProp {
   /**
    * Current sort direction for this column. Passing `sort` or `onSort`
    * renders the label as a button with a direction affordance and sets
@@ -137,7 +134,6 @@ const SORT_ICONS = {
 const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
   (
     {
-      className,
       numeric = false,
       checkbox = false,
       sort,
@@ -159,7 +155,6 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
           "h-8 px-2 text-left align-middle text-xs font-medium whitespace-nowrap text-muted-foreground first:pl-0 last:pr-0",
           numeric && "text-right tabular-nums",
           checkbox && checkboxColumn,
-          className,
         )}
         {...props}
       >
@@ -194,15 +189,14 @@ TableHead.displayName = "TableHead";
 
 const TableCell = React.forwardRef<
   HTMLTableCellElement,
-  React.ComponentProps<"td"> & NumericProp
->(({ className, numeric = false, checkbox = false, ...props }, ref) => (
+  PlainProps<"td"> & NumericProp
+>(({ numeric = false, checkbox = false, ...props }, ref) => (
   <td
     ref={ref}
     className={cn(
       "h-8 px-2 py-1.5 align-middle first:pl-0 last:pr-0",
       numeric && "text-right tabular-nums",
       checkbox && checkboxColumn,
-      className,
     )}
     {...props}
   />
@@ -211,11 +205,11 @@ TableCell.displayName = "TableCell";
 
 const TableCaption = React.forwardRef<
   HTMLTableCaptionElement,
-  React.ComponentProps<"caption">
->(({ className, ...props }, ref) => (
+  PlainProps<"caption">
+>((props, ref) => (
   <caption
     ref={ref}
-    className={cn("mt-2 text-xs text-muted-foreground", className)}
+    className={cn("mt-2 text-xs text-muted-foreground")}
     {...props}
   />
 ));

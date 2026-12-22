@@ -51,7 +51,6 @@ interface BaseButtonProps
 const BaseButton = React.forwardRef<HTMLButtonElement, BaseButtonProps>(
   (
     {
-      className,
       variant,
       size,
       wrap,
@@ -72,7 +71,7 @@ const BaseButton = React.forwardRef<HTMLButtonElement, BaseButtonProps>(
     const isDisabled = disabled === true || loading === true;
     return (
       <Comp
-        className={cn(buttonVariants({ variant, size, wrap, className }))}
+        className={cn(buttonVariants({ variant, size, wrap }))}
         ref={ref}
         type={asChild ? undefined : (type ?? "button")}
         disabled={asChild ? undefined : isDisabled}

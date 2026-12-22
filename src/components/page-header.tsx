@@ -1,3 +1,4 @@
+import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
 import { hasNode, isPresent } from "../lib/present";
@@ -10,7 +11,7 @@ import { PageDescription, PageTitle } from "../primitives/typography";
  * on a phone too (shadcn, Primer PageHeader actions).
  */
 interface PageHeaderProps extends Omit<
-  React.ComponentProps<"div">,
+  PlainProps<"div">,
   "title" | "className" | "style"
 > {
   title?: React.ReactNode;
@@ -18,7 +19,7 @@ interface PageHeaderProps extends Omit<
   action?: React.ReactNode;
 }
 
-type PageHeaderFrameProps = Omit<React.ComponentProps<"div">, "className"> & {
+type PageHeaderFrameProps = Omit<PlainProps<"div">, "className"> & {
   action?: React.ReactNode;
 };
 

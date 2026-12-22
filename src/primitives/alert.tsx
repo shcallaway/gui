@@ -1,3 +1,4 @@
+import type { PlainProps } from "../lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
 import * as React from "react";
@@ -33,7 +34,7 @@ const toneVariant = {
 } as const satisfies Record<Tone, string>;
 
 export interface AlertProps
-  extends React.ComponentProps<"div">, VariantProps<typeof alertVariants> {
+  extends PlainProps<"div">, VariantProps<typeof alertVariants> {
   /**
    * Live-region behavior for content inserted after an action. Set to `false`
    * for permanent guidance or other static panels that should not announce
@@ -86,7 +87,7 @@ const variantIcon = {
 
 const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
   (
-    { announce = true, className, variant: variantProp, tone, ...props },
+    { announce = true, variant: variantProp, tone, ...props },
     ref,
   ) => {
     const variant = tone ? toneVariant[tone] : variantProp;
@@ -103,7 +104,7 @@ const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
         aria-atomic={live ? "true" : undefined}
         data-slot="alert"
         data-tone={tone}
-        className={cn(alertVariants({ variant }), className)}
+        className={cn(alertVariants({ variant }))}
         {...props}
       >
         {Icon === null ? null : <Icon aria-hidden="true" />}
@@ -116,13 +117,12 @@ Alert.displayName = "Alert";
 
 const AlertTitle = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<"div">
->(({ className, ...props }, ref) => (
+  PlainProps<"div">
+>((props, ref) => (
   <div
     ref={ref}
     className={cn(
       "mb-1 min-w-0 font-medium leading-snug tracking-tight [overflow-wrap:anywhere]",
-      className,
     )}
     {...props}
   />
@@ -131,13 +131,12 @@ AlertTitle.displayName = "AlertTitle";
 
 const AlertDescription = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<"div">
->(({ className, ...props }, ref) => (
+  PlainProps<"div">
+>((props, ref) => (
   <div
     ref={ref}
     className={cn(
       "min-w-0 text-sm [overflow-wrap:anywhere] [&_p]:leading-relaxed",
-      className,
     )}
     {...props}
   />
@@ -147,11 +146,11 @@ AlertDescription.displayName = "AlertDescription";
 /** Wraps one or more alert actions with consistent separation and wrapping. */
 const AlertActions = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<"div">
->(({ className, ...props }, ref) => (
+  PlainProps<"div">
+>((props, ref) => (
   <div
     ref={ref}
-    className={cn("mt-3 flex flex-wrap items-center gap-2", className)}
+    className={cn("mt-3 flex flex-wrap items-center gap-2")}
     {...props}
   />
 ));

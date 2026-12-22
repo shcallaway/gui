@@ -1,3 +1,4 @@
+import type { PlainProps, PlainPropsWithoutRef } from "../lib/utils";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import * as React from "react";
 
@@ -10,12 +11,12 @@ const DialogClose = DialogPrimitive.Close;
 
 const DialogOverlay = React.forwardRef<
   React.ComponentRef<typeof DialogPrimitive.Overlay>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>
->(({ className, ...props }, ref) => (
+  PlainPropsWithoutRef<typeof DialogPrimitive.Overlay>
+>((props, ref) => (
   <DialogPrimitive.Overlay
     ref={ref}
     data-slot="dialog-overlay"
-    className={cn("fixed inset-0 z-50 bg-scrim", className)}
+    className={cn("fixed inset-0 z-50 bg-scrim")}
     {...props}
   />
 ));
@@ -28,7 +29,7 @@ const dialogContentClass =
  * Centered modal dialog built on Radix. Renders its own overlay and a close
  * button; pair with DialogHeader/DialogTitle/DialogFooter for structure.
  */
-export interface DialogContentProps extends React.ComponentPropsWithoutRef<
+export interface DialogContentProps extends PlainPropsWithoutRef<
   typeof DialogPrimitive.Content
 > {
   /**
@@ -44,7 +45,6 @@ const DialogContent = React.forwardRef<
 >(
   (
     {
-      className,
       children,
       dismissible = true,
       onEscapeKeyDown,
@@ -58,7 +58,7 @@ const DialogContent = React.forwardRef<
       <DialogPrimitive.Content
         ref={ref}
         data-slot="dialog-content"
-        className={cn(dialogContentClass, className)}
+        className={cn(dialogContentClass)}
         onEscapeKeyDown={(event) => {
           onEscapeKeyDown?.(event);
           if (!dismissible) event.preventDefault();
@@ -84,21 +84,20 @@ const DialogContent = React.forwardRef<
 );
 DialogContent.displayName = DialogPrimitive.Content.displayName;
 
-const DialogHeader = ({ className, ...props }: React.ComponentProps<"div">) => (
+const DialogHeader = (props: PlainProps<"div">) => (
   <div
     data-slot="dialog-header"
-    className={cn("flex min-w-0 flex-col gap-1.5", className)}
+    className={cn("flex min-w-0 flex-col gap-1.5")}
     {...props}
   />
 );
 DialogHeader.displayName = "DialogHeader";
 
-const DialogFooter = ({ className, ...props }: React.ComponentProps<"div">) => (
+const DialogFooter = (props: PlainProps<"div">) => (
   <div
     data-slot="dialog-footer"
     className={cn(
       "flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end",
-      className,
     )}
     {...props}
   />
@@ -107,14 +106,13 @@ DialogFooter.displayName = "DialogFooter";
 
 const DialogTitle = React.forwardRef<
   React.ComponentRef<typeof DialogPrimitive.Title>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
->(({ className, ...props }, ref) => (
+  PlainPropsWithoutRef<typeof DialogPrimitive.Title>
+>((props, ref) => (
   <DialogPrimitive.Title
     ref={ref}
     data-slot="dialog-title"
     className={cn(
       "min-w-0 text-ui-lg font-semibold tracking-tight [overflow-wrap:anywhere]",
-      className,
     )}
     {...props}
   />
@@ -123,14 +121,13 @@ DialogTitle.displayName = DialogPrimitive.Title.displayName;
 
 const DialogDescription = React.forwardRef<
   React.ComponentRef<typeof DialogPrimitive.Description>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>
->(({ className, ...props }, ref) => (
+  PlainPropsWithoutRef<typeof DialogPrimitive.Description>
+>((props, ref) => (
   <DialogPrimitive.Description
     ref={ref}
     data-slot="dialog-description"
     className={cn(
       "min-w-0 text-ui text-muted-foreground [overflow-wrap:anywhere]",
-      className,
     )}
     {...props}
   />
@@ -176,7 +173,6 @@ function Dialog({
   onClose,
   onOpenChange,
   dismissible,
-  className,
   contentProps,
   contentRef,
   children,

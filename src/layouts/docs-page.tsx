@@ -1,3 +1,4 @@
+import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
 import { PageHeader } from "../components/page-header";
@@ -17,7 +18,7 @@ interface DocsPageLink {
   href: string;
 }
 
-interface DocsPageProps extends Omit<React.ComponentProps<"div">, "title"> {
+interface DocsPageProps extends Omit<PlainProps<"div">, "title"> {
   title: React.ReactNode;
   description?: React.ReactNode;
   /** Header actions; at most one primary. */
@@ -57,7 +58,6 @@ const DocsPage = React.forwardRef<HTMLDivElement, DocsPageProps>(
       next,
       prose = true,
       footer,
-      className,
       children,
       ...props
     },

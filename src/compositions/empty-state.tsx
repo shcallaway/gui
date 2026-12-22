@@ -1,9 +1,10 @@
+import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
 import { hasNode } from "../lib/present";
 import { cn } from "../lib/utils";
 
-type EmptyStateProps = Omit<React.ComponentProps<"div">, "title"> & {
+type EmptyStateProps = Omit<PlainProps<"div">, "title"> & {
   /** Shorthand for the parts below; children still compose freely. */
   icon?: React.ReactNode;
   title?: React.ReactNode;
@@ -17,7 +18,7 @@ type EmptyStateProps = Omit<React.ComponentProps<"div">, "title"> & {
  */
 const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(
   (
-    { className, icon, title, description, actions, children, ...props },
+    { icon, title, description, actions, children, ...props },
     ref,
   ) => (
     <div
@@ -25,7 +26,6 @@ const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(
       data-slot="empty-state"
       className={cn(
         "min-w-0 rounded-lg border border-dashed border-border px-6 py-10 text-center text-ui leading-relaxed text-muted-foreground [overflow-wrap:anywhere]",
-        className,
       )}
       {...props}
     >
@@ -45,14 +45,13 @@ EmptyState.displayName = "EmptyState";
 
 const EmptyStateIcon = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<"div">
->(({ className, ...props }, ref) => (
+  PlainProps<"div">
+>((props, ref) => (
   <div
     ref={ref}
     aria-hidden="true"
     className={cn(
       "mx-auto mb-3 flex size-9 items-center justify-center text-foreground",
-      className,
     )}
     {...props}
   />
@@ -61,11 +60,11 @@ EmptyStateIcon.displayName = "EmptyStateIcon";
 
 const EmptyStateTitle = React.forwardRef<
   HTMLHeadingElement,
-  React.ComponentProps<"h3">
->(({ className, children, ...props }, ref) => (
+  PlainProps<"h3">
+>(({ children, ...props }, ref) => (
   <h3
     ref={ref}
-    className={cn("font-medium text-foreground", className)}
+    className={cn("font-medium text-foreground")}
     {...props}
   >
     {children}
@@ -75,19 +74,19 @@ EmptyStateTitle.displayName = "EmptyStateTitle";
 
 const EmptyStateDescription = React.forwardRef<
   HTMLParagraphElement,
-  React.ComponentProps<"p">
->(({ className, ...props }, ref) => (
-  <p ref={ref} className={cn("mx-auto mt-1 max-w-md", className)} {...props} />
+  PlainProps<"p">
+>((props, ref) => (
+  <p ref={ref} className={cn("mx-auto mt-1 max-w-md")} {...props} />
 ));
 EmptyStateDescription.displayName = "EmptyStateDescription";
 
 const EmptyStateActions = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<"div">
->(({ className, ...props }, ref) => (
+  PlainProps<"div">
+>((props, ref) => (
   <div
     ref={ref}
-    className={cn("mt-4 flex flex-wrap justify-center gap-2", className)}
+    className={cn("mt-4 flex flex-wrap justify-center gap-2")}
     {...props}
   />
 ));

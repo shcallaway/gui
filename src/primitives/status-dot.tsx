@@ -1,3 +1,4 @@
+import type { PlainProps } from "../lib/utils";
 import { cva } from "class-variance-authority";
 import * as React from "react";
 
@@ -19,7 +20,7 @@ const statusDotVariants = cva("inline-block size-2 shrink-0 rounded-full", {
 });
 
 interface StatusDotProps extends Omit<
-  React.ComponentProps<"span">,
+  PlainProps<"span">,
   "className" | "style"
 > {
   /** The shared status set; the same keys as StatusBadge. */
