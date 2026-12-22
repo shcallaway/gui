@@ -8,6 +8,8 @@ interface FormActionsProps {
   onSubmit?: () => void;
   submitting?: boolean;
   submitDisabled?: boolean;
+  /** Id of the `<form>` to submit, when the actions sit outside it (a dialog footer). */
+  form?: string;
   /** Adds a Cancel button before the primary one. */
   onCancel?: () => void;
   /**
@@ -29,6 +31,7 @@ interface FormActionsProps {
 function FormActions({
   submitLabel,
   onSubmit,
+  form,
   submitting = false,
   submitDisabled = false,
   onCancel,
@@ -53,6 +56,7 @@ function FormActions({
       ) : null}
       <BaseButton
         type={onSubmit ? "button" : "submit"}
+        {...(form === undefined ? {} : { form })}
         loading={submitting}
         disabled={submitDisabled}
         {...(onSubmit ? { onClick: onSubmit } : {})}

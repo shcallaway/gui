@@ -41,6 +41,11 @@ interface ResourceListItem {
    */
   href?: string;
   to?: string;
+  /**
+   * Makes the whole row a button that opens something on the same page (a
+   * sheet or dialog) instead of navigating: same look as `href`, with a chevron.
+   */
+  onOpen?: () => void;
   /** A real action on the thing ("Approve", "Retry"), not navigation. */
   action?: ResourceAction;
   menu?: ResourceMenuItem[];
@@ -100,6 +105,34 @@ function RowAction({
   );
 }
 
+function RowTitle({
+  item,
+  linkAs,
+}: {
+  item: ResourceListItem;
+  linkAs: React.ElementType | undefined;
+}) {
+  // The link or button covers the row; the row's buttons sit above it.
+  if (item.onOpen !== undefined)
+    return (
+      <button
+        type="button"
+        onClick={item.onOpen}
+        className="text-left outline-none after:absolute after:inset-0 focus-visible:underline"
+      >
+        {item.title}
+      </button>
+    );
+  if (item.href !== undefined || item.to !== undefined)
+    return renderLink(
+      item,
+      linkAs,
+      "outline-none after:absolute after:inset-0 focus-visible:underline",
+      item.title,
+    );
+  return item.title;
+}
+
 /**
  * The one list for a page of things (Polaris ResourceList): pass data, gui
  * decides the layout. Each row is a title, one description line, a status and
@@ -125,7 +158,8 @@ function ResourceList({
           label: stamp.label,
           ...formatTimestamp(stamp.at),
         }));
-        const navigable = item.href !== undefined || item.to !== undefined;
+        const linked = item.href !== undefined || item.to !== undefined;
+        const navigable = linked || item.onOpen !== undefined;
         const hasMenu = item.menu !== undefined && item.menu.length > 0;
         return (
           <li
@@ -135,15 +169,7 @@ function ResourceList({
           >
             <div className="min-w-0 space-y-1">
               <div className="text-sm font-medium [overflow-wrap:anywhere]">
-                {navigable
-                  ? renderLink(
-                      item,
-                      linkAs,
-                      // The link covers the row; buttons sit above it.
-                      "outline-none after:absolute after:inset-0 focus-visible:underline",
-                      item.title,
-                    )
-                  : item.title}
+                <RowTitle item={item} linkAs={linkAs} />
               </div>
               {hasText(item.description) ? (
                 <p className="text-sm text-muted-foreground [overflow-wrap:anywhere]">
