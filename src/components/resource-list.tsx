@@ -105,6 +105,34 @@ function RowAction({
   );
 }
 
+function RowTitle({
+  item,
+  linkAs,
+}: {
+  item: ResourceListItem;
+  linkAs: React.ElementType | undefined;
+}) {
+  // The link or button covers the row; the row's buttons sit above it.
+  if (item.onOpen !== undefined)
+    return (
+      <button
+        type="button"
+        onClick={item.onOpen}
+        className="text-left outline-none after:absolute after:inset-0 focus-visible:underline"
+      >
+        {item.title}
+      </button>
+    );
+  if (item.href !== undefined || item.to !== undefined)
+    return renderLink(
+      item,
+      linkAs,
+      "outline-none after:absolute after:inset-0 focus-visible:underline",
+      item.title,
+    );
+  return <>{item.title}</>;
+}
+
 /**
  * The one list for a page of things (Polaris ResourceList): pass data, gui
  * decides the layout. Each row is a title, one description line, a status and
@@ -141,25 +169,7 @@ function ResourceList({
           >
             <div className="min-w-0 space-y-1">
               <div className="text-sm font-medium [overflow-wrap:anywhere]">
-                {item.onOpen !== undefined ? (
-                  <button
-                    type="button"
-                    onClick={item.onOpen}
-                    className="text-left outline-none after:absolute after:inset-0 focus-visible:underline"
-                  >
-                    {item.title}
-                  </button>
-                ) : linked ? (
-                  renderLink(
-                    item,
-                    linkAs,
-                    // The link covers the row; buttons sit above it.
-                    "outline-none after:absolute after:inset-0 focus-visible:underline",
-                    item.title,
-                  )
-                ) : (
-                  item.title
-                )}
+                <RowTitle item={item} linkAs={linkAs} />
               </div>
               {hasText(item.description) ? (
                 <p className="text-sm text-muted-foreground [overflow-wrap:anywhere]">
