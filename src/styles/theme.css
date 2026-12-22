@@ -61,6 +61,9 @@
 
 :root {
   scrollbar-gutter: stable;
+  /* Safari before 18.2 ignores scrollbar-gutter; always showing the track keeps
+     the content column in the same place on short and long pages. */
+  overflow-y: scroll;
   /* Native controls (select popups, scrollbars, date pickers) follow the theme. */
   color-scheme: light;
   /* shadcn/ui stock theme (new-york, neutral, default radius), copied from https://ui.shadcn.com/docs/theming. */

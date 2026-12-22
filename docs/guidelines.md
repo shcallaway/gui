@@ -26,79 +26,97 @@ The one published usage guide for `@shcallaway/gui`, in the form Vercel, Primer 
 ## Components
 
 ### Button
+
 - Do: `default` for the page's one primary action; `outline` for any other button. Label with a verb in sentence case ("Create key").
 - Do: put a row's destructive action in that row's overflow menu with `confirm`; the red destructive style exists only inside `ConfirmDialog` (Primer: destructive actions confirm).
 - Don't: pass `size`, `className` or another `variant` (there are none), put two `default` buttons side by side, or use a button to navigate away (use `asChild` with a link).
 
 ### Input, Textarea, Select, Field, Label
+
 - Do: wrap each control in `Field` with a `Label`. At `md` and up the label sits in a fixed column beside the control and never wraps; on a phone it stacks. Show errors with `FieldError` under the control.
 - Don't: use a placeholder as the label, restate the label in helper text, or put a control on a filled surface without checking its border contrast.
 
 ### Card
+
 - Do: use a `Card` to group one object or one set of related rows.
 - Don't: nest a `Card` inside a `Card`, or give a non-interactive card a hover state.
 
 ### StatusBadge, StatusDot, StatusLine, Badge, Alert, Toast
-- Do: show a resource's status with `StatusBadge status="ok|attention|failing|off|pending"`. Each key has one colour and one label ("OK", "Needs attention", "Failing", "Off", "Pending"), as in Atlassian's Lozenge and Primer's StateLabel. Map your own states onto the five (a request that is done is `ok`, denied or expired is `off`, running is `pending`); the specific word ("Done", "Denied") goes in the record's Facts or meta line, never in a second badge. `StatusDot` and `StatusLine` take the same keys.
+
+- Do: show a resource's status with `StatusBadge status="ok|attention|failing|off|pending"`. Each key has one colour; the label is the domain word, from a short typed map in your app (`{ tone: "ok", label: "Done" }`, `{ tone: "off", label: "Denied" }`), as in Atlassian's Lozenge and Primer's StateLabel. A bare key shows the default word ("OK", "Needs attention", "Failing", "Off", "Pending"). Show the status once, in the badge: never again as "Done ·" in the meta line or an "Outcome" fact. `StatusDot` and `StatusLine` take the same keys.
 - Do: use `Badge` only for a short neutral label (a count, a kind, a version); it has no status colours. `Alert` and `Toast` keep `tone` for messages.
 - Don't: put a second free-form `Badge` next to a `StatusBadge` ("No approval needed" is meta text), invent a status word ("connected" vs "healthy"), pass colours or labels, use colour alone to carry meaning, or use `Alert` for something that is not a message about the page.
 
 ### Dialog, DetailSheet, ConfirmDialog
+
 - Do: a title that names the action; one footer, `FormActions` with Cancel and the primary (never Save alone, never a shaded band); `ConfirmDialog` for destructive steps, with the consequence in the body.
 - Do: a `DetailSheet` shows one thing beside a list: its name (not its description) and `status` in a fixed header with the close button, then a padded body of `Facts`, `Alert` and lists. Errors go in an `Alert`, never a plain box.
 - Don't: open a dialog for something a section can show inline, stack dialogs, or build a side panel from the `Sheet` primitive.
 
 ### DropdownMenu
+
 - Do: put the less-used actions of a row or header here; mark destructive items with `variant="destructive"` and place them last.
 - Don't: hide the single primary action in a menu.
 
 ### ChoiceGroup, Tabs, ToggleGroup
+
 - Do: choose one value in a form (a mode, a scope, a network) with `ChoiceGroup`: full-width stacked options with a one-line description each (shadcn RadioGroup cards, Primer RadioGroup). It never overflows a phone. `Tabs` switch between views of the same object; `ToggleGroup` filters a list view.
 - Don't: use tabs or a ToggleGroup to set a form value, for steps in a flow, or for navigation to other routes.
 
 ### FormActions, Field
-- Do: end every form, page, sheet or dialog with one `FormActions`: Cancel then the primary, primary last (Primer); stacked full width with the primary on top on a phone.
+
+- Do: end every form, page, sheet or dialog with one `FormActions`: Cancel then the primary, primary last (Primer); stacked full width with the primary on top on a phone. `FormActions` is as wide as a field (one form width), so the buttons sit under the inputs (Polaris FormLayout).
 - Do: destructive or rare actions ("Remove policy", "Turn off") go in the page's `menu` (Primer PageHeader: the "…" after the primary action), and always confirm.
 - Do: a `Field` stacks its label above the control everywhere (shadcn's default), so inputs get the full width. Mark optional fields with `optional` and never mark required ones (Polaris, Primer). A checkbox or switch has its label beside it, never truncated.
 - Don't: place Save next to a destructive button, put a lone "…" inside a form, left-align a lone primary, lay buttons out yourself, or write "(optional)" and an asterisk on the same form.
 
 ### Tooltip
+
 - Do: name an icon-only button; add a shortcut with `shortcut`.
 - Don't: put essential information, or anything touch users need, in a tooltip.
 
 ### ResourceList, Table, Pagination
+
 - Do: every page of things is a `ResourceList` (Polaris ResourceList) through `ListPage`: data in (title, description, status, timestamp, one primary action, overflow menu items), layout out. Page long lists with `Pagination`.
 - Do: use `Table` only inside a `ReportPage` for ranked or numeric data; right-align numbers.
 - Do: a row is either a link (`href`/`to`/`onOpen`, always a chevron) or static (never one); gui decides from the data, so give every row of one list the same kind. A row is the title with its `status` beside it, one truncated `description`, and one meta line (`meta` facts and `timestamps`, joined by "·"). A server's long text or error goes on its `DetailSheet`, not in the row. A whole-row link goes to a page, or for a sheet or dialog on the same page `onOpen` (Polaris, Atlassian); dates go in `timestamps` as Date or ISO values, and `<Timestamp value>` renders one elsewhere. gui formats every date the same way.
+- Do: a row with an on/off setting uses `toggle` (a labelled `Switch`, trailing, the same on every row); never mix a button on some rows and a "…" menu on others for the same setting (Primer ToggleSwitch). One request-like thing is one row shape wherever it appears.
 - Don't: build a list from `Table` rows, cards or hand-made rows, format timestamps yourself, pass "Added Nov 7" strings, add a "Details" button, or put a second button in a row (extra actions go in the overflow menu).
 
 ### Facts, MetaLine
+
 - Do: `Facts` is the one description list (a detail page's properties column, a settings section, a sheet): label small and muted over the value, one column everywhere; any date value is a `<Timestamp>`; an id, hash or client string is a `code` fact, so raw strings never sit in prose.
 - Do: `MetaLine` joins secondary pieces with "·" (list rows, batch items, page meta). Metadata never separates by a gap in one place and a dot in another.
 - Don't: build a grid of key-values of your own, or mix an id into a sentence ("via auto:apw_…").
 
 ### Page widths and slots
+
 - Do: every page template has the same width (Polaris offers a default and a full width; gui only the default), so a list, a detail page, a settings page and a form page share left and right edges. The description is optional; the spacing is identical without one.
 - Do: a detail page (`DetailPage`) is the one record layout: title, `state` (a StatusBadge), the body as flat sections, and a `Facts` properties column. The page's rare actions are its `menu`.
 - Don't: put a `Card` in a `Card` (an item with its arguments is a flat section: heading, `MetaLine`, `CodeBlock`), or pass a width.
 
 ### Status
+
 - Do: every state is a `StatusBadge` or `StatusLine` (status plus its `actions` as links, e.g. "Everything on · 5:57 left · Turn off" or "Notifications are on · Send test · Turn off"), in the page `meta` slot or at the top of a settings section; the same line shows on every tab of a page; an error that blocks is `Alert tone="danger"`.
 - Don't: write "Healthy" or "Connected" as plain text, put the actions in a row of buttons under the line, or show the line on one tab only.
 - Do: the sidebar count (`attention` on a nav item) is the number of things that need the person's attention and nothing else.
 
 ### SectionHeader
+
 - Do: a "See all" link is the `link` prop.
 - Don't: put a link in `actions` or in the title.
 
 ### AuthScreen
+
 - Do: its buttons are full width; pass them as children.
 
 ### Page templates, SectionHeader, SettingsSection, ActionBar
+
 - Do: pass `title`, `description` and one `action` to the template; its header places them. One action per section, beside the heading.
 - Don't: repeat the heading as a kicker or subtitle, add a feature as another header button, or wrap the template's body in your own layout (templates take data and named slots, no `className` or `style`).
 
 ### EmptyState, LoadingState
+
 - Do: title, one line and the section's button; use the shared loading state.
 - Don't: write two different empty states on one page.
 
@@ -112,42 +130,42 @@ shadcn's own pattern is one sidebar block (sidebar-07) with pages inside it; gui
 2. Delete the old frame: `AppFrame`, `AppHeader`, `AppHeaderBrand`, `AppHeaderLink`, `AppAccountMenu`, `AppNav`, `AppSidebar*`, `AppFooter`, per-app `Shell` and top-bar code. Remove `frame`, `navPlacement`, `navigation`, `mobileNavigation`, `sidebar`, `currentPath`. The account is `user` and is required: `name` and `email` always show, and the avatar falls back to the initials of `name`, so it is never blank; extra items go in `user.menu`.
 3. Swap templates:
 
-| Old | New |
-|---|---|
-| `EntityListPage` | `ListPage` (`items`, `search`, `filters`, `tabs`, `status`, `empty`, `pagination`; no children) |
-| `AppPage` (settings) | `SettingsPage` |
-| `AppPage` (form) | `FormPage` |
-| `AppPage` (anything else) | `Page` |
-| `DetailPage`, `ReportPage` | same names; drop `breadcrumbs` |
-| `MarketingPage` | `SitePage` inside `SiteShell`; hero is plain heading and text, no eyebrow |
-| `Page archetype="auth"` and `AuthScreen` | `AuthScreen` |
-| `Page archetype="centered"` or `"container"`, `PageStack`, `rhythm`, `width`, `layout`, `size` | delete; the template sets width and rhythm |
-| `breadcrumbs` prop on any page | `AppShell breadcrumb` |
+| Old                                                                                            | New                                                                                             |
+| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `EntityListPage`                                                                               | `ListPage` (`items`, `search`, `filters`, `tabs`, `status`, `empty`, `pagination`; no children) |
+| `AppPage` (settings)                                                                           | `SettingsPage`                                                                                  |
+| `AppPage` (form)                                                                               | `FormPage`                                                                                      |
+| `AppPage` (anything else)                                                                      | `Page`                                                                                          |
+| `DetailPage`, `ReportPage`                                                                     | same names; drop `breadcrumbs`                                                                  |
+| `MarketingPage`                                                                                | `SitePage` inside `SiteShell`; hero is plain heading and text, no eyebrow                       |
+| `Page archetype="auth"` and `AuthScreen`                                                       | `AuthScreen`                                                                                    |
+| `Page archetype="centered"` or `"container"`, `PageStack`, `rhythm`, `width`, `layout`, `size` | delete; the template sets width and rhythm                                                      |
+| `breadcrumbs` prop on any page                                                                 | `AppShell breadcrumb`                                                                           |
 
 4. Public sites and blogs (no sign-in) do not use `AppShell`: `SiteShell` with `SiteHeader brand actions` (links as children) and `SiteFooter`, then `SitePage` or `DocsPage` per route.
 5. Verify: typecheck, lint, build, `bunx gui-check --ratchet`, then 390 and 1440 in light and dark: the sidebar opens as a sheet on a phone, the trigger collapses it on desktop, every nav item and the account menu work.
 
 ## Migrating to 4.0.0-next.9 (fewer choices)
 
-| Was | Now |
-|---|---|
-| `actions={…}` on a page template | `action={…}`: one primary `Button` |
+| Was                                                                                          | Now                                                                                      |
+| -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `actions={…}` on a page template                                                             | `action={…}`: one primary `Button`                                                       |
 | `ListPage` with `filters={<FilterBar/>}` and a `Table`, `DataList` or `ListRow*` as children | `ListPage items={…} search={…} filters={[…]} tabs={…}`; rows are `ResourceListItem` data |
-| `Badge tone`, `dot`, `size`, status variants | `StatusBadge status` (or a plain `Badge`) |
-| `StatusDot tone`, `StatusLine tone` and `action` node | `status` key; `actions: [{ label, onClick }]` or `[{ label, href }]` |
-| `Button size`, `variant` ghost, secondary, link or destructive, `buttonVariants` | `default` or `outline`; icon and text-link needs are met by the templates |
-| row Remove/Delete buttons | `menu: [{ label, onSelect, confirm }]` |
-| `PageHeader`, `FilterBar`, `DataList`, `ListRow*`, `badgeVariants`, `statusDotVariants` | not exported |
-| `AppShell user` optional, `name`/`email` optional | required |
-| `className` or `style` on gui parts | removed from page parts and fields; E18 flags the rest |
+| `Badge tone`, `dot`, `size`, status variants                                                 | `StatusBadge status` (or a plain `Badge`)                                                |
+| `StatusDot tone`, `StatusLine tone` and `action` node                                        | `status` key; `actions: [{ label, onClick }]` or `[{ label, href }]`                     |
+| `Button size`, `variant` ghost, secondary, link or destructive, `buttonVariants`             | `default` or `outline`; icon and text-link needs are met by the templates                |
+| row Remove/Delete buttons                                                                    | `menu: [{ label, onSelect, confirm }]`                                                   |
+| `PageHeader`, `FilterBar`, `DataList`, `ListRow*`, `badgeVariants`, `statusDotVariants`      | not exported                                                                             |
+| `AppShell user` optional, `name`/`email` optional                                            | required                                                                                 |
+| `className` or `style` on gui parts                                                          | removed from page parts and fields; E18 flags the rest                                   |
 
 ## Migrating to 4.0.0-next.10
 
-| Was | Now |
-|---|---|
-| `timestamp` on a ResourceList item | `timestamps: [{ label?, at }]` with Date or ISO values |
-| "Details" button in a row | `href`/`to` on the item (whole-row link) |
-| Save, Cancel and destructive buttons laid out by hand | `FormActions` (`menu` for destructive items) |
-| `Tabs` or `ToggleGroup` setting a form value | `ChoiceGroup` |
-| two-column grid of key-values | `Facts`, dates as `Timestamp` |
-| "See all" in `actions` | `SectionHeader link` |
+| Was                                                   | Now                                                    |
+| ----------------------------------------------------- | ------------------------------------------------------ |
+| `timestamp` on a ResourceList item                    | `timestamps: [{ label?, at }]` with Date or ISO values |
+| "Details" button in a row                             | `href`/`to` on the item (whole-row link)               |
+| Save, Cancel and destructive buttons laid out by hand | `FormActions` (`menu` for destructive items)           |
+| `Tabs` or `ToggleGroup` setting a form value          | `ChoiceGroup`                                          |
+| two-column grid of key-values                         | `Facts`, dates as `Timestamp`                          |
+| "See all" in `actions`                                | `SectionHeader link`                                   |
