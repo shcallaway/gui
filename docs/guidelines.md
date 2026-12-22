@@ -50,7 +50,8 @@ The one published usage guide for `@shcallaway/gui`, in the form Vercel, Primer 
 ### Dialog, DetailSheet, ConfirmDialog
 
 - Do: a title that names the action; one footer, `FormActions` with Cancel and the primary (never Save alone, never a shaded band); `ConfirmDialog` for destructive steps, with the consequence in the body.
-- Do: a `DetailSheet` shows one thing beside a list: its name (not its description) and `status` in a fixed header with the close button, then a padded body of `Facts`, `Alert` and lists. Errors go in an `Alert`, never a plain box.
+- Do: a create or edit form with more than about six fields goes in a `DetailSheet` (title, `FormActions` footer) or on its own page, not in a centered `Dialog` (Polaris and Atlassian modal guidance: modals are for short tasks). Post-save advice ("click Connect after saving") is a field `hint`, the same small muted help text as every other hint.
+- Do: a `DetailSheet` shows one thing beside a list: its name (not its description) and `status` in a fixed header with the close button, then a padded body of `Facts`, `Alert` and lists. Errors go in an `Alert` (icon, `AlertTitle`, text; every tone has the same shape and only the icon colour differs), never a plain box; the one fix for the thing (Connect, Reconnect, Test again) is the sheet's `footer`, so you can act without closing it. A list inside the sheet is flat (no card around it).
 - Don't: open a dialog for something a section can show inline, stack dialogs, or build a side panel from the `Sheet` primitive.
 
 ### DropdownMenu
@@ -60,7 +61,7 @@ The one published usage guide for `@shcallaway/gui`, in the form Vercel, Primer 
 
 ### ChoiceGroup, Tabs, ToggleGroup
 
-- Do: choose one value in a form (a mode, a scope, a network) with `ChoiceGroup`: full-width stacked options with a one-line description each (shadcn RadioGroup cards, Primer RadioGroup). It never overflows a phone. `Tabs` switch between views of the same object; `ToggleGroup` filters a list view.
+- Do: choose one value in a form (a mode, a scope, a network) with `ChoiceGroup`: compact stacked radio rows with a one-line description each (shadcn RadioGroup, Primer RadioGroup), not a card per option, so a form stays short. A value that can't change after creation is not a disabled ChoiceGroup: show it as a read-only `Input` with a hint (Primer: read-only fields). `Tabs` switch between views of the same object; `ToggleGroup` filters a list view.
 - Don't: use tabs or a ToggleGroup to set a form value, for steps in a flow, or for navigation to other routes.
 
 ### FormActions, Field
@@ -79,9 +80,14 @@ The one published usage guide for `@shcallaway/gui`, in the form Vercel, Primer 
 
 - Do: every page of things is a `ResourceList` (Polaris ResourceList) through `ListPage`: data in (title, description, status, timestamp, one primary action, overflow menu items), layout out. Page long lists with `Pagination`.
 - Do: use `Table` only inside a `ReportPage` for ranked or numeric data; right-align numbers.
-- Do: a row is either a link (`href`/`to`/`onOpen`, always a chevron) or static (never one); gui decides from the data, so give every row of one list the same kind. A row is the title with its `status` beside it, one truncated `description`, and one meta line (`meta` facts and `timestamps`, joined by "·"). A server's long text or error goes on its `DetailSheet`, not in the row. A whole-row link goes to a page, or for a sheet or dialog on the same page `onOpen` (Polaris, Atlassian); dates go in `timestamps` as Date or ISO values, and `<Timestamp value>` renders one elsewhere. gui formats every date the same way.
+- Do: a row is either a link (`href`/`to`/`onOpen`, always a chevron) or static (never one); gui decides from the data, so give every row of one list the same kind. Every row of one list has the same trailing layout: its one action (an outline button) if it has one, then the "…" menu, then the chevron (a row that opens something always has one). A row is the title with its `status` beside it, one truncated `description`, and one meta line (`meta` facts and `timestamps`, joined by "·"), at most three items (scope · last used · expires); the rest goes in the edit or detail view and a long value such as a URL is the `description`. A server's long text or error goes on its `DetailSheet`, not in the row. A whole-row link goes to a page, or for a sheet or dialog on the same page `onOpen` (Polaris, Atlassian); dates go in `timestamps` as Date or ISO values, and `<Timestamp value>` renders one elsewhere. gui formats every date the same way.
 - Do: a row with an on/off setting uses `toggle` (a labelled `Switch`, trailing, the same on every row); never mix a button on some rows and a "…" menu on others for the same setting (Primer ToggleSwitch). One request-like thing is one row shape wherever it appears.
 - Don't: build a list from `Table` rows, cards or hand-made rows, format timestamps yourself, pass "Added Nov 7" strings, add a "Details" button, or put a second button in a row (extra actions go in the overflow menu).
+
+### CodeBlock
+
+- Do: show code, JSON and commands in `CodeBlock`: long lines always wrap (GitHub, Primer), so a block never scrolls sideways inside a dialog or sheet. Only logs take `scroll` (vertical).
+- Don't: pass a `wrap` prop (it is gone) or put a form in a `Card`: forms sit directly on the page with one `FormActions`.
 
 ### Facts, MetaLine
 
@@ -99,7 +105,8 @@ The one published usage guide for `@shcallaway/gui`, in the form Vercel, Primer 
 
 - Do: every state is a `StatusBadge` or `StatusLine` (status plus its `actions` as links, e.g. "Everything on · 5:57 left · Turn off" or "Notifications are on · Send test · Turn off"), in the page `meta` slot or at the top of a settings section; the same line shows on every tab of a page; an error that blocks is `Alert tone="danger"`.
 - Don't: write "Healthy" or "Connected" as plain text, put the actions in a row of buttons under the line, or show the line on one tab only.
-- Do: the sidebar count (`attention` on a nav item) is the number of things that need the person's attention and nothing else.
+- Do: the sidebar count (`attention` on a nav item) is the number of things that need the person's attention and nothing else. It uses the warning tone like the "Needs attention" badge and the link says "N need attention" (tooltip and aria label), as Polaris nav badges do (a badge in the nav item's own status tone). Never a total.
+- Do: the account in the sidebar footer shows the name over the email; with no name it shows the email once on one line, and the avatar initials come from letters only.
 
 ### SectionHeader
 

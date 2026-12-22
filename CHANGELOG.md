@@ -1,5 +1,15 @@
 # @shcallaway/gui
 
+## 4.0.0-next.14
+
+Round 5 (gateway desktop leftovers): fewer ways for the same thing to look different.
+
+- `ResourceList` rows share one trailing layout: action, "…", chevron (a row that opens something always has the chevron). Inside a `DetailSheet` the list is flat. An item with only `href` is a plain anchor even when `linkAs` is a router Link.
+- `AppShell` `user.name` is optional: with no name the email shows once; avatar initials come from letters only. The nav `attention` badge is warning-toned with an "N need attention" tooltip.
+- `ChoiceGroup` is compact radio rows, not cards.
+- `Alert` leads with its tone's icon; the destructive tone no longer colours the whole text.
+- `CodeBlock` always wraps long lines; its `wrap` prop is removed.
+
 ## 4.0.0-next.13
 
 Round 4 (desktop leftovers): fewer ways for the same thing to look different.
