@@ -40,7 +40,7 @@ const buttonVariants = cva(
   },
 );
 
-export interface BaseButtonProps
+interface BaseButtonProps
   extends
     React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
@@ -132,4 +132,4 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 );
 Button.displayName = "Button";
 
-export { BaseButton, Button, buttonVariants };
+export { BaseButton, Button };

@@ -151,52 +151,12 @@ const ListRowMeta = React.forwardRef<
 ));
 ListRowMeta.displayName = "ListRowMeta";
 
-const ListRowActions = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentProps<"div">
->(({ className, ...props }, ref) => (
-  <div
-    ref={ref}
-    data-slot="list-row-actions"
-    className={cn(
-      "flex flex-wrap items-center gap-1 sm:justify-end",
-      className,
-    )}
-    {...props}
-  />
-));
-ListRowActions.displayName = "ListRowActions";
-
-/**
- * The row's trailing value: its status Badge, a time or a count, right-aligned
- * on the title's line from `sm` up. Use it instead of a third text line.
- * Put row buttons in a sibling `ListRowActions` so they can wrap independently.
- */
-const ListRowTrailing = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentProps<"div">
->(({ className, ...props }, ref) => (
-  <div
-    ref={ref}
-    data-slot="list-row-trailing"
-    className={cn(
-      "flex min-w-0 flex-wrap items-center gap-2 text-xs text-muted-foreground tabular-nums [overflow-wrap:anywhere] sm:justify-end",
-      className,
-    )}
-    {...props}
-  />
-));
-ListRowTrailing.displayName = "ListRowTrailing";
-
 export {
   DataList,
   DataListItem,
   ListRow,
-  ListRowActions,
   ListRowContent,
   ListRowDescription,
   ListRowMeta,
   ListRowTitle,
-  ListRowTrailing,
-  listRowVariants,
 };

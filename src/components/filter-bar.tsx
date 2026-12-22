@@ -75,4 +75,3 @@ const FilterBar = React.forwardRef<HTMLDivElement, FilterBarProps>(
 FilterBar.displayName = "FilterBar";
 
 export { FilterBar };
-export type { FilterBarProps };

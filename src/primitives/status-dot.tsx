@@ -61,5 +61,5 @@ const StatusDot = React.forwardRef<HTMLSpanElement, StatusDotProps>(
 );
 StatusDot.displayName = "StatusDot";
 
-export { StatusDot, statusDotVariants };
+export { StatusDot };
 export type { StatusDotProps };
