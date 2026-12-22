@@ -5,22 +5,27 @@
  * report Primer and Fluent keep).
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+
 import ts from "typescript";
 
 const out = "api/gui.api.md";
-const cfgPath = ts.findConfigFile(".", ts.sys.fileExists, "tsconfig.json");
-if (!cfgPath) throw new Error("tsconfig.json not found");
+const cfgPath = ts.findConfigFile(
+  ".",
+  (f) => ts.sys.fileExists(f),
+  "tsconfig.json",
+);
+if (cfgPath === undefined) throw new Error("tsconfig.json not found");
 const cfg = ts.parseJsonConfigFileContent(
-  ts.readConfigFile(cfgPath, ts.sys.readFile).config,
+  ts.readConfigFile(cfgPath, (f) => ts.sys.readFile(f)).config,
   ts.sys,
   ".",
 );
 const program = ts.createProgram(["src/index.ts"], cfg.options);
 const checker = program.getTypeChecker();
 const entry = program.getSourceFile("src/index.ts");
-if (!entry) throw new Error("src/index.ts missing");
+if (entry === undefined) throw new Error("src/index.ts missing");
 const mod = checker.getSymbolAtLocation(entry);
-if (!mod) throw new Error("no module symbol");
+if (mod === undefined) throw new Error("no module symbol");
 
 const flags =
   ts.TypeFormatFlags.NoTruncation |
@@ -35,25 +40,28 @@ function props(t: ts.Type, n: ts.Node): string[] {
     .filter(
       (p) =>
         !p.name.startsWith("__") &&
-        p.declarations?.some((d) => !d.getSourceFile().fileName.includes("node_modules")),
+        p.declarations?.some(
+          (d) => !d.getSourceFile().fileName.includes("node_modules"),
+        ) === true,
     )
     .map((p) => {
       const pt = checker.getTypeOfSymbolAtLocation(p, n);
-      const opt = p.flags & ts.SymbolFlags.Optional ? "?" : "";
+      const opt = (p.flags & ts.SymbolFlags.Optional) !== 0 ? "?" : "";
       return `  - ${p.name}${opt}: ${str(pt, n)}`;
     })
-    .sort();
+    .toSorted();
 }
 
 const lines: string[] = [];
 const exports = checker
   .getExportsOfModule(mod)
-  .sort((a, b) => a.name.localeCompare(b.name));
+  .toSorted((a, b) => a.name.localeCompare(b.name));
 for (const e of exports) {
-  const s = e.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(e) : e;
+  const s =
+    (e.flags & ts.SymbolFlags.Alias) !== 0 ? checker.getAliasedSymbol(e) : e;
   const decl = s.declarations?.[0] ?? e.declarations?.[0];
-  if (!decl) continue;
-  const isType = !(s.flags & ts.SymbolFlags.Value);
+  if (decl === undefined) continue;
+  const isType = (s.flags & ts.SymbolFlags.Value) === 0;
   lines.push(`## ${e.name}${isType ? " (type)" : ""}`);
   if (isType) {
     const t = checker.getDeclaredTypeOfSymbol(s);
@@ -80,7 +88,9 @@ if (process.argv.includes("--check")) {
   let cur = "";
   try {
     cur = readFileSync(out, "utf8");
-  } catch {}
+  } catch {
+    cur = "";
+  }
   if (cur !== body) {
     console.error(`${out} is stale: run \`bun run api:report\` and commit it.`);
     process.exit(1);

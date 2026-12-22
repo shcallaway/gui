@@ -28,8 +28,9 @@ const dialogContentClass =
  * Centered modal dialog built on Radix. Renders its own overlay and a close
  * button; pair with DialogHeader/DialogTitle/DialogFooter for structure.
  */
-export interface DialogContentProps
-  extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {
+export interface DialogContentProps extends React.ComponentPropsWithoutRef<
+  typeof DialogPrimitive.Content
+> {
   /**
    * When false, disables the built-in close button and prevents Escape or
    * outside-pointer dismissal. Explicit DialogClose controls still work.
