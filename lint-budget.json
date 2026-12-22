@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "suppressions": {
+    "oxlint:eslint/complexity": 3,
+    "oxlint:eslint/max-lines-per-function": 1,
+    "oxlint:jsx-a11y/label-has-associated-control": 1,
+    "oxlint:jsx-a11y/prefer-tag-over-role": 7,
+    "oxlint:react/button-has-type": 2,
+    "oxlint:react/no-array-index-key": 6,
+    "oxlint:typescript/no-deprecated": 1,
+    "oxlint:typescript/no-unnecessary-type-conversion": 1,
+    "oxlint:typescript/unbound-method": 1
+  },
+  "typedTierC": {
+    "no-confusing-void-expression": 32,
+    "no-unsafe-argument": 94,
+    "no-unsafe-assignment": 221,
+    "no-unsafe-call": 349,
+    "no-unsafe-member-access": 407,
+    "no-unsafe-return": 50,
+    "no-unsafe-type-assertion": 1,
+    "strict-boolean-expressions": 222
+  }
+}

@@ -4,6 +4,7 @@ import { cn } from "../lib/utils";
 
 const Label = React.forwardRef<HTMLLabelElement, React.ComponentProps<"label">>(
   ({ className, ...props }, ref) => (
+    // oxlint-disable-next-line jsx-a11y/label-has-associated-control -- generic Label primitive; consumers associate it with htmlFor or by nesting
     <label
       ref={ref}
       className={cn(

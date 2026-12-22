@@ -37,13 +37,14 @@ const base: StatusPageOptions = {
 const page = (
   overrides: Partial<StatusPageOptions> = {},
   frame: { theme?: "light" | "dark"; height?: number } = {},
+  fixture: StatusPageOptions = base,
 ): Story => ({
   render: (_args, { globals }) => (
     <HtmlFrame
       title="Status page"
       height={frame.height ?? 420}
       html={renderStatusPage({
-        ...base,
+        ...fixture,
         theme: frame.theme ?? themeOf(globals),
         ...overrides,
       })}
@@ -53,12 +54,16 @@ const page = (
 
 export const Default: Story = page();
 
-export const Empty: Story = page({
-  brand: undefined,
-  tone: "neutral",
-  title: "Nothing to do here",
-  message: undefined,
-});
+const { brand: _brand, message: _message, ...bare } = base;
+
+export const Empty: Story = page(
+  {
+    tone: "neutral",
+    title: "Nothing to do here",
+  },
+  {},
+  bare,
+);
 
 export const ErrorState: Story = page({
   tone: "danger",

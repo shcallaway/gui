@@ -9,12 +9,12 @@ import {
   ListRowTitle,
 } from "../components/list-row";
 import { Stat, StatGrid, StatLabel, StatValue } from "../components/stat";
-import { SectionDescription } from "../compositions/section-description";
 import { EmptyState } from "../compositions/empty-state";
 import { PageSection } from "../compositions/page-section";
+import { SectionDescription } from "../compositions/section-description";
 import { SectionHeader } from "../compositions/section-header";
 import { ReportPage } from "../layouts/report-page";
-import { phone390 } from "./_helpers";
+import { phone390, noop } from "./_helpers";
 
 /**
  * The report template: header, the window, the stat strip, then sections of
@@ -72,7 +72,7 @@ export const ErrorState: Story = {
     ...common,
     status: "error",
     error: "The usage service did not answer.",
-    onRetry: () => {},
+    onRetry: noop,
   },
 };
 

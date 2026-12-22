@@ -37,11 +37,7 @@ export type {
   SetupTroubleshooting,
 } from "./html/setup-page";
 export type { Block, BlockInput } from "./html/blocks";
-export type {
-  HtmlAction,
-  HtmlLink,
-  HtmlPageOptions,
-} from "./html/document";
+export type { HtmlAction, HtmlLink, HtmlPageOptions } from "./html/document";
 export type {
   LiveStatusOptions,
   PageStatus,

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+
 import { StatusLine } from "../components/status-line";
 import { DecisionQueue, type QueueItem } from "../compositions/decision-queue";
 import { EmptyState } from "../compositions/empty-state";
@@ -10,7 +11,10 @@ const decisions = [
   { id: "approve", label: "Approve", primary: true },
 ];
 
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const wait = (ms: number) =>
+  new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
 
 /**
  * Anything that waits for a person's yes or no. Per-item decisions on every
@@ -72,10 +76,11 @@ export const OneItem: Story = { args: { items: items.slice(0, 1) } };
 /** The primary decision is unavailable for one item; the reason sits beside it. */
 export const Blocked: Story = {
   args: {
-    items: [
-      { ...items[0], blockedReason: "Needs a passkey · add one in Passkeys" },
-      ...items.slice(1),
-    ],
+    items: items.map((item, index) =>
+      index === 0
+        ? { ...item, blockedReason: "Needs a passkey · add one in Passkeys" }
+        : item,
+    ),
   },
 };
 

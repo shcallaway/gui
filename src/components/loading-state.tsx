@@ -15,6 +15,7 @@ const LoadingState = React.forwardRef<HTMLDivElement, LoadingStateProps>(
   ({ label = "Loading…", className, ...props }, ref) => (
     <div
       ref={ref}
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- LoadingState is a div by contract; swapping to <output> changes the element type
       role="status"
       className={cn(
         "flex min-w-0 items-center justify-center gap-2 py-16 text-ui text-muted-foreground",

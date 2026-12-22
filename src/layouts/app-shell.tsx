@@ -1,6 +1,7 @@
-import type * as React from "react";
 import { ChevronsUpDown, LogOut } from "lucide-react";
+import type * as React from "react";
 
+import { isPresent } from "../lib/present";
 import { cn } from "../lib/utils";
 import { Avatar } from "../primitives/avatar";
 import {
@@ -124,38 +125,58 @@ function renderLink(
   );
 }
 
+function ShellBrand({
+  brand,
+  linkAs,
+}: {
+  brand: AppShellBrand;
+  linkAs: React.ElementType | undefined;
+}) {
+  return (
+    <SidebarHeader>
+      <SidebarMenu>
+        <SidebarMenuItem>
+          <SidebarMenuButton size="lg" asChild>
+            {renderLink(
+              brand,
+              linkAs,
+              <>
+                {brand.icon ? (
+                  <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground [&_svg]:size-4">
+                    {brand.icon}
+                  </div>
+                ) : null}
+                <span className="truncate font-semibold">{brand.name}</span>
+              </>,
+            )}
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      </SidebarMenu>
+    </SidebarHeader>
+  );
+}
+
 function ShellSidebar({
   brand,
   nav,
   user,
   linkAs,
-}: Pick<AppShellProps, "brand" | "nav" | "user" | "linkAs">) {
+}: {
+  brand: AppShellBrand;
+  nav: AppNavGroup[];
+  user: AppShellUser | undefined;
+  linkAs: React.ElementType | undefined;
+}) {
   const { isMobile, setOpenMobile } = useSidebar();
   return (
     <Sidebar>
-      <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton size="lg" asChild>
-              {renderLink(
-                brand,
-                linkAs,
-                <>
-                  {brand.icon ? (
-                    <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground [&_svg]:size-4">
-                      {brand.icon}
-                    </div>
-                  ) : null}
-                  <span className="truncate font-semibold">{brand.name}</span>
-                </>,
-              )}
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarHeader>
+      <ShellBrand brand={brand} linkAs={linkAs} />
       <SidebarContent>
         {nav.map((group, groupIndex) => (
-          <SidebarGroup key={groupIndex}>
+          <SidebarGroup
+            // oxlint-disable-next-line react/no-array-index-key -- nav groups have no id; the list is static per render
+            key={groupIndex}
+          >
             {group.label ? (
               <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
             ) : null}
@@ -168,7 +189,7 @@ function ShellSidebar({
                     <SidebarMenuButton
                       asChild
                       isActive={item.active ?? false}
-                      aria-disabled={item.disabled || undefined}
+                      aria-disabled={item.disabled ? true : undefined}
                       onClick={() => setOpenMobile(false)}
                     >
                       {renderLink(
@@ -180,7 +201,7 @@ function ShellSidebar({
                         </>,
                       )}
                     </SidebarMenuButton>
-                    {item.badge != null ? (
+                    {isPresent(item.badge) ? (
                       <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>
                     ) : null}
                   </SidebarMenuItem>
@@ -250,12 +271,37 @@ function ShellSidebar({
   );
 }
 
+function CrumbLink({
+  crumb,
+  target,
+  linkAs: LinkAs,
+}: {
+  crumb: AppShellCrumb;
+  target: string;
+  linkAs?: React.ElementType | undefined;
+}) {
+  if (LinkAs) {
+    return (
+      <TextLink asChild muted className="font-normal">
+        <LinkAs to={crumb.to} href={crumb.href}>
+          {crumb.label}
+        </LinkAs>
+      </TextLink>
+    );
+  }
+  return (
+    <TextLink muted href={target} className="font-normal">
+      {crumb.label}
+    </TextLink>
+  );
+}
+
 function ShellBreadcrumb({
   items,
   linkAs: LinkAs,
 }: {
   items: AppShellCrumb[];
-  linkAs?: React.ElementType;
+  linkAs: React.ElementType | undefined;
 }) {
   return (
     <Breadcrumbs>
@@ -264,19 +310,15 @@ function ShellBreadcrumb({
           const last = index === items.length - 1;
           const target = crumb.to ?? crumb.href;
           return (
-            <BreadcrumbItem key={index} className={last ? "" : "shrink-0"}>
+            <BreadcrumbItem
+              // oxlint-disable-next-line react/no-array-index-key -- crumb labels can repeat and crumbs have no id
+              key={index}
+              className={last ? "" : "shrink-0"}
+            >
               {last || !target ? (
                 <BreadcrumbCurrent>{crumb.label}</BreadcrumbCurrent>
-              ) : LinkAs ? (
-                <TextLink asChild muted className="font-normal">
-                  <LinkAs to={crumb.to} href={crumb.href}>
-                    {crumb.label}
-                  </LinkAs>
-                </TextLink>
               ) : (
-                <TextLink muted href={target} className="font-normal">
-                  {crumb.label}
-                </TextLink>
+                <CrumbLink crumb={crumb} target={target} linkAs={LinkAs} />
               )}
               {last ? null : <BreadcrumbSeparator />}
             </BreadcrumbItem>

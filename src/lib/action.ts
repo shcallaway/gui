@@ -8,7 +8,7 @@ import * as React from "react";
 function isUserCancel(error: unknown): boolean {
   const name =
     typeof error === "object" && error !== null && "name" in error
-      ? String((error as { name: unknown }).name)
+      ? String(error.name)
       : "";
   return name === "NotAllowedError" || name === "AbortError";
 }
@@ -39,7 +39,9 @@ function useAction(
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const latest = React.useRef(action);
-  latest.current = action;
+  React.useEffect(() => {
+    latest.current = action;
+  });
   const run = React.useCallback(async () => {
     setBusy(true);
     setError(null);

@@ -93,7 +93,9 @@ export function renderSetupPage(options: SetupPageOptions): string {
         {
           kind: "callout",
           tone: options.notice.tone ?? "info",
-          title: options.notice.title,
+          ...(options.notice.title === undefined
+            ? {}
+            : { title: options.notice.title }),
           text: options.notice.text,
         },
       ])

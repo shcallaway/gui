@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { PageHeader } from "../components/page-header";
 import { Alert, AlertDescription } from "../primitives/alert";
 import { Button } from "../primitives/button";
-import { PageHeader } from "../components/page-header";
 import { phone390 } from "./_helpers";
 
 const meta = {

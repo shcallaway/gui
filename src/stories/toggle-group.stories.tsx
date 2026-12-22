@@ -1,6 +1,6 @@
-import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Calendar, LayoutGrid, List } from "lucide-react";
+import { useState } from "react";
 
 import { ToggleGroup, ToggleGroupItem } from "../primitives/toggle-group";
 
@@ -13,46 +13,48 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+function SegmentedDemo() {
+  const [value, setValue] = useState("center");
+  const [view, setView] = useState("list");
+  return (
+    <div className="flex flex-col items-start gap-4">
+      <ToggleGroup
+        type="single"
+        aria-label="View"
+        value={view}
+        onValueChange={(v) => v && setView(v)}
+      >
+        <ToggleGroupItem value="list">
+          <List aria-hidden="true" />
+          List
+        </ToggleGroupItem>
+        <ToggleGroupItem value="board">
+          <LayoutGrid aria-hidden="true" />
+          Board
+        </ToggleGroupItem>
+        <ToggleGroupItem value="timeline">
+          <Calendar aria-hidden="true" />
+          Timeline
+        </ToggleGroupItem>
+      </ToggleGroup>
+      <ToggleGroup
+        type="single"
+        aria-label="Alignment"
+        value={value}
+        onValueChange={(v) => v && setValue(v)}
+        className="w-48"
+      >
+        <ToggleGroupItem value="left">L</ToggleGroupItem>
+        <ToggleGroupItem value="center">C</ToggleGroupItem>
+        <ToggleGroupItem value="right">R</ToggleGroupItem>
+      </ToggleGroup>
+    </div>
+  );
+}
+
 export const Segmented: Story = {
   args: { type: "single" },
-  render: () => {
-    const [value, setValue] = useState("center");
-    const [view, setView] = useState("list");
-    return (
-      <div className="flex flex-col items-start gap-4">
-        <ToggleGroup
-          type="single"
-          aria-label="View"
-          value={view}
-          onValueChange={(v) => v && setView(v)}
-        >
-          <ToggleGroupItem value="list">
-            <List aria-hidden="true" />
-            List
-          </ToggleGroupItem>
-          <ToggleGroupItem value="board">
-            <LayoutGrid aria-hidden="true" />
-            Board
-          </ToggleGroupItem>
-          <ToggleGroupItem value="timeline">
-            <Calendar aria-hidden="true" />
-            Timeline
-          </ToggleGroupItem>
-        </ToggleGroup>
-        <ToggleGroup
-          type="single"
-          aria-label="Alignment"
-          value={value}
-          onValueChange={(v) => v && setValue(v)}
-          className="w-48"
-        >
-          <ToggleGroupItem value="left">L</ToggleGroupItem>
-          <ToggleGroupItem value="center">C</ToggleGroupItem>
-          <ToggleGroupItem value="right">R</ToggleGroupItem>
-        </ToggleGroup>
-      </div>
-    );
-  },
+  render: () => <SegmentedDemo />,
 };
 
 export const Scrollable: Story = {

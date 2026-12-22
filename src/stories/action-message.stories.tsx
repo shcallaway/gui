@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+
 import { ActionMessage } from "../components/action-message";
-import { Button } from "../primitives/button";
 import { isUserCancel, useAction } from "../lib/action";
+import { Button } from "../primitives/button";
 
 /**
  * The result of an action, under the control that ran it. `error` for a real
@@ -22,11 +23,13 @@ export const Notice: Story = {
 };
 
 function CancelDemo() {
-  const cancelled = useAction(async () => {
-    throw new DOMException("The prompt was dismissed", "NotAllowedError");
-  });
-  const failed = useAction(async () => {
-    throw new Error("The gateway did not answer. Try again.");
+  const cancelled = useAction(() =>
+    Promise.reject(
+      new DOMException("The prompt was dismissed", "NotAllowedError"),
+    ),
+  );
+  const failed = useAction(() => {
+    return Promise.reject(new Error("The gateway did not answer. Try again."));
   });
   return (
     <div className="grid max-w-md gap-3">

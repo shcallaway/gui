@@ -5,7 +5,17 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
+  checks:
+    uses: shcallaway/lint/.github/workflows/checks.yml@56b7e9ac55cf33bd048f033e1d38674e875a0c58 # v0.1.7
+    with:
+      runtime: bun
+    permissions:
+      contents: read
+
   build:
     runs-on: ubuntu-latest
     steps:
@@ -21,14 +31,10 @@ jobs:
       # no patched picomatch exists yet. Drop the --ignore once picomatch > 4.0.7 is released.
       - run: bun audit --audit-level=high --ignore GHSA-fc5q-39xc-vjpf
 
-      - run: bun run lint
-
       # gui-check --ratchet: literals (E1), dark: utilities (E3), exports without
       # a story (E4), tiny text (E5). Fails when a count
       # grows above .gui-check-baseline.json.
       - run: bun run check:ratchet
-
-      - run: bun run typecheck
 
       - run: bun run build
 

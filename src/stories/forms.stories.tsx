@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { Field } from "../components/field";
 import { Button } from "../primitives/button";
 import {
   Card,
@@ -8,7 +9,6 @@ import {
   CardTitle,
 } from "../primitives/card";
 import { Checkbox } from "../primitives/checkbox";
-import { Field } from "../components/field";
 import { Input } from "../primitives/input";
 import { Label } from "../primitives/label";
 import { Select } from "../primitives/select";
@@ -27,12 +27,12 @@ function SettingRow({
   id,
   title,
   hint,
-  defaultChecked,
+  defaultChecked = false,
 }: {
   id: string;
   title: string;
   hint: string;
-  defaultChecked?: boolean;
+  defaultChecked?: boolean | undefined;
 }) {
   return (
     <div className="flex items-center justify-between gap-6 py-2.5">

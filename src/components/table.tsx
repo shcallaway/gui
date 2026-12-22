@@ -111,8 +111,7 @@ const checkboxColumn = "w-8 min-w-8 pr-0 [&>[role=checkbox]]:align-middle";
 export type TableSortDirection = "asc" | "desc" | "none";
 
 export interface TableHeadProps
-  extends React.ComponentProps<"th">,
-    NumericProp {
+  extends React.ComponentProps<"th">, NumericProp {
   /**
    * Current sort direction for this column. Passing `sort` or `onSort`
    * renders the label as a button with a direction affordance and sets
@@ -127,6 +126,12 @@ const SORT_ARIA = {
   asc: "ascending",
   desc: "descending",
   none: "none",
+} as const;
+
+const SORT_ICONS = {
+  asc: ArrowUp,
+  desc: ArrowDown,
+  none: ChevronsUpDown,
 } as const;
 
 const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
@@ -144,12 +149,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
   ) => {
     const sortable = sort !== undefined || onSort !== undefined;
     const direction = sort ?? "none";
-    const SortIcon =
-      direction === "asc"
-        ? ArrowUp
-        : direction === "desc"
-          ? ArrowDown
-          : ChevronsUpDown;
+    const SortIcon = SORT_ICONS[direction];
     return (
       <th
         ref={ref}
@@ -236,9 +236,9 @@ const SKELETON_WIDTHS = ["w-24", "w-16", "w-20", "w-12", "w-28", "w-14"];
  */
 const TableSkeletonRows = ({ rows = 3, columns }: TableSkeletonRowsProps) => (
   <>
-    {Array.from({ length: rows }, (_, r) => (
+    {Array.from({ length: rows }, (_row, r) => (
       <TableRow key={r} aria-hidden="true" className="hover:bg-transparent">
-        {Array.from({ length: columns }, (_, c) => (
+        {Array.from({ length: columns }, (_column, c) => (
           <TableCell key={c}>
             <div
               data-slot="skeleton"

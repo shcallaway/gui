@@ -32,6 +32,7 @@ const Facts = React.forwardRef<HTMLDListElement, FactsProps>(
       {items.map((item, index) => (
         // On a phone, label beside value keeps a long list short.
         <div
+          // oxlint-disable-next-line react/no-array-index-key -- facts have no id and the list is static per render
           key={index}
           className="min-w-0 max-sm:grid max-sm:grid-cols-[minmax(6rem,35%)_minmax(0,1fr)] max-sm:items-baseline max-sm:gap-x-4"
         >

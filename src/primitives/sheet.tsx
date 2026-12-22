@@ -1,6 +1,6 @@
-import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { cva, type VariantProps } from "class-variance-authority";
+import * as React from "react";
 
 import { cn } from "../lib/utils";
 
@@ -23,7 +23,8 @@ const sheetVariants = cva(
 );
 
 export interface SheetProps
-  extends Omit<
+  extends
+    Omit<
       React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>,
       "title"
     >,
@@ -45,7 +46,7 @@ export interface SheetProps
  * name (visually hidden); render your own visible heading in `children`.
  */
 const Sheet = React.forwardRef<
-  React.ElementRef<typeof DialogPrimitive.Content>,
+  React.ComponentRef<typeof DialogPrimitive.Content>,
   SheetProps
 >(
   (

@@ -46,7 +46,9 @@ export function renderPortalPage(options: PortalPageOptions): string {
         {
           kind: "code",
           code: options.copy.value,
-          label: options.copy.label,
+          ...(options.copy.label === undefined
+            ? {}
+            : { label: options.copy.label }),
           wrap: true,
         },
       ])

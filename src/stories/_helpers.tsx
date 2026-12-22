@@ -22,19 +22,25 @@ export const phone390 = {
  * unchanged. The page follows the Storybook theme toolbar unless the story
  * forces `theme`.
  */
+/** A handler that does nothing, for stories whose callbacks are not the point. */
+export function noop(): void {
+  return undefined;
+}
+
 export function HtmlFrame({
   html,
   height = 760,
   title,
 }: {
   html: string;
-  height?: number;
+  height?: number | undefined;
   title: string;
 }) {
   return (
     <iframe
       title={title}
       srcDoc={html}
+      sandbox="allow-scripts"
       className="block w-full rounded-lg border border-border bg-background"
       style={{ height }}
     />

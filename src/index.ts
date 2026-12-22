@@ -60,10 +60,7 @@ export {
   ConfirmDialog,
   type ConfirmDialogProps,
 } from "./components/confirm-dialog";
-export {
-  PageHeader,
-  type PageHeaderProps,
-} from "./components/page-header";
+export { PageHeader, type PageHeaderProps } from "./components/page-header";
 export { Stat, StatGrid, StatLabel, StatValue } from "./components/stat";
 export {
   StatStrip,
@@ -72,10 +69,7 @@ export {
 } from "./components/stat-strip";
 export { Facts, type FactItem, type FactsProps } from "./components/facts";
 export { FilterBar, type FilterBarProps } from "./components/filter-bar";
-export {
-  Pagination,
-  type PaginationProps,
-} from "./components/pagination";
+export { Pagination, type PaginationProps } from "./components/pagination";
 export { Tabs, TabsContent, TabsList, TabsTrigger } from "./primitives/tabs";
 export {
   StatusDot,
@@ -170,11 +164,7 @@ export {
   type QueueDecision,
   type QueueItem,
 } from "./compositions/decision-queue";
-export {
-  type ActionState,
-  isUserCancel,
-  useAction,
-} from "./lib/action";
+export { type ActionState, isUserCancel, useAction } from "./lib/action";
 export { PageSection } from "./compositions/page-section";
 export {
   SettingsSection,

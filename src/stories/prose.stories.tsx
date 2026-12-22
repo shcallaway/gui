@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { CodeBlock } from "../components/code-block";
 import {
   Prose,
   ProseCallout,
   ProseStep,
   ProseSteps,
 } from "../compositions/prose";
-import { CodeBlock } from "../components/code-block";
 import { phone390 } from "./_helpers";
 
 const meta = {

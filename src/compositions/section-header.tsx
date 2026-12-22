@@ -1,6 +1,7 @@
-import * as React from "react";
 import { cva } from "class-variance-authority";
+import * as React from "react";
 
+import { isPresent } from "../lib/present";
 import { cn } from "../lib/utils";
 import { SectionDescription } from "./section-description";
 
@@ -26,7 +27,7 @@ const SectionHeader = React.forwardRef<HTMLDivElement, SectionHeaderProps>(
     { className, title, description, actions, level = 2, children, ...props },
     ref,
   ) => {
-    const Heading = `h${level}` as "h2" | "h3" | "h4";
+    const Heading = `h${level}` as const;
     return (
       <div
         ref={ref}
@@ -43,10 +44,10 @@ const SectionHeader = React.forwardRef<HTMLDivElement, SectionHeaderProps>(
           data-slot="section-header-text"
           className="min-w-0 flex-[1_1_16rem] space-y-1"
         >
-          {title != null ? (
+          {isPresent(title) ? (
             <Heading className={sectionTitleVariants()}>{title}</Heading>
           ) : null}
-          {description != null ? (
+          {isPresent(description) ? (
             <SectionDescription>{description}</SectionDescription>
           ) : null}
           {children}

@@ -3,8 +3,10 @@ import * as React from "react";
 import { cn } from "../lib/utils";
 import { SectionHeader } from "./section-header";
 
-interface SettingsSectionProps
-  extends Omit<React.ComponentProps<"section">, "title"> {
+interface SettingsSectionProps extends Omit<
+  React.ComponentProps<"section">,
+  "title"
+> {
   title: React.ReactNode;
   /** Only when it says what the heading does not. */
   description?: React.ReactNode;

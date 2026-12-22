@@ -19,8 +19,12 @@
 import { htmlCss } from "./css";
 import { type HtmlAction, renderActions } from "./document";
 import { escapeHtml, renderInline } from "./escape";
-import { type PageStatus, renderLiveConfig, renderStatus } from "./live-status";
-import { PAGE_SCRIPT } from "./live-status";
+import {
+  type PageStatus,
+  renderLiveConfig,
+  renderStatus,
+  PAGE_SCRIPT,
+} from "./live-status";
 import { type HtmlToneInput, normalizeTone, toneIcon } from "./tone";
 
 /** `error` is the original spelling of `danger`; both work. */
@@ -55,15 +59,15 @@ export interface StatusPageOptions {
 /** Inline stylesheet shared by every /html page. Generated from theme.css. */
 export const statusPageCss = htmlCss;
 
+function toMessages(message: StatusPageOptions["message"]): readonly string[] {
+  if (message === undefined) return [];
+  return typeof message === "string" ? [message] : message;
+}
+
 /** Render a complete HTML document for a one-screen status message. */
 export function renderStatusPage(options: StatusPageOptions): string {
   const tone = normalizeTone(options.tone);
-  const messages =
-    options.message === undefined
-      ? []
-      : typeof options.message === "string"
-        ? [options.message]
-        : options.message;
+  const messages = toMessages(options.message);
   const documentTitle =
     options.documentTitle ??
     (options.brand ? `${options.title} · ${options.brand}` : options.title);

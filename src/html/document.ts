@@ -88,7 +88,7 @@ export function renderFooter(options: HtmlPageOptions): string {
 }
 
 /** Plain text of an inline-markup string, for `<meta>` and `<title>`. */
-export function plainText(text: string): string {
+function plainText(text: string): string {
   return text.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[`*]/g, "");
 }
 

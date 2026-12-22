@@ -30,8 +30,10 @@ export interface ConsentField {
   required?: boolean;
 }
 
-export interface ConsentPageOptions
-  extends Omit<HtmlPageOptions, "title" | "description"> {
+export interface ConsentPageOptions extends Omit<
+  HtmlPageOptions,
+  "title" | "description"
+> {
   client: ConsentClient;
   /** What is being protected, e.g. "your vault". Used in the heading. */
   resource?: string;
@@ -67,7 +69,9 @@ export interface ConsentPageOptions
  */
 export function renderConsentPage(options: ConsentPageOptions): string {
   const { client, form } = options;
-  const clientName = client.name?.trim() || client.id;
+  const trimmedName = client.name?.trim();
+  const clientName =
+    trimmedName === undefined || trimmedName === "" ? client.id : trimmedName;
   const heading = `Authorize ${clientName}`;
   const buttonName = escapeHtml(form.buttonName ?? "action");
   const logo =

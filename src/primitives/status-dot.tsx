@@ -1,8 +1,9 @@
-import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+import * as React from "react";
 
-import { cn } from "../lib/utils";
+import { isPresent } from "../lib/present";
 import type { Tone } from "../lib/tone";
+import { cn } from "../lib/utils";
 
 const statusDotVariants = cva("inline-block size-2 shrink-0 rounded-full", {
   variants: {
@@ -21,7 +22,8 @@ const statusDotVariants = cva("inline-block size-2 shrink-0 rounded-full", {
 });
 
 interface StatusDotProps
-  extends React.ComponentProps<"span">,
+  extends
+    React.ComponentProps<"span">,
     Omit<VariantProps<typeof statusDotVariants>, "tone"> {
   /** Shared status tone. */
   tone?: Tone;
@@ -40,7 +42,7 @@ const StatusDot = React.forwardRef<HTMLSpanElement, StatusDotProps>(
       statusDotVariants({ tone }),
       pulse && "motion-safe:animate-pulse",
     );
-    if (children == null) {
+    if (!isPresent(children)) {
       return (
         <span
           ref={ref}

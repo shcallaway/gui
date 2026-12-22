@@ -1,7 +1,8 @@
-import * as React from "react";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
+import * as React from "react";
 
+import { warnDeprecated } from "../lib/deprecated";
 import { cn } from "../lib/utils";
 import { Spinner } from "./spinner";
 
@@ -18,6 +19,7 @@ const buttonVariants = cva(
           "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         /** @deprecated Use `ghost` with a `text-destructive` class. Removed in 5.0. */
+        // oxlint-disable-next-line typescript/no-deprecated -- the variant is deprecated but public until 5.0; this is its definition
         "ghost-destructive": "text-destructive hover:bg-destructive/10",
         destructive:
           "bg-destructive-solid text-destructive-foreground shadow-xs hover:bg-destructive-solid-hover",
@@ -43,10 +45,20 @@ const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+  extends
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
   loading?: boolean;
+}
+
+function warnIfDeprecatedVariant(variant: string | null | undefined) {
+  if (variant !== "ghost-destructive") return;
+  warnDeprecated(
+    'Button variant="ghost-destructive"',
+    'variant="ghost" with a text-destructive class',
+    "5.0.0",
+  );
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -68,9 +80,10 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref,
   ) => {
+    warnIfDeprecatedVariant(variant);
     const Comp = asChild ? Slot : "button";
     const spinnerSize = size === "sm" ? "sm" : "default";
-    const isDisabled = Boolean(disabled || loading);
+    const isDisabled = disabled === true || loading === true;
     return (
       <Comp
         className={cn(buttonVariants({ variant, size, wrap, className }))}
@@ -78,7 +91,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         type={asChild ? undefined : (type ?? "button")}
         disabled={asChild ? undefined : isDisabled}
         aria-disabled={asChild && isDisabled ? true : undefined}
-        aria-busy={loading || undefined}
+        aria-busy={loading ? true : undefined}
         tabIndex={asChild && isDisabled ? -1 : tabIndex}
         onClickCapture={(event: React.MouseEvent<HTMLButtonElement>) => {
           if (asChild && isDisabled) {

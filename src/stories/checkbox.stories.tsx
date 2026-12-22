@@ -17,8 +17,8 @@ export const Default: Story = {
 
 export const WithLabel: Story = {
   render: () => (
-    <label className="flex items-center gap-2 text-sm">
-      <Checkbox defaultChecked /> Enable auto-links
+    <label htmlFor="auto-links" className="flex items-center gap-2 text-sm">
+      <Checkbox id="auto-links" defaultChecked /> Enable auto-links
     </label>
   ),
 };

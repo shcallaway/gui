@@ -1,6 +1,6 @@
-import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { cva, type VariantProps } from "class-variance-authority";
+import * as React from "react";
 
 import { cn } from "../lib/utils";
 
@@ -9,7 +9,7 @@ const DialogPortal = DialogPrimitive.Portal;
 const DialogClose = DialogPrimitive.Close;
 
 const DialogOverlay = React.forwardRef<
-  React.ElementRef<typeof DialogPrimitive.Overlay>,
+  React.ComponentRef<typeof DialogPrimitive.Overlay>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Overlay
@@ -36,17 +36,18 @@ const dialogContentVariants = cva(
  * button; pair with DialogHeader/DialogTitle/DialogFooter for structure.
  */
 export interface DialogContentProps
-  extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>,
+  extends
+    React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>,
     VariantProps<typeof dialogContentVariants> {
   /**
    * When false, disables the built-in close button and prevents Escape or
    * outside-pointer dismissal. Explicit DialogClose controls still work.
    */
-  dismissible?: boolean;
+  dismissible?: boolean | undefined;
 }
 
 const DialogContent = React.forwardRef<
-  React.ElementRef<typeof DialogPrimitive.Content>,
+  React.ComponentRef<typeof DialogPrimitive.Content>,
   DialogContentProps
 >(
   (
@@ -114,7 +115,7 @@ const DialogFooter = ({ className, ...props }: React.ComponentProps<"div">) => (
 DialogFooter.displayName = "DialogFooter";
 
 const DialogTitle = React.forwardRef<
-  React.ElementRef<typeof DialogPrimitive.Title>,
+  React.ComponentRef<typeof DialogPrimitive.Title>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
@@ -130,7 +131,7 @@ const DialogTitle = React.forwardRef<
 DialogTitle.displayName = DialogPrimitive.Title.displayName;
 
 const DialogDescription = React.forwardRef<
-  React.ElementRef<typeof DialogPrimitive.Description>,
+  React.ComponentRef<typeof DialogPrimitive.Description>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
@@ -158,7 +159,7 @@ export interface DialogProps extends DialogPrimitive.DialogProps {
   /** Called when the dialog closes (Escape, backdrop, close button). */
   onClose?: () => void;
   /** Shorthand only: see DialogContent `dismissible`. */
-  dismissible?: boolean;
+  dismissible?: boolean | undefined;
   /** Shorthand only: content width. */
   size?: DialogContentProps["size"];
   /** Shorthand only: classes for the content panel. */
@@ -166,7 +167,7 @@ export interface DialogProps extends DialogPrimitive.DialogProps {
   /** Shorthand only: any other DialogContent prop. */
   contentProps?: Omit<DialogContentProps, "children" | "title">;
   /** Shorthand only: ref to the content panel. */
-  contentRef?: React.Ref<React.ElementRef<typeof DialogContent>>;
+  contentRef?: React.Ref<React.ComponentRef<typeof DialogContent>>;
 }
 
 /**
@@ -179,6 +180,7 @@ function Dialog({
   description,
   footer,
   onClose,
+  // oxlint-disable-next-line typescript/unbound-method -- Radix declares onOpenChange as a method; it is a plain callback prop
   onOpenChange,
   dismissible,
   size,

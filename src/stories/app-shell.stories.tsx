@@ -7,6 +7,15 @@ import {
   ToggleRight,
 } from "lucide-react";
 
+import { Field } from "../components/field";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "../components/table";
 import { EmptyState } from "../compositions/empty-state";
 import { SettingsSection } from "../compositions/settings-section";
 import { AppShell } from "../layouts/app-shell";
@@ -18,17 +27,7 @@ import { SettingsPage } from "../layouts/settings-page";
 import { Badge } from "../primitives/badge";
 import { Button } from "../primitives/button";
 import { Card, CardBody } from "../primitives/card";
-import { Field } from "../components/field";
 import { Input } from "../primitives/input";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "../components/table";
-
 /**
  * The one app shell: shadcn's sidebar layout. A collapsible sidebar with the
  * brand, grouped navigation and the account menu in its footer (a sheet on a
@@ -36,6 +35,8 @@ import {
  * (`ListPage`, `DetailPage`, `SettingsPage`, `FormPage`, `ReportPage`) render
  * inside it. There are no frame widths or alternative frames.
  */
+import { noop } from "./_helpers";
+
 const meta = {
   title: "Layouts/AppShell",
   component: AppShell,
@@ -94,7 +95,7 @@ const shell = {
   user: {
     name: "Ada Example",
     email: "ada@example.com",
-    onSignOut: () => {},
+    onSignOut: noop,
   },
 };
 
@@ -136,19 +137,21 @@ function ListBody() {
   );
 }
 
+const renderList: Story["render"] = (args) => (
+  <AppShell {...args}>
+    <ListPage
+      title="Approvals"
+      description="Requests waiting for your decision."
+      actions={<Button>New request</Button>}
+    >
+      <ListBody />
+    </ListPage>
+  </AppShell>
+);
+
 export const List: Story = {
   args: { ...shell, nav: nav("/"), breadcrumb: [{ label: "Approvals" }] },
-  render: (args) => (
-    <AppShell {...args}>
-      <ListPage
-        title="Approvals"
-        description="Requests waiting for your decision."
-        actions={<Button>New request</Button>}
-      >
-        <ListBody />
-      </ListPage>
-    </AppShell>
-  ),
+  render: renderList,
 };
 
 export const Detail: Story = {
@@ -282,5 +285,5 @@ export const Collapsed: Story = {
     breadcrumb: [{ label: "Approvals" }],
     defaultOpen: false,
   },
-  render: List.render,
+  render: renderList,
 };

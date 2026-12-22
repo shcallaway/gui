@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { renderPortalPage, type PortalPageOptions } from "../html";
-import { portalFixture, longToken } from "./_html-fixtures";
 import {
   HtmlFrame,
   phone390,
@@ -9,6 +8,7 @@ import {
   liveAnswer,
   themeOf,
 } from "./_helpers";
+import { portalFixture, longToken } from "./_html-fixtures";
 
 const meta = {
   title: "Layouts/HTML pages/Portal page",
@@ -30,13 +30,14 @@ type Story = StoryObj<typeof meta>;
 const page = (
   overrides: Partial<PortalPageOptions> = {},
   frame: { theme?: "light" | "dark"; height?: number } = {},
+  fixture: PortalPageOptions = portalFixture,
 ): Story => ({
   render: (_args, { globals }) => (
     <HtmlFrame
       title="Portal page"
       height={frame.height}
       html={renderPortalPage({
-        ...portalFixture,
+        ...fixture,
         theme: frame.theme ?? themeOf(globals),
         ...overrides,
       })}
@@ -48,11 +49,16 @@ export const Default: Story = page({
   status: { live: { url: liveAnswer({ status: "ok" }) } },
 });
 
-export const Empty: Story = page({
-  sections: [],
-  copy: undefined,
-  actions: [{ label: "Sign in", href: "/login", variant: "primary" }],
-});
+const { copy: _copy, ...bare } = portalFixture;
+
+export const Empty: Story = page(
+  {
+    sections: [],
+    actions: [{ label: "Sign in", href: "/login", variant: "primary" }],
+  },
+  {},
+  bare,
+);
 
 export const ErrorState: Story = page({
   status: { live: { url: deadHealthUrl } },

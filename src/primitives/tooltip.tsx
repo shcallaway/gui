@@ -1,5 +1,5 @@
-import * as React from "react";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
+import * as React from "react";
 
 import { cn } from "../lib/utils";
 import { Kbd, KbdGroup } from "./kbd";
@@ -33,15 +33,16 @@ Tooltip.displayName = "Tooltip";
 
 const TooltipTrigger = TooltipPrimitive.Trigger;
 
-export interface TooltipContentProps
-  extends React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content> {
+export interface TooltipContentProps extends React.ComponentPropsWithoutRef<
+  typeof TooltipPrimitive.Content
+> {
   /** Keyboard shortcut rendered as Kbd chips after the label, e.g. ["⌘", "K"]. */
   shortcut?: string[];
 }
 
 /** shadcn/ui tooltip: inverted label, optional shortcut. */
 const TooltipContent = React.forwardRef<
-  React.ElementRef<typeof TooltipPrimitive.Content>,
+  React.ComponentRef<typeof TooltipPrimitive.Content>,
   TooltipContentProps
 >(({ className, sideOffset = 6, shortcut, children, ...props }, ref) => (
   <TooltipPrimitive.Portal>
@@ -58,7 +59,11 @@ const TooltipContent = React.forwardRef<
       {shortcut && shortcut.length > 0 ? (
         <KbdGroup>
           {shortcut.map((key, i) => (
-            <Kbd key={`${key}-${i}`} className="h-4 min-w-4 text-2xs">
+            <Kbd
+              // oxlint-disable-next-line react/no-array-index-key -- keys are plain strings that may repeat; the list is static and order-significant
+              key={`${key}-${i}`}
+              className="h-4 min-w-4 text-2xs"
+            >
               {key}
             </Kbd>
           ))}

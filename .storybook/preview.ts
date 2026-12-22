@@ -1,5 +1,5 @@
-import type { Preview } from "@storybook/react-vite";
 import { withThemeByClassName } from "@storybook/addon-themes";
+import type { Preview } from "@storybook/react-vite";
 
 import { guiTheme } from "./gui-theme";
 
@@ -26,17 +26,17 @@ const preview: Preview = {
     docs: { theme: guiTheme },
     options: {
       storySort: {
-          method: "alphabetical",
-          order: [
-            "Introduction",
-            "Foundations",
-            "Primitives",
-            "Components",
-            "Compositions",
-            "Layouts",
-            "Examples",
-          ],
-        },
+        method: "alphabetical",
+        order: [
+          "Introduction",
+          "Foundations",
+          "Primitives",
+          "Components",
+          "Compositions",
+          "Layouts",
+          "Examples",
+        ],
+      },
     },
   },
   decorators: [

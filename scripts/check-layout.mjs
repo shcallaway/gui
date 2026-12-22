@@ -20,10 +20,10 @@ async function collectFiles(path) {
   const entries = await readdir(path, { withFileTypes: true });
   const files = await Promise.all(
     entries
-      .filter(
-        (entry) =>
-          entry.isFile() ||
-          (entry.isDirectory() && !ignoredDirectories.has(entry.name)),
+      .filter((entry) =>
+        entry.isDirectory()
+          ? !ignoredDirectories.has(entry.name)
+          : entry.isFile(),
       )
       .map((entry) => collectFiles(resolve(path, entry.name))),
   );

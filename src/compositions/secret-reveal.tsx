@@ -1,11 +1,13 @@
 import * as React from "react";
 
+import { CodeBlock } from "../components/code-block";
 import { cn } from "../lib/utils";
 import { Alert, AlertDescription, AlertTitle } from "../primitives/alert";
-import { CodeBlock } from "../components/code-block";
 
-interface SecretRevealProps
-  extends Omit<React.ComponentProps<typeof Alert>, "title" | "variant"> {
+interface SecretRevealProps extends Omit<
+  React.ComponentProps<typeof Alert>,
+  "title" | "variant"
+> {
   /** The one-time secret (API token, key, …). */
   value: string;
   title?: React.ReactNode;

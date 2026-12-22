@@ -1,6 +1,7 @@
-import * as React from "react";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
+import * as React from "react";
 
+import { isPresent } from "../lib/present";
 import { cn } from "../lib/utils";
 import { Kbd, KbdGroup } from "./kbd";
 
@@ -9,7 +10,7 @@ const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
 const DropdownMenuGroup = DropdownMenuPrimitive.Group;
 
 const DropdownMenuContent = React.forwardRef<
-  React.ElementRef<typeof DropdownMenuPrimitive.Content>,
+  React.ComponentRef<typeof DropdownMenuPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content>
 >(({ className, sideOffset = 4, align = "end", ...props }, ref) => (
   <DropdownMenuPrimitive.Portal>
@@ -47,7 +48,12 @@ const DropdownMenuShortcut = ({
     {keys ? (
       <KbdGroup>
         {keys.map((key, i) => (
-          <Kbd key={`${key}-${i}`}>{key}</Kbd>
+          <Kbd
+            // oxlint-disable-next-line react/no-array-index-key -- keys are plain strings that may repeat; the list is static and order-significant
+            key={`${key}-${i}`}
+          >
+            {key}
+          </Kbd>
         ))}
       </KbdGroup>
     ) : (
@@ -58,7 +64,7 @@ const DropdownMenuShortcut = ({
 DropdownMenuShortcut.displayName = "DropdownMenuShortcut";
 
 const DropdownMenuItem = React.forwardRef<
-  React.ElementRef<typeof DropdownMenuPrimitive.Item>,
+  React.ComponentRef<typeof DropdownMenuPrimitive.Item>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item> & {
     variant?: "default" | "destructive";
     /**
@@ -74,16 +80,16 @@ const DropdownMenuItem = React.forwardRef<
       "relative flex min-w-0 cursor-pointer select-none items-center rounded-md px-2 py-1.5 touch:min-h-11 text-sm outline-none transition-colors [overflow-wrap:anywhere] focus:bg-accent focus:text-accent-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       variant === "destructive" &&
         "text-destructive focus:bg-destructive/10 focus:text-destructive",
-      shortcut != null && "gap-2",
+      isPresent(shortcut) && "gap-2",
       className,
     )}
     {...props}
   >
-    {shortcut != null ? (
+    {isPresent(shortcut) ? (
       <>
         <span className="min-w-0 flex-1">{children}</span>
         {Array.isArray(shortcut) ? (
-          <DropdownMenuShortcut keys={shortcut as string[]} />
+          <DropdownMenuShortcut keys={shortcut} />
         ) : (
           <DropdownMenuShortcut>{shortcut}</DropdownMenuShortcut>
         )}
@@ -96,7 +102,7 @@ const DropdownMenuItem = React.forwardRef<
 DropdownMenuItem.displayName = DropdownMenuPrimitive.Item.displayName;
 
 const DropdownMenuLabel = React.forwardRef<
-  React.ElementRef<typeof DropdownMenuPrimitive.Label>,
+  React.ComponentRef<typeof DropdownMenuPrimitive.Label>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Label>
 >(({ className, ...props }, ref) => (
   <DropdownMenuPrimitive.Label
@@ -111,7 +117,7 @@ const DropdownMenuLabel = React.forwardRef<
 DropdownMenuLabel.displayName = DropdownMenuPrimitive.Label.displayName;
 
 const DropdownMenuSeparator = React.forwardRef<
-  React.ElementRef<typeof DropdownMenuPrimitive.Separator>,
+  React.ComponentRef<typeof DropdownMenuPrimitive.Separator>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Separator>
 >(({ className, ...props }, ref) => (
   <DropdownMenuPrimitive.Separator

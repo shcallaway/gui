@@ -11,7 +11,7 @@ import { DetailPage } from "../layouts/detail-page";
 import { Badge } from "../primitives/badge";
 import { Button } from "../primitives/button";
 import { Card, CardBody } from "../primitives/card";
-import { phone390 } from "./_helpers";
+import { phone390, noop } from "./_helpers";
 
 /**
  * The detail template: header, the body next to a properties column, then a
@@ -76,7 +76,7 @@ export const ErrorState: Story = {
     ...common,
     status: "error",
     error: "This request no longer exists.",
-    onRetry: () => {},
+    onRetry: noop,
   },
 };
 

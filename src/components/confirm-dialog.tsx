@@ -5,14 +5,14 @@ import { Dialog } from "../primitives/dialog";
 
 export interface ConfirmDialogProps {
   open: boolean;
-  onOpenChange(open: boolean): void;
+  onOpenChange: (open: boolean) => void;
   title: React.ReactNode;
   description?: React.ReactNode;
   confirmLabel?: React.ReactNode;
   cancelLabel?: React.ReactNode;
   destructive?: boolean;
   loading?: boolean;
-  onConfirm(): void;
+  onConfirm: () => void;
 }
 
 function ConfirmDialog({

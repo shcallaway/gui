@@ -67,14 +67,14 @@ export function renderDocsPage(options: DocsPageOptions): string {
     )
     .join("");
 
+  const pagerLinks: [string, HtmlLink | undefined, string][] = [
+    ["previous", options.previous, "Previous"],
+    ["next", options.next, "Next"],
+  ];
   const pager =
     options.previous || options.next
-      ? `<nav class="gui-pager" aria-label="Pages">${[
-          ["previous", options.previous, "Previous"],
-          ["next", options.next, "Next"],
-        ]
-          .map(([dir, link, label]) => {
-            const l = link as HtmlLink | undefined;
+      ? `<nav class="gui-pager" aria-label="Pages">${pagerLinks
+          .map(([dir, l, label]) => {
             const attrs = l ? linkAttrs(l.href) : "";
             return l && attrs
               ? `<a ${attrs} data-dir="${dir}"><small>${label}</small><strong>${escapeHtml(l.label)}</strong></a>`

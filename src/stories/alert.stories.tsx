@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Button } from "../primitives/button";
 import {
   Alert,
   AlertActions,
   AlertDescription,
   AlertTitle,
 } from "../primitives/alert";
+import { Button } from "../primitives/button";
 
 const meta = {
   title: "Primitives/Alert",

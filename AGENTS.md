@@ -19,11 +19,11 @@
 - Tokens only. No hex/rgb/oklch, Tailwind palette classes, `text-[Npx]`, `duration-[..]`, `dark:` utilities, or text under 11px in `src/` (outside `styles/` and `foundations/`). Add the token first.
 - Non-breaking inside a major: never remove or rename an export or prop. Deprecate with JSDoc `@deprecated` + `deprecated.ts` notice; removal only in the next major, with `scripts/codemod.mjs` updated for any one-to-one rename.
 - Light and dark both work (no class = OS preference).
-- No unit tests, ever (no `*.test.*`, vitest, testing-library). Verify with `bun run lint`, `typecheck`, `build`, `build-storybook`, `bun run check`, and screenshots.
+- No unit tests, ever (no `*.test.*`, vitest, testing-library). Verify with `bun run lint` (shared lint, format, types, knip), `typecheck`, `build`, `build-storybook`, `bun run gui-check`, and screenshots.
 - Use your own Git identity for contributions; never force-push a shared branch.
 
 ## Checks (the ratchet fails CI)
-- `bun run check:ratchet` (CI) = `node scripts/gui-check.mjs --ratchet`; `bun run check` prints the counts: E1 literals, E3 `dark:`, E4 exports without a story, E5 tiny text. Consumer-only rules (E2, E6-E17) run in each app; E16 is advisory. Baseline: `.gui-check-baseline.json`. After removing violations run `node scripts/gui-check.mjs --write-baseline` and commit.
+- `bun run check:ratchet` (CI) = `node scripts/gui-check.mjs --ratchet`; `bun run gui-check` prints the counts: E1 literals, E3 `dark:`, E4 exports without a story, E5 tiny text. Consumer-only rules (E2, E6-E17) run in each app; E16 is advisory. Baseline: `.gui-check-baseline.json`. After removing violations run `node scripts/gui-check.mjs --write-baseline` and commit.
 - Every UI PR: screenshots at 390 + 1440, dark + light, in the description.
 
 ## Releasing

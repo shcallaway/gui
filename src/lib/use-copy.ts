@@ -7,7 +7,7 @@ import * as React from "react";
 export function useCopy(resetMs = 1500) {
   const [copied, setCopied] = React.useState(false);
   React.useEffect(() => {
-    if (!copied) return;
+    if (!copied) return undefined;
     const timer = window.setTimeout(() => setCopied(false), resetMs);
     return () => window.clearTimeout(timer);
   }, [copied, resetMs]);

@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { renderSetupPage, type SetupPageOptions } from "../html";
-import { setupFixture, longToken } from "./_html-fixtures";
 import {
   HtmlFrame,
   phone390,
@@ -9,6 +8,7 @@ import {
   liveAnswer,
   themeOf,
 } from "./_helpers";
+import { setupFixture, longToken } from "./_html-fixtures";
 
 const meta = {
   title: "Layouts/HTML pages/Setup page",
@@ -30,13 +30,14 @@ type Story = StoryObj<typeof meta>;
 const page = (
   overrides: Partial<SetupPageOptions> = {},
   frame: { theme?: "light" | "dark"; height?: number } = {},
+  fixture: SetupPageOptions = setupFixture,
 ): Story => ({
   render: (_args, { globals }) => (
     <HtmlFrame
       title="Setup page"
       height={frame.height}
       html={renderSetupPage({
-        ...setupFixture,
+        ...fixture,
         theme: frame.theme ?? themeOf(globals),
         ...overrides,
       })}
@@ -62,19 +63,27 @@ export const Default: Story = page({
   ],
 });
 
-export const Empty: Story = page({
-  status: undefined,
-  connections: undefined,
-  notice: undefined,
-  troubleshooting: undefined,
-  endpoint: undefined,
-  steps: [
-    {
-      title: "Add the endpoint to your client",
-      blocks: ["Ask whoever runs this server for its address and a token."],
-    },
-  ],
-});
+const {
+  status: _status,
+  connections: _connections,
+  notice: _notice,
+  troubleshooting: _troubleshooting,
+  endpoint: _endpoint,
+  ...bare
+} = setupFixture;
+
+export const Empty: Story = page(
+  {
+    steps: [
+      {
+        title: "Add the endpoint to your client",
+        blocks: ["Ask whoever runs this server for its address and a token."],
+      },
+    ],
+  },
+  {},
+  bare,
+);
 
 export const NeedsSetup: Story = page({
   status: {

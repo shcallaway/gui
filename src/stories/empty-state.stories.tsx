@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Inbox } from "lucide-react";
 
-import { Button } from "../primitives/button";
 import {
   EmptyState,
   EmptyStateActions,
@@ -9,6 +8,7 @@ import {
   EmptyStateIcon,
   EmptyStateTitle,
 } from "../compositions/empty-state";
+import { Button } from "../primitives/button";
 
 const meta = {
   title: "Compositions/EmptyState",

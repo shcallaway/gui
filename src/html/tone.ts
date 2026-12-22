@@ -10,7 +10,7 @@ export function normalizeTone(tone: HtmlToneInput | undefined): HtmlTone {
 }
 
 /** Lucide paths, one glyph per tone. */
-export const TONE_ICONS: Record<HtmlTone, string> = {
+const TONE_ICONS: Record<HtmlTone, string> = {
   success: '<path d="M20 6 9 17l-5-5"/>',
   danger: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
   warning:

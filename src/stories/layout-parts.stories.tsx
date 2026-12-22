@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { Field } from "../components/field";
 import { AuthStatus } from "../layouts/auth";
 import {
   CompactContent,
@@ -10,7 +11,6 @@ import {
 } from "../layouts/layout";
 import { Button } from "../primitives/button";
 import { Input } from "../primitives/input";
-import { Field } from "../components/field";
 import { phone390 } from "./_helpers";
 
 const meta = {

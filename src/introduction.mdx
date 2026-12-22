@@ -80,7 +80,7 @@ Parts carry `data-slot` (and `data-state` where there is one) so an app styles a
 - **Stock shadcn/ui theme.** Values are shadcn's own neutral theme (new-york, default radius, Tailwind font stacks), light and dark following the OS. Functional names: the shadcn/ui names (`background`, `foreground`, `card`, `popover`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `border`, `input`, `ring`, each surface with its `-foreground`), plus `success`, `warning`, `info`. Apps use the functional names (`bg-card`, `text-muted-foreground`). The older `surface-*`, `text-*`, `border-*`, `status-*` aliases still resolve but are deprecated and go in the next major.
 - **Type.** `text-2xs` 11, `text-xs` 12, `text-ui` 13, `text-sm` 14, `text-ui-lg` 15, `text-base` 16. No 10px, and no `text-[Npx]` in gui's own code.
 - **Motion.** `duration-fast|normal|slow` and `ease-standard|emphasized` read the `--duration-*` and `--ease-*` tokens.
-- **Gate.** `bun run check` (`gui-check`) counts raw colour, size and motion literals (E1) against `.gui-check-baseline.json`. Report only; see Check kit below.
+- **Gate.** `bun run gui-check` (`gui-check`) counts raw colour, size and motion literals (E1) against `.gui-check-baseline.json`. Report only; see Check kit below.
 
 ## Check kit and agent instructions
 

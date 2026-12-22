@@ -1,7 +1,7 @@
 import * as React from "react";
 
-import { cn } from "../lib/utils";
 import type { Tone } from "../lib/tone";
+import { cn } from "../lib/utils";
 
 interface ProseProps extends React.ComponentProps<"div"> {
   /**
@@ -89,4 +89,4 @@ const ProseStep = React.forwardRef<HTMLLIElement, ProseStepProps>(
 ProseStep.displayName = "ProseStep";
 
 export { Prose, ProseCallout, ProseStep, ProseSteps };
-export type { ProseCalloutProps, ProseProps, ProseStepProps };
+export type { ProseCalloutProps, ProseStepProps };

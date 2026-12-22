@@ -9,7 +9,7 @@ import { cn } from "../lib/utils";
 
 /** Read a CSS custom property off the document root, live — re-reads whenever
  * the `.dark` class toggles so values track the theme switcher. */
-export function useTokenValue(name: string): string {
+function useTokenValue(name: string): string {
   const [value, setValue] = React.useState("");
   React.useEffect(() => {
     const read = () =>

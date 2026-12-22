@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { AuthCard, AuthDivider, AuthHeader, AuthScreen } from "../layouts/auth";
 import { Field } from "../components/field";
+import { AuthCard, AuthDivider, AuthHeader, AuthScreen } from "../layouts/auth";
 import { Button } from "../primitives/button";
 import { Input } from "../primitives/input";
 import { phone390 } from "./_helpers";

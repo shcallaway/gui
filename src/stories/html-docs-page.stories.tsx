@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { renderDocsPage, type DocsPageOptions } from "../html";
-import { docsFixture, longToken } from "./_html-fixtures";
 import {
   HtmlFrame,
   phone390,
@@ -9,6 +8,7 @@ import {
   liveAnswer,
   themeOf,
 } from "./_helpers";
+import { docsFixture, longToken } from "./_html-fixtures";
 
 const meta = {
   title: "Layouts/HTML pages/Docs page",
@@ -30,13 +30,14 @@ type Story = StoryObj<typeof meta>;
 const page = (
   overrides: Partial<DocsPageOptions> = {},
   frame: { theme?: "light" | "dark"; height?: number } = {},
+  fixture: DocsPageOptions = docsFixture,
 ): Story => ({
   render: (_args, { globals }) => (
     <HtmlFrame
       title="Docs page"
       height={frame.height}
       html={renderDocsPage({
-        ...docsFixture,
+        ...fixture,
         theme: frame.theme ?? themeOf(globals),
         ...overrides,
       })}
@@ -48,12 +49,15 @@ export const Default: Story = page({
   status: { live: { url: liveAnswer({ status: "ok" }) } },
 });
 
-export const Empty: Story = page({
-  sections: [],
-  previous: undefined,
-  next: undefined,
-  meta: undefined,
-});
+const { previous: _previous, next: _next, meta: _meta, ...bare } = docsFixture;
+
+export const Empty: Story = page(
+  {
+    sections: [],
+  },
+  {},
+  bare,
+);
 
 export const ErrorState: Story = page({
   status: { live: { url: deadHealthUrl } },

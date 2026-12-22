@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { PageDescription } from "../primitives/typography";
 import {
   Disclosure,
   DisclosureContent,
   DisclosureTrigger,
 } from "../primitives/disclosure";
+import { PageDescription } from "../primitives/typography";
 
 const meta = {
   title: "Primitives/Disclosure",

@@ -50,18 +50,18 @@
     "**/*.css"
   ],
   "scripts": {
-    "build": "node scripts/gen-tokens.mjs --check && tsup && tsup --config tsup.tokens.config.ts && cp src/styles/theme.css src/styles/prose.css src/styles/fonts.css scripts/check-layout.mjs dist/ && cp scripts/gui-check.mjs dist/check.mjs && cp scripts/codemod.mjs dist/codemod.mjs && cp docs/consumer-agents.md dist/consumer-agents.md && cp docs/guidelines.md dist/guidelines.md && node scripts/gen-tokens.mjs --json dist/tokens.json && chmod +x dist/check-layout.mjs dist/check.mjs dist/codemod.mjs && node scripts/check-dist.mjs",
+    "build": "shcallaway-lint check && node scripts/gen-tokens.mjs --check && tsup && tsup --config tsup.tokens.config.ts && cp src/styles/theme.css src/styles/prose.css src/styles/fonts.css scripts/check-layout.mjs dist/ && tsup --config tsup.check.config.ts && cp scripts/codemod.mjs dist/codemod.mjs && cp docs/consumer-agents.md dist/consumer-agents.md && cp docs/guidelines.md dist/guidelines.md && node scripts/gen-tokens.mjs --json dist/tokens.json && chmod +x dist/check-layout.mjs dist/check.mjs dist/codemod.mjs && node scripts/check-dist.mjs",
     "dev": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "typecheck": "tsc --noEmit",
-    "lint": "biome check src",
+    "lint": "shcallaway-lint check",
     "tokens": "node scripts/gen-tokens.mjs",
     "tokens:check": "node scripts/gen-tokens.mjs --check",
-    "check": "node scripts/gui-check.mjs",
     "check:ratchet": "node scripts/gui-check.mjs --ratchet",
-    "format": "biome format --write src",
     "changeset": "changeset",
-    "release": "bun run build && changeset publish"
+    "release": "bun run build && changeset publish",
+    "gui-check": "node scripts/gui-check.mjs",
+    "check": "shcallaway-lint check"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
@@ -82,9 +82,8 @@
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.10",
     "@changesets/cli": "^2.31.1",
-    "@radix-ui/colors": "^3.0.0",
+    "@shcallaway/lint": "https://github.com/shcallaway/lint/releases/download/v0.1.7/shcallaway-lint-0.1.7.tgz",
     "@storybook/addon-a11y": "^10.5.7",
     "@storybook/addon-docs": "^10.5.7",
     "@storybook/addon-themes": "^10.5.7",
@@ -96,9 +95,8 @@
     "react-dom": "^19.2.8",
     "remark-gfm": "^4.0.1",
     "storybook": "^10.5.7",
-    "tailwindcss": "^4.3.3",
     "tsup": "^8.5.1",
-    "typescript": "^5.9.3",
+    "typescript": "5.9.3",
     "vite": "^8.2.1"
   }
 }
