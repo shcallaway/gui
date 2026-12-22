@@ -1,5 +1,9 @@
 # @shcallaway/gui
 
+## 4.0.0-next.11
+
+- `ResourceList` items take `onOpen` (a whole-row button with a chevron that opens a sheet or dialog on the same page); `FormActions` takes `form` for a dialog footer outside its `<form>`.
+
 ## 4.0.0-next.10
 
 Fixes from the phone review of Approvals and the gateway: fewer choices again.

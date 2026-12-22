@@ -66,7 +66,7 @@ The one published usage guide for `@shcallaway/gui`, in the form Vercel, Primer 
 ### ResourceList, Table, Pagination
 - Do: every page of things is a `ResourceList` (Polaris ResourceList) through `ListPage`: data in (title, description, status, timestamp, one primary action, overflow menu items), layout out. Page long lists with `Pagination`.
 - Do: use `Table` only inside a `ReportPage` for ranked or numeric data; right-align numbers.
-- Do: a row that opens something is a whole-row link (`href`/`to`) with a chevron (Polaris, Atlassian); dates go in `timestamps` as Date or ISO values, and `<Timestamp value>` renders one elsewhere. gui formats every date the same way.
+- Do: a row that opens something is a whole-row link (`href`/`to`) or, for a sheet or dialog on the same page, `onOpen`, with a chevron (Polaris, Atlassian); dates go in `timestamps` as Date or ISO values, and `<Timestamp value>` renders one elsewhere. gui formats every date the same way.
 - Don't: build a list from `Table` rows, cards or hand-made rows, format timestamps yourself, pass "Added Nov 7" strings, add a "Details" button, or put a second button in a row (extra actions go in the overflow menu).
 
 ### Facts

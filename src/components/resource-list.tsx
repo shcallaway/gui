@@ -41,6 +41,11 @@ interface ResourceListItem {
    */
   href?: string;
   to?: string;
+  /**
+   * Makes the whole row a button that opens something on the same page (a
+   * sheet or dialog) instead of navigating: same look as `href`, with a chevron.
+   */
+  onOpen?: () => void;
   /** A real action on the thing ("Approve", "Retry"), not navigation. */
   action?: ResourceAction;
   menu?: ResourceMenuItem[];
@@ -125,7 +130,8 @@ function ResourceList({
           label: stamp.label,
           ...formatTimestamp(stamp.at),
         }));
-        const navigable = item.href !== undefined || item.to !== undefined;
+        const linked = item.href !== undefined || item.to !== undefined;
+        const navigable = linked || item.onOpen !== undefined;
         const hasMenu = item.menu !== undefined && item.menu.length > 0;
         return (
           <li
@@ -135,15 +141,25 @@ function ResourceList({
           >
             <div className="min-w-0 space-y-1">
               <div className="text-sm font-medium [overflow-wrap:anywhere]">
-                {navigable
-                  ? renderLink(
-                      item,
-                      linkAs,
-                      // The link covers the row; buttons sit above it.
-                      "outline-none after:absolute after:inset-0 focus-visible:underline",
-                      item.title,
-                    )
-                  : item.title}
+                {item.onOpen !== undefined ? (
+                  <button
+                    type="button"
+                    onClick={item.onOpen}
+                    className="text-left outline-none after:absolute after:inset-0 focus-visible:underline"
+                  >
+                    {item.title}
+                  </button>
+                ) : linked ? (
+                  renderLink(
+                    item,
+                    linkAs,
+                    // The link covers the row; buttons sit above it.
+                    "outline-none after:absolute after:inset-0 focus-visible:underline",
+                    item.title,
+                  )
+                ) : (
+                  item.title
+                )}
               </div>
               {hasText(item.description) ? (
                 <p className="text-sm text-muted-foreground [overflow-wrap:anywhere]">
