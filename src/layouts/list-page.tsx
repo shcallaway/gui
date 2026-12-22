@@ -2,7 +2,7 @@ import * as React from "react";
 
 import { EmptyState } from "../compositions/empty-state";
 import { hasNode } from "../lib/present";
-import { Button } from "../primitives/button";
+import { BaseButton } from "../primitives/button";
 import { Page, type PageProps } from "./page";
 
 /**
@@ -57,14 +57,14 @@ const ListPage = React.forwardRef<HTMLDivElement, ListPageProps>(
           title="Nothing matches"
           actions={
             onClearFilters ? (
-              <Button
+              <BaseButton
                 type="button"
                 size="sm"
                 variant="outline"
                 onClick={onClearFilters}
               >
                 Clear filters
-              </Button>
+              </BaseButton>
             ) : undefined
           }
         />

@@ -3,7 +3,7 @@ import * as React from "react";
 
 import { useCopy } from "../lib/use-copy";
 import { cn } from "../lib/utils";
-import { Button } from "../primitives/button";
+import { BaseButton } from "../primitives/button";
 
 export interface CodeBlockProps extends Omit<
   React.ComponentProps<"div">,
@@ -47,7 +47,7 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
           <span className="min-w-0 truncate text-xs font-medium text-muted-foreground">
             {label ?? "Code"}
           </span>
-          <Button
+          <BaseButton
             type="button"
             size="sm"
             variant="ghost"
@@ -62,7 +62,7 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
               <Copy aria-hidden="true" className="size-3.5" />
             )}
             {copied ? "Copied" : copyLabel}
-          </Button>
+          </BaseButton>
         </div>
         <pre
           className={cn(

@@ -2,7 +2,7 @@ import * as React from "react";
 
 import { isPresent } from "../lib/present";
 import { cn } from "../lib/utils";
-import { Button } from "../primitives/button";
+import { BaseButton } from "../primitives/button";
 
 interface PaginationProps extends Omit<
   React.ComponentProps<"nav">,
@@ -44,7 +44,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
     const to = hasRange ? Math.min(page * pageSize, total) : 0;
     const step = (label: string, target: number, disabled: boolean) =>
       hrefFor ? (
-        <Button
+        <BaseButton
           asChild
           variant="outline"
           size="sm"
@@ -57,9 +57,9 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
           >
             {label}
           </a>
-        </Button>
+        </BaseButton>
       ) : (
-        <Button
+        <BaseButton
           type="button"
           variant="outline"
           size="sm"
@@ -67,7 +67,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
           onClick={() => onPageChange?.(target)}
         >
           {label}
-        </Button>
+        </BaseButton>
       );
     return (
       <nav

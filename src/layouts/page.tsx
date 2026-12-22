@@ -10,7 +10,7 @@ import {
   AlertDescription,
   AlertTitle,
 } from "../primitives/alert";
-import { Button } from "../primitives/button";
+import { BaseButton } from "../primitives/button";
 
 /** Where a page's data is: usable, on its way, or failed. */
 type PageStatus = "ready" | "loading" | "error";
@@ -52,9 +52,9 @@ function PageBody({
         {hasNode(error) ? <AlertDescription>{error}</AlertDescription> : null}
         {onRetry ? (
           <AlertActions>
-            <Button type="button" size="sm" variant="outline" onClick={onRetry}>
+            <BaseButton type="button" size="sm" variant="outline" onClick={onRetry}>
               Try again
-            </Button>
+            </BaseButton>
           </AlertActions>
         ) : null}
       </Alert>

@@ -5,7 +5,7 @@ import * as React from "react";
 
 import { useIsMobile } from "../lib/use-mobile";
 import { cn } from "../lib/utils";
-import { Button } from "./button";
+import { BaseButton } from "./button";
 import { Sheet } from "./sheet";
 import {
   Tooltip,
@@ -249,11 +249,11 @@ function SidebarTrigger({
   className,
   onClick,
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: React.ComponentProps<typeof BaseButton>) {
   const { toggleSidebar } = useSidebar();
 
   return (
-    <Button
+    <BaseButton
       data-sidebar="trigger"
       data-slot="sidebar-trigger"
       variant="ghost"
@@ -267,7 +267,7 @@ function SidebarTrigger({
     >
       <PanelLeftIcon />
       <span className="sr-only">Toggle Sidebar</span>
-    </Button>
+    </BaseButton>
   );
 }
 
