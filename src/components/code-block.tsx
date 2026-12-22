@@ -5,10 +5,7 @@ import { useCopy } from "../lib/use-copy";
 import { cn } from "../lib/utils";
 import { BaseButton } from "../primitives/button";
 
-export interface CodeBlockProps extends Omit<
-  React.ComponentProps<"div">,
-  "children"
-> {
+export interface CodeBlockProps extends Omit<React.ComponentProps<"div">, "children"> {
   value: string;
   label?: React.ReactNode;
   copyLabel?: string;
@@ -22,17 +19,7 @@ export interface CodeBlockProps extends Omit<
 }
 
 const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
-  (
-    {
-      className,
-      value,
-      label,
-      copyLabel = "Copy",
-      scroll = false,
-      ...props
-    },
-    ref,
-  ) => {
+  ({ className, value, label, copyLabel = "Copy", scroll = false, ...props }, ref) => {
     const { copied, copy } = useCopy();
 
     return (

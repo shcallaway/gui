@@ -127,7 +127,6 @@ export const Steps: Story = {
           <CodeBlock
             label="Claude Code"
             value="claude mcp add --transport http spotify https://spotify-mcp.example.com/mcp"
-            wrap
           />
         </ProseStep>
       </ProseSteps>

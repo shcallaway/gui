@@ -122,12 +122,7 @@ function renderLink(
       </a>
     );
   return (
-    <LinkAs
-      to={target.to}
-      href={target.href}
-      end={target.end}
-      className={className}
-    >
+    <LinkAs to={target.to} href={target.href} end={target.end} className={className}>
       {children}
     </LinkAs>
   );
@@ -182,15 +177,11 @@ function ShellSidebar({
       <SidebarContent>
         {positional(nav, (group) => (
           <SidebarGroup>
-            {hasNode(group.label) ? (
-              <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
-            ) : null}
+            {hasNode(group.label) ? <SidebarGroupLabel>{group.label}</SidebarGroupLabel> : null}
             <SidebarGroupContent>
               <SidebarMenu>
                 {group.items.map((item, index) => (
-                  <SidebarMenuItem
-                    key={item.key ?? item.to ?? item.href ?? index}
-                  >
+                  <SidebarMenuItem key={item.key ?? item.to ?? item.href ?? index}>
                     <SidebarMenuButton
                       asChild
                       isActive={item.active ?? false}
@@ -237,18 +228,14 @@ function ShellSidebar({
                 >
                   <Avatar
                     name={hasText(user.name) ? user.name : user.email}
-                    {...(hasText(user.avatarUrl)
-                      ? { src: user.avatarUrl, alt: "" }
-                      : {})}
+                    {...(hasText(user.avatarUrl) ? { src: user.avatarUrl, alt: "" } : {})}
                     size={32}
                   />
                   <div className="grid flex-1 text-left text-sm leading-tight">
                     {hasText(user.name) ? (
                       <>
                         <span className="truncate font-medium">{user.name}</span>
-                        <span className="truncate text-xs text-muted-foreground">
-                          {user.email}
-                        </span>
+                        <span className="truncate text-xs text-muted-foreground">{user.email}</span>
                       </>
                     ) : (
                       <span className="truncate font-medium">{user.email}</span>
@@ -345,15 +332,7 @@ function ShellBreadcrumb({
  * (a sheet on a phone); the header holds the sidebar trigger and the
  * breadcrumb; pages render below it. Sign-in and public pages do not use it.
  */
-function AppShell({
-  brand,
-  nav,
-  user,
-  breadcrumb,
-  linkAs,
-  defaultOpen,
-  children,
-}: AppShellProps) {
+function AppShell({ brand, nav, user, breadcrumb, linkAs, defaultOpen, children }: AppShellProps) {
   return (
     <SidebarProvider defaultOpen={defaultOpen}>
       <ShellSidebar brand={brand} nav={nav} user={user} linkAs={linkAs} />
@@ -365,20 +344,11 @@ function AppShell({
             <ShellBreadcrumb items={breadcrumb} linkAs={linkAs} />
           ) : null}
         </header>
-        <div className="flex min-w-0 flex-1 flex-col p-4 md:p-6">
-          {children}
-        </div>
+        <div className="flex min-w-0 flex-1 flex-col p-4 md:p-6">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   );
 }
 
 export { AppShell };
-export type {
-  AppNavGroup,
-  AppNavItem,
-  AppShellBrand,
-  AppShellCrumb,
-  AppShellProps,
-  AppShellUser,
-};
+export type { AppNavGroup, AppNavItem, AppShellBrand, AppShellCrumb, AppShellProps, AppShellUser };
