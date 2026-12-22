@@ -11,7 +11,6 @@
 //   gui-check --rules E1,E3            only these rules
 //   gui-check --json                   machine-readable output
 //   gui-check --top 10                 files listed per rule (default 5)
-//   gui-check agents [--install]       check / install the agent instructions
 //   gui-check fleet [--owner OWNER | --config FILE]   E6 across GitHub repositories (needs gh)
 //
 // Rules (ids follow the design-system plan, section "Enforcement"):
@@ -23,8 +22,8 @@
 //   E5 legibility  text below 11px
 //   E6 pin         the repo's gui pin versus the latest published version
 //   E7 archetype   route files without a page template
-//   A1 agents      AGENTS.md missing or older than the shipped template
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+//   A1 agents      agent instruction files (CLAUDE.md, AGENTS.md, ...) are banned
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, extname, join, relative, resolve, sep } from "node:path";
 
 import {
@@ -41,8 +40,6 @@ import {
 import {
   BASELINE_FILE,
   CONFIG_FILE,
-  MARK_END,
-  MARK_START,
   command,
   flag,
   kitVersion,
@@ -74,58 +71,30 @@ import {
   walk,
 } from "./gui-check-rules.mjs";
 
-// ---------------------------------------------------------------- A1 / agents
-function templateBody() {
-  const file = join(pkgRoot, "dist/consumer-agents.md");
-  const alt = join(pkgRoot, "docs/consumer-agents.md");
-  const path = existsSync(file) ? file : alt;
-  if (!existsSync(path)) throw new Error(`agent template not found (${file})`);
-  return readFileSync(path, "utf8").trim();
-}
-const agentsBlock = () =>
-  `${MARK_START} gui-check ${kitVersion}; managed block, update with: bunx gui-check agents --install -->\n${templateBody()}\n${MARK_END}`;
-const blockRe = new RegExp(`${MARK_START}[^\\n]*\\n([\\s\\S]*?)\\n${MARK_END}`);
+// ---------------------------------------------------------------- A1 / agent files
+const BANNED_AGENT_FILES = new Set([
+  "CLAUDE.md",
+  "AGENTS.md",
+  "GEMINI.md",
+  ".cursorrules",
+  "copilot-instructions.md",
+]);
+const AGENT_SKIP = new Set(["node_modules", ".git", "dist"]);
 
-function agentsStatus(dir) {
-  const file = join(dir, "AGENTS.md");
-  if (!existsSync(file)) return { file, state: "missing" };
-  const text = readFileSync(file, "utf8");
-  const m = text.match(blockRe);
-  if (!m) return { file, state: "missing" };
-  return {
-    file,
-    state: m[1].trim() === templateBody() ? "current" : "outdated",
-    text,
-  };
-}
-
-function displayPath(file) {
-  const rel = relative(process.cwd(), file);
-  return rel === "" ? "AGENTS.md" : rel;
-}
-
-function runAgents() {
-  const status = agentsStatus(targetDir);
-  if (flag("install")) {
-    const block = agentsBlock();
-    let next;
-    if (status.state === "missing" && !existsSync(status.file))
-      next = `# Agent instructions\n\n${block}\n`;
-    else if (status.state === "missing")
-      next = `${readFileSync(status.file, "utf8").trimEnd()}\n\n${block}\n`;
-    else next = status.text.replace(blockRe, () => block);
-    writeFileSync(status.file, next);
-    console.log(
-      `${displayPath(status.file)}: ${status.state === "current" ? "already current" : "gui block written"} (gui-check ${kitVersion})`,
-    );
-    return;
+function findAgentFiles(dir, base = dir, out = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (AGENT_SKIP.has(entry.name)) continue;
+    const path = join(dir, entry.name);
+    const rel = relative(base, path).split(sep).join("/");
+    if (entry.isDirectory()) {
+      if (rel === ".cursor/rules") {
+        out.push(rel);
+        continue;
+      }
+      findAgentFiles(path, base, out);
+    } else if (BANNED_AGENT_FILES.has(entry.name)) out.push(rel);
   }
-  console.log(
-    `AGENTS.md gui block: ${status.state} (template from gui-check ${kitVersion})`,
-  );
-  if (status.state !== "current")
-    console.log("  install it with: bunx gui-check agents --install");
-  if (flag("ratchet") && status.state !== "current") process.exit(1);
+  return out;
 }
 
 // ---------------------------------------------------------------- fleet
@@ -236,7 +205,7 @@ const RULES = {
   E15: "list rows with more than two lines",
   E16: "warning alerts that name no fix (advisory)",
   E17: "hand-built bulk selection instead of DecisionQueue",
-  A1: "agent instructions missing or outdated",
+  A1: "agent instruction files are banned; enforce the rule in lint/types/tests instead",
 };
 
 // oxlint-disable-next-line eslint/complexity, eslint/max-lines-per-function -- the report printer is one linear sequence of output sections
@@ -335,13 +304,12 @@ async function runReport() {
   }
   if (on("E6")) await ruleVersionPin(ignore);
   if (on("A1") && !selfMode) {
-    const status = agentsStatus(targetDir);
-    if (status.state !== "current")
+    for (const file of findAgentFiles(targetDir))
       hit(
         "A1",
-        `AGENTS.md gui block ${status.state}`,
-        "AGENTS.md",
-        status.state,
+        "agent instruction files are banned; enforce the rule in lint/types/tests instead",
+        file,
+        "banned",
       );
   } else results.delete("A1");
 
@@ -440,6 +408,5 @@ async function runReport() {
   }
 }
 
-if (command === "agents") runAgents();
-else if (command === "fleet") await runFleet();
+if (command === "fleet") await runFleet();
 else await runReport();

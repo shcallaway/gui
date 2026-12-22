@@ -10,8 +10,6 @@ export const kitVersion = readJson(join(pkgRoot, "package.json")).version;
 
 export const BASELINE_FILE = ".gui-check-baseline.json";
 export const CONFIG_FILE = ".gui-check.json";
-export const MARK_START = "<!-- gui:agents:start";
-export const MARK_END = "<!-- gui:agents:end -->";
 
 export const SKIP_DIRS = new Set([
   ".git",
@@ -52,7 +50,7 @@ export const isGenerated = (/** @type {string} */ name) =>
 
 // ---------------------------------------------------------------- args
 const argv = process.argv.slice(2);
-export const command = ["agents", "fleet"].includes(argv[0])
+export const command = argv[0] === "fleet"
   ? argv.shift()
   : "report";
 export const flag = (name) => argv.includes(`--${name}`);
