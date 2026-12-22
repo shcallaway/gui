@@ -21,21 +21,6 @@ newer release. Commit the updated `package.json` and lockfile so teammates
 and CI install the same tarball. To verify which version is installed, run
 `npm ls @shcallaway/gui`.
 
-### From GitHub Packages
-
-The package is `@shcallaway/gui` on GitHub Packages, not the public npm registry.
-If you have package access, create a project `.npmrc`:
-
-```ini
-@shcallaway:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GH_PACKAGES_TOKEN}
-```
-
-Set `GH_PACKAGES_TOKEN` in your environment to a GitHub classic personal access
-token with `read:packages`, then run `npm install @shcallaway/gui` (or
-`bun add @shcallaway/gui`). Never commit the token. In GitHub Actions, a repository
-with package access can use `GITHUB_TOKEN` with `packages: read`.
-
 ## Use
 
 `react`, `react-dom`, and `tailwindcss` (v4) are peer dependencies.

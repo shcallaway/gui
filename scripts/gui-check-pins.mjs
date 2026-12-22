@@ -18,37 +18,29 @@ export const parseVersion = (range) => {
     : null;
 };
 
-function registryToken() {
-  for (const key of [
-    "GH_PACKAGES_TOKEN",
-    "NODE_AUTH_TOKEN",
-    "GITHUB_TOKEN",
-    "GH_TOKEN",
-  ]) {
+function githubToken() {
+  for (const key of ["GITHUB_TOKEN", "GH_TOKEN"]) {
     if (process.env[key]) return process.env[key];
   }
-  try {
-    return execFileSync("gh", ["auth", "token"], {
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    }).trim();
-  } catch {
-    return null;
-  }
+  return null;
 }
 
+// The newest GitHub Release (prereleases included) of shcallaway/gui. The repo is
+// public, so no token is required; one is sent only to lift the rate limit.
 export async function latestPublished() {
-  const token = registryToken();
-  if (!token) return null;
+  const token = githubToken();
   try {
-    const res = await fetch("https://npm.pkg.github.com/@shcallaway%2fgui", {
-      headers: {
-        authorization: `Bearer ${token}`,
-        accept: "application/vnd.npm.install-v1+json",
+    const res = await fetch(
+      "https://api.github.com/repos/shcallaway/gui/releases?per_page=1",
+      {
+        headers: {
+          accept: "application/vnd.github+json",
+          ...(token ? { authorization: `Bearer ${token}` } : {}),
+        },
       },
-    });
+    );
     if (!res.ok) return null;
-    return parseVersion((await res.json())["dist-tags"]?.latest);
+    return parseVersion((await res.json())[0]?.tag_name);
   } catch {
     return null;
   }
@@ -120,12 +112,12 @@ export async function ruleVersionPin(ignore) {
   const latest = await latestPublished();
   if (!latest) {
     r.notes.push(
-      "latest published version unknown (set GH_PACKAGES_TOKEN or run gh auth login); E6 not counted",
+      "latest released version unknown (GitHub Releases not reachable); E6 not counted",
     );
     r.unknown = true;
     return;
   }
-  r.notes.push(`latest published: ${latest.text}`);
+  r.notes.push(`latest released: ${latest.text}`);
   for (const { file, range, pin } of pins) {
     const rel = relative(targetDir, file);
     if (!pin) continue;

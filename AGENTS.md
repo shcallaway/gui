@@ -1,6 +1,6 @@
 # AGENTS.md: shcallaway/gui
 
-`@shcallaway/gui` is a shared React design system built with Tailwind v4 and Radix. Its [Storybook](https://gui.sherwoodcallaway.com) documents the public API. Keep existing consumers working: do not rename package exports or change the package registry.
+`@shcallaway/gui` is a shared React design system built with Tailwind v4 and Radix. Its [Storybook](https://gui.sherwoodcallaway.com) documents the public API. Keep existing consumers working: do not rename package exports.
 
 ## Layout (read `src/introduction.mdx` first; it is the rule per folder)
 - `src/{primitives,components,compositions,layouts}`: one file per export, imports only go down (lib < primitives < components < compositions < layouts). `src/index.ts` is the only barrel.
@@ -27,6 +27,6 @@
 - Every UI PR: screenshots at 390 + 1440, dark + light, in the description.
 
 ## Releasing
-- `bun run changeset` (patch/minor/major) in the same PR; merging to `main` opens the "Release: version packages" PR; merging that publishes. Confirm with `gh api /users/shcallaway/packages/npm/gui/versions -q '.[0].name'`.
+- Tags, not changesets (the one release method, see the lint README, Releasing): bump `version` in `package.json` and add a `## <version>` section to `CHANGELOG.md` in the PR; after merge, tag `v<version>` and push the tag. `release.yml` attaches `shcallaway-gui-<version>.tgz` to the GitHub Release; consumers pin that URL. Confirm with `gh release view v<version> -R shcallaway/gui --json assets`.
 - Consumers' agent rules come from `docs/consumer-agents.md` (shipped as `dist/consumer-agents.md`). Edit that file, never a consumer's copy; consumers refresh with `bunx gui-check agents --install`.
 - From 1.0.0 a caret range floats minors, so a minor must stay visually and API compatible.

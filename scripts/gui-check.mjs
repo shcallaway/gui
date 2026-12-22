@@ -134,7 +134,7 @@ async function runFleet() {
   const latest = await latestPublished();
   if (!latest) {
     console.error(
-      "latest published version unknown: set GH_PACKAGES_TOKEN or run gh auth login",
+      "latest released version unknown: GitHub Releases not reachable",
     );
     process.exit(2);
   }
