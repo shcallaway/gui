@@ -1,5 +1,14 @@
 # @shcallaway/gui
 
+## 4.0.0-next.17
+
+Round 6 (phone fixes). Exports and props: 0 removed, 0 added; four per-part spacing and surface choices removed.
+
+- `PageHeader` actions (the primary action and the page "…" menu) always sit on the title row, right-aligned, on a phone too; there is no stacked placement.
+- `Field` has one checkbox layout (box aligned to the first line of the label, hint under it). Apps stop pairing a bare `Checkbox` with a `Label`.
+- `Dialog` lays out its header, body and footer with one gap; `DialogHeader` and `DialogFooter` carry no margins, so a body can no longer touch the footer.
+- `Sheet` and `Dialog` share one surface, `bg-background` (shadcn).
+
 ## 4.0.0-next.16
 
 Backslide audit and revert (next.9 to next.16). Removed this round: `StatusValue` and the per-app status label, `DialogContent`/`Dialog` `size`, `dialogContentVariants`, `SidebarMenuBadge` `tone`, `Field` `optional`, `ResourceListItem` `badge`, `Page` `menuLabel`. Added: none.
