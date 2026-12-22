@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { StatusBadge } from "../components/status-badge";
 import { StatusLine } from "../components/status-line";
 import { DecisionQueue, type QueueItem } from "../compositions/decision-queue";
 import { EmptyState } from "../compositions/empty-state";
 import { Badge } from "../primitives/badge";
-import { StatusBadge } from "../components/status-badge";
 import { phone390 } from "./_helpers";
 
 const decisions = [
@@ -28,7 +28,11 @@ const meta = {
     label: "Waiting for you",
     decisions,
     items: sampleItems(),
-    status: <StatusLine status="off">Manual: every gated call waits for you</StatusLine>,
+    status: (
+      <StatusLine status="off">
+        Manual: every gated call waits for you
+      </StatusLine>
+    ),
     onDecide: async (decision, ids) => {
       await wait(400);
       return `${ids.length} ${decision === "approve" ? "approved" : "denied"}`;
@@ -43,9 +47,7 @@ function sampleItems(): QueueItem[] {
     {
       id: "r1",
       title: "send_message",
-      badges: (
-        <StatusBadge status="pending" />
-      ),
+      badges: <StatusBadge status="pending" />,
       meta: "Mail · assistant · expires in 9 min",
       href: "#r1",
     },

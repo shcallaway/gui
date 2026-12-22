@@ -9,6 +9,7 @@ import {
 
 import { Field } from "../components/field";
 import type { ResourceListItem } from "../components/resource-list";
+import { StatusBadge } from "../components/status-badge";
 import {
   Table,
   TableBody,
@@ -24,7 +25,6 @@ import { FormPage } from "../layouts/form-page";
 import { ListPage } from "../layouts/list-page";
 import { ReportPage } from "../layouts/report-page";
 import { SettingsPage } from "../layouts/settings-page";
-import { StatusBadge } from "../components/status-badge";
 import { Button } from "../primitives/button";
 import { Card, CardBody } from "../primitives/card";
 import { Input } from "../primitives/input";

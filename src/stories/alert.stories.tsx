@@ -68,9 +68,7 @@ export const WithActions: Story = {
       <AlertDescription>Reload to get the latest version.</AlertDescription>
       <AlertActions>
         <Button>Reload</Button>
-        <Button variant="outline">
-          Later
-        </Button>
+        <Button variant="outline">Later</Button>
       </AlertActions>
     </Alert>
   ),

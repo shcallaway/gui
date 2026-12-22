@@ -55,7 +55,12 @@ function PageBody({
         {hasNode(error) ? <AlertDescription>{error}</AlertDescription> : null}
         {onRetry ? (
           <AlertActions>
-            <BaseButton type="button" size="sm" variant="outline" onClick={onRetry}>
+            <BaseButton
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={onRetry}
+            >
               Try again
             </BaseButton>
           </AlertActions>

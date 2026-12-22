@@ -51,8 +51,8 @@ interface ResourceListItem {
 interface ResourceListProps {
   items: ResourceListItem[];
   /** Component that renders links (e.g. React Router's `Link`); defaults to `<a>`. */
-  linkAs?: React.ElementType;
-  "aria-label"?: string;
+  linkAs?: React.ElementType | undefined;
+  "aria-label"?: string | undefined;
 }
 
 const timestampFormat = new Intl.DateTimeFormat("en-US", {
@@ -65,7 +65,8 @@ function formatTimestamp(value: Date | string | number): {
   text: string;
 } {
   const date = value instanceof Date ? value : new Date(value);
-  if (Number.isNaN(date.getTime())) return { iso: undefined, text: String(value) };
+  if (Number.isNaN(date.getTime()))
+    return { iso: undefined, text: String(value) };
   return { iso: date.toISOString(), text: timestampFormat.format(date) };
 }
 
@@ -116,7 +117,13 @@ function RowAction({
   );
 }
 
-function RowMenu({ title, items }: { title: string; items: ResourceMenuItem[] }) {
+function RowMenu({
+  title,
+  items,
+}: {
+  title: string;
+  items: ResourceMenuItem[];
+}) {
   const [pending, setPending] = React.useState<ResourceMenuItem | null>(null);
   return (
     <>
@@ -153,7 +160,9 @@ function RowMenu({ title, items }: { title: string; items: ResourceMenuItem[] })
         }}
         title={pending?.confirm?.title ?? ""}
         description={pending?.confirm?.description}
-        confirmLabel={pending?.confirm?.confirmLabel ?? pending?.label ?? "Confirm"}
+        confirmLabel={
+          pending?.confirm?.confirmLabel ?? pending?.label ?? "Confirm"
+        }
         destructive
         onConfirm={() => {
           pending?.onSelect();

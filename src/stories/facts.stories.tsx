@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Facts } from "../components/facts";
-import { Alert, AlertDescription } from "../primitives/alert";
 import { StatusBadge } from "../components/status-badge";
+import { Alert, AlertDescription } from "../primitives/alert";
 import { phone390 } from "./_helpers";
 
 const meta = {

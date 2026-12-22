@@ -7,7 +7,9 @@ import {
   DocsPage,
   ProseCallout,
   ProseStep,
-  ProseSteps, StatusBadge } from "../index";
+  ProseSteps,
+  StatusBadge,
+} from "../index";
 import { phone390 } from "./_helpers";
 
 /**

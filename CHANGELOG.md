@@ -1,5 +1,16 @@
 # @shcallaway/gui
 
+## 4.0.0-next.9
+
+Fewer choices, so apps cannot drift apart (his rule: consistency comes from a smaller gui).
+
+- Added `ResourceList` (data in, layout out: title, description, status, timestamp, one primary action, overflow menu whose destructive items confirm; Polaris ResourceList, Primer) and `StatusBadge` with the fixed `Status` set `ok | attention | failing | off | pending` (Atlassian Lozenge, Primer StateLabel); `StatusDot` and `StatusLine` take the same set.
+- `ListPage` takes data (`items`, `search`, `filters`, `tabs`, `count`, `empty`, `pagination`) and no children. Page templates take `action` (one primary action) instead of `actions`, and no `className` or `style`.
+- `Button` has two public styles, `default` and `outline`, and no `size`, `wrap` or `className`; `Badge` is stock shadcn (`default`, `secondary`, `outline`).
+- `AppShell` requires `user` with `name` and `email`; the avatar falls back to initials. `Field` puts the label in a fixed column from `md` up and it never wraps; `FormPage` and `SettingsPage` share one width.
+- Removed exports: `DataList`, `DataListItem`, `ListRow`, `ListRowActions`, `ListRowContent`, `ListRowDescription`, `ListRowMeta`, `ListRowTitle`, `ListRowTrailing`, `listRowVariants`, `FilterBar`, `PageHeader`, `buttonVariants`, `badgeVariants`, `statusDotVariants`, and the Button `ghost`, `secondary`, `link`, `destructive` variants (destructive remains inside `ConfirmDialog`), the Badge `tone`, `dot`, `size` and status variants.
+- `gui-check` E18 fails `className` or `style` on a gui component; E15 (ListRow density) is removed; E13 watches `action`.
+
 ## 4.0.0-next.8
 
 - Agent instruction files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.cursorrules`, `.cursor/rules`, `copilot-instructions.md`) are banned. `gui-check` rule A1 now fails when one exists in the target repo. Removed `gui-check agents` (`--install`) and the `consumer-agents.md` template and package export.

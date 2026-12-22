@@ -7,8 +7,8 @@ import {
   ListRowContent,
   ListRowTitle,
 } from "../components/list-row";
-import { DetailPage } from "../layouts/detail-page";
 import { StatusBadge } from "../components/status-badge";
+import { DetailPage } from "../layouts/detail-page";
 import { Button } from "../primitives/button";
 import { Card, CardBody } from "../primitives/card";
 import { phone390, noop } from "./_helpers";

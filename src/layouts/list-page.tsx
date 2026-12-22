@@ -111,18 +111,14 @@ const ListPage = React.forwardRef<HTMLDivElement, ListPageProps>(
       );
     } else {
       body = (
-        <ResourceList
-          items={items}
-          {...(linkAs ? { linkAs } : {})}
-          {...(ariaLabel ? { "aria-label": ariaLabel } : {})}
-        />
+        <ResourceList items={items} linkAs={linkAs} aria-label={ariaLabel} />
       );
     }
     const showControls = status !== "empty";
     return (
       <Page ref={ref} status={pageStatus} {...props}>
         <div data-slot="list" className="flex min-w-0 flex-col gap-4">
-          {tabs && showControls ? (
+          {tabs !== undefined && showControls ? (
             <Tabs value={tabs.value} onValueChange={tabs.onValueChange}>
               <TabsList>
                 {tabs.items.map((tab) => (
@@ -133,22 +129,22 @@ const ListPage = React.forwardRef<HTMLDivElement, ListPageProps>(
               </TabsList>
             </Tabs>
           ) : null}
-          {(search ?? filters) && showControls ? (
+          {(search !== undefined || filters !== undefined) && showControls ? (
             <FilterBar
-              {...(search
+              {...(search !== undefined
                 ? {
                     search: {
                       value: search.value,
                       onChange: (event) => {
                         search.onChange(event.target.value);
                       },
-                      ...(search.placeholder
+                      ...(search.placeholder !== undefined
                         ? { placeholder: search.placeholder }
                         : {}),
                     },
                   }
                 : {})}
-              {...(count ? { trailing: count } : {})}
+              {...(count !== undefined ? { trailing: count } : {})}
             >
               {filters?.map((filter) => (
                 <Select

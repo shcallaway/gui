@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { CodeBlock } from "../components/code-block";
+import { StatusBadge } from "../components/status-badge";
 import { ProseCallout } from "../compositions/prose";
 import { DocsPage } from "../layouts/docs-page";
 import { Alert, AlertDescription } from "../primitives/alert";
-import { StatusBadge } from "../components/status-badge";
 import { Button } from "../primitives/button";
 import { phone390 } from "./_helpers";
 
