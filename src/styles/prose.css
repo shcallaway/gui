@@ -260,7 +260,10 @@ ol.gui-steps {
   margin-bottom: 0;
 }
 /* A copyable value followed by a code block: two siblings that are not prose, so no prose margin separates them. */
-.gui-steps > li > :is([data-slot="copy-field"], [data-slot="code-block"]) + :is([data-slot="copy-field"], [data-slot="code-block"]) {
+.gui-steps
+  > li
+  > :is([data-slot="copy-field"], [data-slot="code-block"])
+  + :is([data-slot="copy-field"], [data-slot="code-block"]) {
   margin-top: 0.75rem;
 }
 
@@ -337,7 +340,8 @@ ol.gui-steps {
   border-radius: calc(var(--radius) - 5px);
   background: var(--muted);
 }
-.gui-prose[data-variant="reading"] pre:not(.gui-code pre, [data-slot="code-block"] pre) {
+.gui-prose[data-variant="reading"]
+  pre:not(.gui-code pre, [data-slot="code-block"] pre) {
   padding: 0.875rem 1.125rem;
   border: 0;
   border-radius: calc(var(--radius) + 2px);

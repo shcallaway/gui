@@ -11,16 +11,16 @@ import * as Landing from "./introduction.stories";
 GUI organizes its React modules by scope, from small controls to complete page
 layouts. Each layer builds on the ones below it.
 
-| Folder | What belongs here |
-|---|---|
-| `lib/` | Non-UI helpers such as class merging, theme synchronization and clipboard access. |
-| `primitives/` | Basic controls and visual elements such as Button, Badge and Dialog. They own their appearance and interaction states, not their position on a page. |
-| `components/` | Reusable UI for a specific task, such as copying a value, validating a field or showing tabular data. |
-| `compositions/` | Sections such as EmptyState or SettingsSection that combine several pieces of UI. The page supplies the data. |
-| `layouts/` | Application frames, page templates and their supporting parts. Layouts place sections, headers and navigation. |
-| `foundations/` | Storybook documentation for colour, typography, shape and icons. |
-| `styles/` | Theme tokens, base styles and font imports. `theme.css` and `fonts.css` have public package subpaths. |
-| `stories/` | Component examples grouped by layer, plus copyable page examples in `Examples/`. |
+| Folder          | What belongs here                                                                                                                                    |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lib/`          | Non-UI helpers such as class merging, theme synchronization and clipboard access.                                                                    |
+| `primitives/`   | Basic controls and visual elements such as Button, Badge and Dialog. They own their appearance and interaction states, not their position on a page. |
+| `components/`   | Reusable UI for a specific task, such as copying a value, validating a field or showing tabular data.                                                |
+| `compositions/` | Sections such as EmptyState or SettingsSection that combine several pieces of UI. The page supplies the data.                                        |
+| `layouts/`      | Application frames, page templates and their supporting parts. Layouts place sections, headers and navigation.                                       |
+| `foundations/`  | Storybook documentation for colour, typography, shape and icons.                                                                                     |
+| `styles/`       | Theme tokens, base styles and font imports. `theme.css` and `fonts.css` have public package subpaths.                                                |
+| `stories/`      | Component examples grouped by layer, plus copyable page examples in `Examples/`.                                                                     |
 
 `index.ts` defines the React API. The `/icons`, `/html` and `/tokens` subpaths
 expose icons, framework-free page renderers and theme values separately. The
@@ -31,16 +31,16 @@ HTML stylesheet and token data are generated from the source stylesheets with
 
 Overlapping components were merged in 1.0 and the old names were removed in 2.0.0. If an app still has one, `bunx gui-codemod` rewrites the one-to-one cases and lists the rest.
 
-| Use | Instead of (removed) | How |
-|---|---|---|
-| Page templates (`title`, `description`, `action`) | `PageHeader`, `PageHeading` | The header is the template's; apps pass data. |
-| `SectionHeader` (`title`) | `SectionTitle` | One sans heading; there is no mono variant. |
-| `Dialog` with `title`, `description`, `footer` | `Modal` | Without `title`, `Dialog` is still the Radix root. `ConfirmDialog` is a recipe on it. |
-| `Toast` with `variant="pill"` | `StatusToast` | Same markup, live region included. |
-| `AppShell` with `brand`, `nav`, `user`, `breadcrumb` | `AppFrame`, `AppHeader`, a per-app Shell | One sidebar shell; no frame widths. |
-| `Page` and its templates | `AppPage`, `MarketingPage`, `Page archetype` | One fixed-width page. |
-| `StatusBadge status` (`ok`, `attention`, `failing`, `off`, `pending`) | `Badge tone`, `StatusDot tone` | One fixed status set for resources; `tone` remains on Alert and Toast. |
-| `ResourceList` through `ListPage` | `DataList`, `ListRow*`, `FilterBar`, page-level `Table` | One list for every page of things. |
+| Use                                                                   | Instead of (removed)                                    | How                                                                                   |
+| --------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Page templates (`title`, `description`, `action`)                     | `PageHeader`, `PageHeading`                             | The header is the template's; apps pass data.                                         |
+| `SectionHeader` (`title`)                                             | `SectionTitle`                                          | One sans heading; there is no mono variant.                                           |
+| `Dialog` with `title`, `description`, `footer`                        | `Modal`                                                 | Without `title`, `Dialog` is still the Radix root. `ConfirmDialog` is a recipe on it. |
+| `Toast` with `variant="pill"`                                         | `StatusToast`                                           | Same markup, live region included.                                                    |
+| `AppShell` with `brand`, `nav`, `user`, `breadcrumb`                  | `AppFrame`, `AppHeader`, a per-app Shell                | One sidebar shell; no frame widths.                                                   |
+| `Page` and its templates                                              | `AppPage`, `MarketingPage`, `Page archetype`            | One fixed-width page.                                                                 |
+| `StatusBadge status` (`ok`, `attention`, `failing`, `off`, `pending`) | `Badge tone`, `StatusDot tone`                          | One fixed status set for resources; `tone` remains on Alert and Toast.                |
+| `ResourceList` through `ListPage`                                     | `DataList`, `ListRow*`, `FilterBar`, page-level `Table` | One list for every page of things.                                                    |
 
 Deleted in 2.0.0 because no app used them: `CommandPalette`, `CommandMenu`, `Popover`, `Switch`, `RadioGroup`. `Skeleton` returned in 4.0 as the stock shadcn one. Add one back only when an app needs it, with a story, in the layer that matches its job.
 
@@ -48,18 +48,18 @@ Deleted in 2.0.0 because no app used them: `CommandPalette`, `CommandMenu`, `Pop
 
 Pick the template by the page's job, then compose sections inside it; do not build a shell.
 
-| Page is | Template | Parts it composes |
-|---|---|---|
-| a public site or blog | `SiteShell`, `SiteHeader`, `SiteFooter`, `SitePage` | plain header, one column, footer |
-| a signed-in page, any kind | inside `AppShell` | sidebar, breadcrumb, account menu |
-| settings | `SettingsPage` | stacked `SettingsSection`s |
-| a create or edit screen | `FormPage` | `Field`s, one primary action |
-| a list of entities (files, links, releases) | `ListPage` | `ResourceList`, tabs, search and filters, `Pagination`, empty / no-results / loading / error states |
-| a dashboard or report | `ReportPage` | window line, `StatStrip`, ranked tables and paged lists |
-| one entity | `DetailPage` | header, body, `Facts` column, related section |
-| prose (docs, setup) | `DocsPage` | `Prose`, `ProseSteps`, `CopyField` |
-| sign-in, status | `AuthScreen`, the `/html` status page | |
-| nothing yet | `EmptyState` | title, one line, the section's button |
+| Page is                                     | Template                                            | Parts it composes                                                                                   |
+| ------------------------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| a public site or blog                       | `SiteShell`, `SiteHeader`, `SiteFooter`, `SitePage` | plain header, one column, footer                                                                    |
+| a signed-in page, any kind                  | inside `AppShell`                                   | sidebar, breadcrumb, account menu                                                                   |
+| settings                                    | `SettingsPage`                                      | stacked `SettingsSection`s                                                                          |
+| a create or edit screen                     | `FormPage`                                          | `Field`s, one primary action                                                                        |
+| a list of entities (files, links, releases) | `ListPage`                                          | `ResourceList`, tabs, search and filters, `Pagination`, empty / no-results / loading / error states |
+| a dashboard or report                       | `ReportPage`                                        | window line, `StatStrip`, ranked tables and paged lists                                             |
+| one entity                                  | `DetailPage`                                        | header, body, `Facts` column, related section                                                       |
+| prose (docs, setup)                         | `DocsPage`                                          | `Prose`, `ProseSteps`, `CopyField`                                                                  |
+| sign-in, status                             | `AuthScreen`, the `/html` status page               |                                                                                                     |
+| nothing yet                                 | `EmptyState`                                        | title, one line, the section's button                                                               |
 
 The **Examples** stories are copyable page examples, in the spirit of shadcn/ui Blocks and Primer patterns. They are examples, not a standard or a test: sample screens (home, files, a release catalog, a usage report, an MCP setup guide) built only from the public API, at 390 and 1440, light and dark. An agent writing a new page can start from the nearest one and change it freely.
 
@@ -106,16 +106,16 @@ account, or add a repository list to `.gui-check.json` (or a file passed to
 { "fleet": { "repositories": ["example-org/web", "example-org/docs"] } }
 ```
 
-| Rule | Counts | Where |
-|---|---|---|
-| E1 literals | hex/rgb/oklch, Tailwind palette and `white`/`black` classes, `text-[Npx]`, other arbitrary lengths, `duration-[..]` | everywhere; gui skips `styles/` and `foundations/` |
-| E2 duplicates | imports of `@deprecated` gui exports (read from the installed `index.d.ts`; none exist in 2.0, the rule is for the next deprecation), local components named like a gui export or ending in one (`StatusBadge`), vendored gui renderers or "copied from gui" headers, deep imports into the package | consumers |
-| E3 theme | `dark:` utilities, app CSS redeclaring a gui token or `color-scheme` | everywhere (token check: consumers) |
-| E4 surface | exports without a story, stories outside the layer order | gui |
-| E5 legibility | text below 11px | everywhere |
-| E6 pin | `@shcallaway/gui` pins that are a major, or on 0.x more than one minor, behind the latest published version (never gates `--ratchet`; it moves when gui publishes) | consumers |
-| E7 archetype | route files (`routes/`, `pages/`, `screens/`, `views/`, `app/**/page.tsx`) that render no page template;  | consumers |
-| A1 agents | agent instruction files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.cursorrules`, `.cursor/rules`, `copilot-instructions.md`); banned | consumers |
+| Rule          | Counts                                                                                                                                                                                                                                                                                              | Where                                              |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| E1 literals   | hex/rgb/oklch, Tailwind palette and `white`/`black` classes, `text-[Npx]`, other arbitrary lengths, `duration-[..]`                                                                                                                                                                                 | everywhere; gui skips `styles/` and `foundations/` |
+| E2 duplicates | imports of `@deprecated` gui exports (read from the installed `index.d.ts`; none exist in 2.0, the rule is for the next deprecation), local components named like a gui export or ending in one (`StatusBadge`), vendored gui renderers or "copied from gui" headers, deep imports into the package | consumers                                          |
+| E3 theme      | `dark:` utilities, app CSS redeclaring a gui token or `color-scheme`                                                                                                                                                                                                                                | everywhere (token check: consumers)                |
+| E4 surface    | exports without a story, stories outside the layer order                                                                                                                                                                                                                                            | gui                                                |
+| E5 legibility | text below 11px                                                                                                                                                                                                                                                                                     | everywhere                                         |
+| E6 pin        | `@shcallaway/gui` pins that are a major, or on 0.x more than one minor, behind the latest published version (never gates `--ratchet`; it moves when gui publishes)                                                                                                                                  | consumers                                          |
+| E7 archetype  | route files (`routes/`, `pages/`, `screens/`, `views/`, `app/**/page.tsx`) that render no page template;                                                                                                                                                                                            | consumers                                          |
+| A1 agents     | agent instruction files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.cursorrules`, `.cursor/rules`, `copilot-instructions.md`); banned                                                                                                                                                                 | consumers                                          |
 
 `.gui-check.json` can list `{ "ignore": ["path/prefix"] }` for a documented exception (for example, generated code); say why in the PR. A consumer starts with `bunx gui-check --write-baseline`, commits the file and runs `bunx gui-check --ratchet` in CI: counts may only fall. After removing violations run `--write-baseline` again and commit it so the gain is locked in.
 
@@ -139,7 +139,7 @@ Consumer ratchet rules: **E9** flags document overflow and scrollbar-gutter over
 
 ### The shell owns the frame
 
-`AppShell` is shadcn's sidebar layout and the only app frame; `Page` has one fixed width (`max-w-5xl`) and the templates have no width props. Components own their measure: `Prose`, descriptions and `Field` cap at reading/form width, while lists, tables, code, `Facts` and grids fill the page. **E11** flags `mx-auto` plus `max-w-*` on page roots; **E12** flags `layout`, `size` or `width` props on templates.
+`AppShell` is shadcn's sidebar layout and the only app frame; `Page` has one fixed width (`max-w-4xl`, the same for every template) and the templates have no width props. Components own their measure: `Prose`, descriptions and `Field` cap at reading/form width, while lists, tables, code and `Facts` fill the page. **E11** flags `mx-auto` plus `max-w-*` on page roots; **E12** flags `layout`, `size` or `width` props on templates.
 
 On a page with things waiting for the user, those come first; logs/history are capped and link out to a full view.
 
@@ -147,15 +147,15 @@ On a page with things waiting for the user, those come first; logs/history are c
 
 Each slot and tone has one meaning, and gui-check enforces the mechanical part:
 
-| Contract | Component | Check |
-|---|---|---|
-| A page's `action` is its one primary button; its state goes in `meta` | `Page` via the templates, `SectionHeader` | E13 |
-| A persistent state (a mode, a connection) is one line with its own action, not an alert | `StatusLine` | E16 (advisory) |
-| An `Alert` warning names the fix | `Alert` + `AlertActions` | E16 (advisory) |
-| Validation belongs to its field; action results sit under the control; a cancelled prompt shows nothing | `Field error`, `ActionMessage`, `useAction`, `isUserCancel` | E14 |
-| Apps do not style gui: no `className` or `style` on a gui component | every gui part | E18 |
-| A yes/no queue has per-item decisions, bulk only from two items, a thumb-zone bar on phones | `DecisionQueue`, `ActionBar` | E17 |
-| Settings are stacked sections, one anatomy | `SettingsSection` | none |
-| Code shows in full; only logs scroll | `CodeBlock scroll` | none |
+| Contract                                                                                                | Component                                                   | Check          |
+| ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | -------------- |
+| A page's `action` is its one primary button; its state goes in `meta`                                   | `Page` via the templates, `SectionHeader`                   | E13            |
+| A persistent state (a mode, a connection) is one line with its own action, not an alert                 | `StatusLine`                                                | E16 (advisory) |
+| An `Alert` warning names the fix                                                                        | `Alert` + `AlertActions`                                    | E16 (advisory) |
+| Validation belongs to its field; action results sit under the control; a cancelled prompt shows nothing | `Field error`, `ActionMessage`, `useAction`, `isUserCancel` | E14            |
+| Apps do not style gui: no `className` or `style` on a gui component                                     | every gui part                                              | E18            |
+| A yes/no queue has per-item decisions, bulk only from two items, a thumb-zone bar on phones             | `DecisionQueue`, `ActionBar`                                | E17            |
+| Settings are stacked sections, one anatomy                                                              | `SettingsSection`                                           | none           |
+| Code shows in full; only logs scroll                                                                    | `CodeBlock scroll`                                          | none           |
 
 E16 is advisory (reported, never failing `--ratchet`): its fleet measurement found warnings whose fix lives outside the app (reply START by SMS, browser settings), which the text names correctly. When the rules were added, E12-E14 matched only real violations across the 30 consumers, and E17 was narrowed to files that decide (Approve, Deny, Accept, Reject) after it matched a multi-select picker.

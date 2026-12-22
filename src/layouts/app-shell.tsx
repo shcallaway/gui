@@ -3,7 +3,7 @@ import type * as React from "react";
 
 import { hasText } from "../lib/has-text";
 import { positional } from "../lib/positional";
-import { hasNode, isPresent } from "../lib/present";
+import { hasNode } from "../lib/present";
 import { Avatar } from "../primitives/avatar";
 import {
   BreadcrumbCurrent,
@@ -50,8 +50,12 @@ interface AppNavItem {
   /** Plain destination, handed to `linkAs` (or `<a>`) as `href`. */
   href?: string;
   icon?: React.ReactNode;
-  /** A count shown at the end of the row. */
-  badge?: React.ReactNode;
+  /**
+   * How many things behind this item need the person's attention (pending
+   * approvals, failing servers). The only thing the sidebar count means; a
+   * total of everything is not a count to show here.
+   */
+  attention?: number;
   /** Passed to `linkAs` as `end` (React Router's NavLink exact match). */
   end?: boolean;
   /** Marks this item as the current page. */
@@ -203,8 +207,12 @@ function ShellSidebar({
                         </>,
                       )}
                     </SidebarMenuButton>
-                    {isPresent(item.badge) ? (
-                      <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>
+                    {item.attention !== undefined && item.attention > 0 ? (
+                      <SidebarMenuBadge
+                        aria-label={`${item.attention} need attention`}
+                      >
+                        {item.attention}
+                      </SidebarMenuBadge>
                     ) : null}
                   </SidebarMenuItem>
                 ))}

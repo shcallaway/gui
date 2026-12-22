@@ -54,7 +54,7 @@ const nav = (active: string) => [
         to: "/",
         label: "Approvals",
         icon: <Inbox />,
-        badge: 3,
+        attention: 3,
         active: active === "/",
       },
       {

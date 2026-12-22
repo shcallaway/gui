@@ -107,7 +107,7 @@ const DialogFooter = ({ className, ...props }: React.ComponentProps<"div">) => (
   <div
     data-slot="dialog-footer"
     className={cn(
-      "sticky -bottom-4 z-10 -mx-4 mt-5 flex flex-col-reverse gap-2 bg-popover px-4 pb-4 pt-3 sm:-bottom-5 sm:-mx-5 sm:flex-row sm:items-center sm:justify-end sm:px-5 sm:pb-5",
+      "mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end",
       className,
     )}
     {...props}

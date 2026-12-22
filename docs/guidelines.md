@@ -39,13 +39,14 @@ The one published usage guide for `@shcallaway/gui`, in the form Vercel, Primer 
 - Don't: nest a `Card` inside a `Card`, or give a non-interactive card a hover state.
 
 ### StatusBadge, StatusDot, StatusLine, Badge, Alert, Toast
-- Do: show a resource's status with `StatusBadge status="ok|attention|failing|off|pending"`. Each key has one colour and one label ("Healthy", "Needs attention", "Failing", "Off", "Pending"), as in Atlassian's Lozenge and Primer's StateLabel. `StatusDot` and `StatusLine` take the same keys.
+- Do: show a resource's status with `StatusBadge status="ok|attention|failing|off|pending"`. Each key has one colour and one label ("OK", "Needs attention", "Failing", "Off", "Pending"), as in Atlassian's Lozenge and Primer's StateLabel. Map your own states onto the five (a request that is done is `ok`, denied or expired is `off`, running is `pending`); the specific word ("Done", "Denied") goes in the record's Facts or meta line, never in a second badge. `StatusDot` and `StatusLine` take the same keys.
 - Do: use `Badge` only for a short neutral label (a count, a kind, a version); it has no status colours. `Alert` and `Toast` keep `tone` for messages.
-- Don't: invent a status word ("connected" vs "healthy"), pass colours or labels, use colour alone to carry meaning, or use `Alert` for something that is not a message about the page.
+- Don't: put a second free-form `Badge` next to a `StatusBadge` ("No approval needed" is meta text), invent a status word ("connected" vs "healthy"), pass colours or labels, use colour alone to carry meaning, or use `Alert` for something that is not a message about the page.
 
-### Dialog, Sheet, ConfirmDialog
-- Do: a title that names the action; one primary button; `ConfirmDialog` for destructive steps, with the consequence in the body.
-- Don't: open a dialog for something a section can show inline, or stack dialogs.
+### Dialog, DetailSheet, ConfirmDialog
+- Do: a title that names the action; one footer, `FormActions` with Cancel and the primary (never Save alone, never a shaded band); `ConfirmDialog` for destructive steps, with the consequence in the body.
+- Do: a `DetailSheet` shows one thing beside a list: its name (not its description) and `status` in a fixed header with the close button, then a padded body of `Facts`, `Alert` and lists. Errors go in an `Alert`, never a plain box.
+- Don't: open a dialog for something a section can show inline, stack dialogs, or build a side panel from the `Sheet` primitive.
 
 ### DropdownMenu
 - Do: put the less-used actions of a row or header here; mark destructive items with `variant="destructive"` and place them last.
@@ -55,9 +56,11 @@ The one published usage guide for `@shcallaway/gui`, in the form Vercel, Primer 
 - Do: choose one value in a form (a mode, a scope, a network) with `ChoiceGroup`: full-width stacked options with a one-line description each (shadcn RadioGroup cards, Primer RadioGroup). It never overflows a phone. `Tabs` switch between views of the same object; `ToggleGroup` filters a list view.
 - Don't: use tabs or a ToggleGroup to set a form value, for steps in a flow, or for navigation to other routes.
 
-### FormActions
-- Do: end every form, page, sheet or dialog with one `FormActions`: Cancel then the primary, primary last (Primer); stacked full width with the primary on top on a phone. Destructive or rare actions ("Remove policy", "Turn off") go in its `menu` and always confirm.
-- Don't: place Save next to a destructive button, left-align a lone primary, or lay buttons out yourself.
+### FormActions, Field
+- Do: end every form, page, sheet or dialog with one `FormActions`: Cancel then the primary, primary last (Primer); stacked full width with the primary on top on a phone.
+- Do: destructive or rare actions ("Remove policy", "Turn off") go in the page's `menu` (Primer PageHeader: the "…" after the primary action), and always confirm.
+- Do: a `Field` stacks its label above the control everywhere (shadcn's default), so inputs get the full width. Mark optional fields with `optional` and never mark required ones (Polaris, Primer). A checkbox or switch has its label beside it, never truncated.
+- Don't: place Save next to a destructive button, put a lone "…" inside a form, left-align a lone primary, lay buttons out yourself, or write "(optional)" and an asterisk on the same form.
 
 ### Tooltip
 - Do: name an icon-only button; add a shortcut with `shortcut`.
@@ -66,20 +69,23 @@ The one published usage guide for `@shcallaway/gui`, in the form Vercel, Primer 
 ### ResourceList, Table, Pagination
 - Do: every page of things is a `ResourceList` (Polaris ResourceList) through `ListPage`: data in (title, description, status, timestamp, one primary action, overflow menu items), layout out. Page long lists with `Pagination`.
 - Do: use `Table` only inside a `ReportPage` for ranked or numeric data; right-align numbers.
-- Do: a row that opens something is a whole-row link (`href`/`to`) or, for a sheet or dialog on the same page, `onOpen`, with a chevron (Polaris, Atlassian); dates go in `timestamps` as Date or ISO values, and `<Timestamp value>` renders one elsewhere. gui formats every date the same way.
+- Do: a row is either a link (`href`/`to`/`onOpen`, always a chevron) or static (never one); gui decides from the data, so give every row of one list the same kind. A row is the title with its `status` beside it, one truncated `description`, and one meta line (`meta` facts and `timestamps`, joined by "·"). A server's long text or error goes on its `DetailSheet`, not in the row. A whole-row link goes to a page, or for a sheet or dialog on the same page `onOpen` (Polaris, Atlassian); dates go in `timestamps` as Date or ISO values, and `<Timestamp value>` renders one elsewhere. gui formats every date the same way.
 - Don't: build a list from `Table` rows, cards or hand-made rows, format timestamps yourself, pass "Added Nov 7" strings, add a "Details" button, or put a second button in a row (extra actions go in the overflow menu).
 
-### Facts
-- Do: label over value at every width; any date value is a `<Timestamp>`.
-- Don't: build a two-column grid of your own.
+### Facts, MetaLine
+- Do: `Facts` is the one description list (a detail page's properties column, a settings section, a sheet): label small and muted over the value, one column everywhere; any date value is a `<Timestamp>`; an id, hash or client string is a `code` fact, so raw strings never sit in prose.
+- Do: `MetaLine` joins secondary pieces with "·" (list rows, batch items, page meta). Metadata never separates by a gap in one place and a dot in another.
+- Don't: build a grid of key-values of your own, or mix an id into a sentence ("via auto:apw_…").
 
-### Sheet, Dialog
-- Do: a sheet is full width on a phone and 24rem from `sm`; content wraps inside it.
-- Don't: size a sheet or let content scroll sideways.
+### Page widths and slots
+- Do: every page template has the same width (Polaris offers a default and a full width; gui only the default), so a list, a detail page, a settings page and a form page share left and right edges. The description is optional; the spacing is identical without one.
+- Do: a detail page (`DetailPage`) is the one record layout: title, `state` (a StatusBadge), the body as flat sections, and a `Facts` properties column. The page's rare actions are its `menu`.
+- Don't: put a `Card` in a `Card` (an item with its arguments is a flat section: heading, `MetaLine`, `CodeBlock`), or pass a width.
 
 ### Status
-- Do: every state is a `StatusBadge` or `StatusLine` (status plus its one action, e.g. "Everything on · 5:57 left · Turn off", in the page `meta` slot); an error that blocks is `Alert tone="danger"`.
-- Don't: write "Healthy" or "Connected" as plain text, or put the action in a separate button above.
+- Do: every state is a `StatusBadge` or `StatusLine` (status plus its `actions` as links, e.g. "Everything on · 5:57 left · Turn off" or "Notifications are on · Send test · Turn off"), in the page `meta` slot or at the top of a settings section; the same line shows on every tab of a page; an error that blocks is `Alert tone="danger"`.
+- Don't: write "Healthy" or "Connected" as plain text, put the actions in a row of buttons under the line, or show the line on one tab only.
+- Do: the sidebar count (`attention` on a nav item) is the number of things that need the person's attention and nothing else.
 
 ### SectionHeader
 - Do: a "See all" link is the `link` prop.
@@ -128,7 +134,7 @@ shadcn's own pattern is one sidebar block (sidebar-07) with pages inside it; gui
 | `actions={…}` on a page template | `action={…}`: one primary `Button` |
 | `ListPage` with `filters={<FilterBar/>}` and a `Table`, `DataList` or `ListRow*` as children | `ListPage items={…} search={…} filters={[…]} tabs={…}`; rows are `ResourceListItem` data |
 | `Badge tone`, `dot`, `size`, status variants | `StatusBadge status` (or a plain `Badge`) |
-| `StatusDot tone`, `StatusLine tone` and `action` node | `status` key; `action: { label, onClick }` or `{ label, href }` |
+| `StatusDot tone`, `StatusLine tone` and `action` node | `status` key; `actions: [{ label, onClick }]` or `[{ label, href }]` |
 | `Button size`, `variant` ghost, secondary, link or destructive, `buttonVariants` | `default` or `outline`; icon and text-link needs are met by the templates |
 | row Remove/Delete buttons | `menu: [{ label, onSelect, confirm }]` |
 | `PageHeader`, `FilterBar`, `DataList`, `ListRow*`, `badgeVariants`, `statusDotVariants` | not exported |
