@@ -106,10 +106,7 @@ const Field = React.forwardRef<HTMLDivElement, FieldProps>(
             ) : null}
           </Label>
         ) : null}
-        <div
-          data-slot="field-control"
-          className="grid min-w-0 max-w-(--gui-measure-form) gap-1.5"
-        >
+        <div data-slot="field-control" className="grid min-w-0 gap-1.5">
           {control}
           {hasNode(hint) ? (
             <p
