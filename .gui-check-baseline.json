@@ -1,10 +1,10 @@
 {
-  "guiCheck": "4.0.0-next.10",
+  "guiCheck": "4.0.0-next.18",
   "counts": {
-    "E1": 38,
-    "E1/leading/tracking-[length]": 7,
-    "E1/other arbitrary length": 23,
-    "E1/rgb/hsl/oklch/oklab()": 4,
+    "E1": 31,
+    "E1/leading/tracking-[length]": 6,
+    "E1/other arbitrary length": 19,
+    "E1/rgb/hsl/oklch/oklab()": 2,
     "E1/duration-<n>": 3,
     "E1/text-[length]": 1,
     "E3": 0,
