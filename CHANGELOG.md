@@ -1,5 +1,17 @@
 # @shcallaway/gui
 
+## 4.0.0-next.12
+
+Round 3 (desktop review of Approvals and the gateway): one more set of choices removed.
+
+- One page width (`max-w-4xl`) for every template; `Page` takes `menu` (the "…" in the header, after the primary action). `FormActions` no longer has `menu`.
+- `DetailPage` takes `state` (a StatusBadge under the title). `Facts` is one column everywhere and takes `code` for ids and client strings. New `MetaLine` joins metadata with "·".
+- `StatusBadge` ok label is "OK". `StatusLine` takes `actions` (links after the sentence) instead of `action`.
+- `ResourceList` rows: status beside the title, one truncated description, one meta line (`meta` and `timestamps`).
+- New `DetailSheet` (fixed header with name, status and close; padded body; optional footer) replaces `Sheet`/`SheetClose` in the public API.
+- `Field` always stacks its label above the control and marks only optional fields (`optional`); no asterisk. `DialogFooter` has no shaded band.
+- The default `Button` is clearly muted when disabled. `AppShell` nav `badge` became `attention` (a count of things needing attention).
+
 ## 4.0.0-next.11
 
 - `ResourceList` items take `onOpen` (a whole-row button with a chevron that opens a sheet or dialog on the same page); `FormActions` takes `form` for a dialog footer outside its `<form>`.

@@ -39,7 +39,7 @@ function DetailSheet({
       open={open}
       onClose={onClose}
       title={title}
-      className="p-0 sm:w-[30rem] overflow-hidden"
+      className="p-0 sm:w-120 overflow-hidden"
     >
       <header
         data-slot="detail-sheet-header"
