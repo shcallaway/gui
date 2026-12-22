@@ -267,7 +267,6 @@ export {
   CompactToolbar,
   ControlGroup,
   FormGrid,
-  FormGridActions,
   FormGridItem,
   Inline,
   Stack,

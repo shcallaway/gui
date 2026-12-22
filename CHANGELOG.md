@@ -7,6 +7,7 @@ Fixes from the phone review of Approvals and the gateway: fewer choices again.
 - Sheet is full width on a phone and wraps its content (no offset, no bleed-through, no clipped inputs).
 - Added `FormActions` (one fixed slot: Cancel, primary last; destructive actions in a confirming "…" menu), `ChoiceGroup` (one value in a form; replaces Tabs/ToggleGroup as a setting), `Timestamp`, `OverflowMenu`.
 - `ResourceList`: `timestamp` became `timestamps` (labelled Date/ISO values in one format); actions trail on the title line at every width; a row with `href`/`to` is a whole-row link with a chevron.
+- Removed `FormGridActions` (use `FormActions`).
 - `Facts` stack label over value at every width. `SectionHeader` has a `link` slot. `AuthScreen` buttons are full width.
 
 ## 4.0.0-next.9

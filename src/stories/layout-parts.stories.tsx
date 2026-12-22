@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Field } from "../components/field";
+import { FormActions } from "../components/form-actions";
 import { AuthStatus } from "../layouts/auth";
 import {
   CompactContent,
   FormGrid,
-  FormGridActions,
   FormGridItem,
   Toolbar,
 } from "../layouts/layout";
@@ -59,10 +59,7 @@ export const FormActions: Story = {
           <Input />
         </Field>
       </FormGridItem>
-      <FormGridActions alignFrom="sm">
-        <Button>Save</Button>
-        <Button variant="outline">Cancel</Button>
-      </FormGridActions>
+      <FormActions submitLabel="Save" onCancel={() => undefined} />
     </FormGrid>
   ),
 };

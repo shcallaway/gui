@@ -98,27 +98,6 @@ const FormGridItem = React.forwardRef<
 ));
 FormGridItem.displayName = "FormGridItem";
 
-/**
- * Button row inside a FormGrid. `alignFrom` offsets the actions by the shared
- * field-label height so buttons line up with controls when they share a row.
- */
-const FormGridActions = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentProps<"div"> & { alignFrom?: "sm" | "lg" }
->(({ className, alignFrom, ...props }, ref) => (
-  <div
-    ref={ref}
-    className={cn(
-      "flex min-h-8 flex-wrap items-center gap-2 sm:col-span-2 lg:col-span-2",
-      alignFrom === "sm" && "sm:pt-[22px]",
-      alignFrom === "lg" && "lg:pt-[22px]",
-      className,
-    )}
-    {...props}
-  />
-));
-FormGridActions.displayName = "FormGridActions";
-
 /** Responsive section toolbar: title/content first, controls second. */
 const Toolbar = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>(
   ({ className, ...props }, ref) => (
@@ -182,7 +161,6 @@ export {
   CompactToolbar,
   ControlGroup,
   FormGrid,
-  FormGridActions,
   FormGridItem,
   Inline,
   Stack,
