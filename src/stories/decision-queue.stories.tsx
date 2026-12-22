@@ -4,6 +4,7 @@ import { StatusLine } from "../components/status-line";
 import { DecisionQueue, type QueueItem } from "../compositions/decision-queue";
 import { EmptyState } from "../compositions/empty-state";
 import { Badge } from "../primitives/badge";
+import { StatusBadge } from "../components/status-badge";
 import { phone390 } from "./_helpers";
 
 const decisions = [
@@ -27,7 +28,7 @@ const meta = {
     label: "Waiting for you",
     decisions,
     items: sampleItems(),
-    status: <StatusLine>Manual: every gated call waits for you</StatusLine>,
+    status: <StatusLine status="off">Manual: every gated call waits for you</StatusLine>,
     onDecide: async (decision, ids) => {
       await wait(400);
       return `${ids.length} ${decision === "approve" ? "approved" : "denied"}`;
@@ -43,9 +44,7 @@ function sampleItems(): QueueItem[] {
       id: "r1",
       title: "send_message",
       badges: (
-        <Badge size="sm" tone="info">
-          Passkey
-        </Badge>
+        <StatusBadge status="pending" />
       ),
       meta: "Mail · assistant · expires in 9 min",
       href: "#r1",
@@ -53,7 +52,7 @@ function sampleItems(): QueueItem[] {
     {
       id: "r2",
       title: "Weekly cleanup",
-      badges: <Badge size="sm">Batch</Badge>,
+      badges: <Badge>Batch</Badge>,
       meta: "4 items · assistant · expires in 52 min",
       href: "#r2",
     },

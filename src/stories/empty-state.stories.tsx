@@ -51,7 +51,7 @@ export const Shorthand: Story = {
       icon={<Inbox />}
       title="No memories yet"
       description="Saved memories show up here."
-      actions={<Button size="sm">New memory</Button>}
+      actions={<Button>New memory</Button>}
       className="max-w-md"
     />
   ),

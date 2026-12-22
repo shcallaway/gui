@@ -13,7 +13,7 @@ import {
   TableSkeletonRows,
   type TableSortDirection,
 } from "../components/table";
-import { Badge } from "../primitives/badge";
+import { StatusBadge } from "../components/status-badge";
 import { Checkbox } from "../primitives/checkbox";
 import { SectionLabel } from "../primitives/section-label";
 
@@ -41,9 +41,9 @@ const rows = [
 ] as const;
 
 const STATUS = {
-  ok: { variant: "success", label: "Healthy" },
-  warn: { variant: "warning", label: "Flaky" },
-  fail: { variant: "destructive", label: "Failing" },
+  ok: { status: "ok" },
+  warn: { status: "attention" },
+  fail: { status: "failing" },
 } as const;
 
 export const Default: Story = {
@@ -65,9 +65,7 @@ export const Default: Story = {
             <TableRow key={r.tool}>
               <TableCell className="font-medium">{r.tool}</TableCell>
               <TableCell>
-                <Badge variant={STATUS[r.status].variant} dot>
-                  {STATUS[r.status].label}
-                </Badge>
+                <StatusBadge status={STATUS[r.status].status} />
               </TableCell>
               <TableCell numeric>{r.uses.toLocaleString("en-US")}</TableCell>
               <TableCell numeric className="text-muted-foreground">
@@ -202,9 +200,7 @@ function SelectableTable() {
                 </TableCell>
                 <TableCell className="font-medium">{r.tool}</TableCell>
                 <TableCell>
-                  <Badge variant={STATUS[r.status].variant} dot>
-                    {STATUS[r.status].label}
-                  </Badge>
+                  <StatusBadge status={STATUS[r.status].status} />
                 </TableCell>
                 <TableCell numeric>{r.uses.toLocaleString("en-US")}</TableCell>
                 <TableCell numeric>{r.failRate}</TableCell>

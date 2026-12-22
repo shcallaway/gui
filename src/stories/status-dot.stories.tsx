@@ -11,22 +11,21 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = { args: { tone: "success" } };
+export const Default: Story = { args: { status: "ok" } };
 
 export const WithLabel: Story = {
-  args: { tone: "success", children: "Connected" },
+  args: { status: "ok", children: "Healthy" },
 };
 
-export const Tones: Story = {
+export const Statuses: Story = {
+  args: { status: "ok" },
   render: () => (
     <div className="flex flex-col gap-2">
-      <StatusDot tone="success">Connected</StatusDot>
-      <StatusDot tone="warning" pulse>
-        Starting…
-      </StatusDot>
-      <StatusDot tone="danger">Error</StatusDot>
-      <StatusDot tone="info">Syncing</StatusDot>
-      <StatusDot tone="neutral">Disabled</StatusDot>
+      <StatusDot status="ok">Healthy</StatusDot>
+      <StatusDot status="attention">Needs attention</StatusDot>
+      <StatusDot status="failing">Failing</StatusDot>
+      <StatusDot status="pending">Pending</StatusDot>
+      <StatusDot status="off">Off</StatusDot>
     </div>
   ),
 };

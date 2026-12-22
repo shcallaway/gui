@@ -46,7 +46,7 @@ export const Default: Story = {
         </div>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="ghost">Cancel</Button>
+            <Button variant="outline">Cancel</Button>
           </DialogClose>
           <DialogClose asChild>
             <Button>Save</Button>
@@ -106,10 +106,10 @@ export const Titled: Story = {
       footer={
         <>
           <DialogClose asChild>
-            <Button variant="ghost">Cancel</Button>
+            <Button variant="outline">Cancel</Button>
           </DialogClose>
           <DialogClose asChild>
-            <Button variant="destructive">Delete</Button>
+            <Button variant="outline">Delete</Button>
           </DialogClose>
         </>
       }
@@ -146,7 +146,7 @@ export const ErrorState: Story = {
       footer={
         <>
           <DialogClose asChild>
-            <Button variant="ghost">Cancel</Button>
+            <Button variant="outline">Cancel</Button>
           </DialogClose>
           <Button>Try again</Button>
         </>

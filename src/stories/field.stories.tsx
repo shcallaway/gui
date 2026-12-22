@@ -16,7 +16,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
-    <Field label="Email" className="w-72">
+    <Field label="Email">
       <Input type="email" placeholder="you@example.com" />
     </Field>
   ),
@@ -24,7 +24,7 @@ export const Default: Story = {
 
 export const WithHint: Story = {
   render: () => (
-    <Field label="Slug" hint="Lowercase, no spaces." required className="w-72">
+    <Field label="Slug" hint="Lowercase, no spaces." required>
       <Input placeholder="my-project" />
     </Field>
   ),
@@ -32,7 +32,7 @@ export const WithHint: Story = {
 
 export const WithError: Story = {
   render: () => (
-    <Field label="Slug" error="That slug is already taken." className="w-72">
+    <Field label="Slug" error="That slug is already taken.">
       <Input defaultValue="taken" />
     </Field>
   ),
@@ -40,7 +40,7 @@ export const WithError: Story = {
 
 export const Disabled: Story = {
   render: () => (
-    <Field label="Email" className="w-72">
+    <Field label="Email">
       <Input disabled defaultValue="jordan@example.com" />
     </Field>
   ),

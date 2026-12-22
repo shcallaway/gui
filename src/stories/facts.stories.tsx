@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Facts } from "../components/facts";
 import { Alert, AlertDescription } from "../primitives/alert";
-import { Badge } from "../primitives/badge";
+import { StatusBadge } from "../components/status-badge";
 import { phone390 } from "./_helpers";
 
 const meta = {
@@ -22,7 +22,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const items = [
-  { label: "Status", value: <Badge tone="success">Approved</Badge> },
+  { label: "Status", value: <StatusBadge status="ok" /> },
   { label: "Requested by", value: "Hermes" },
   { label: "Created", value: "Nov 22, 2026, 9:14 AM" },
   { label: "Expires", value: "In 3 hours" },

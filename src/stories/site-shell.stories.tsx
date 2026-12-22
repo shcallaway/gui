@@ -23,7 +23,7 @@ const frame = {
   header: (
     <SiteHeader
       brand={<a href="#home">Example</a>}
-      actions={<Button size="sm">Subscribe</Button>}
+      actions={<Button>Subscribe</Button>}
     >
       <a href="#blog">Blog</a>
       <a href="#projects">Projects</a>

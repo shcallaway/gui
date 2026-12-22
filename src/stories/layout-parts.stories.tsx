@@ -26,7 +26,7 @@ export const ToolbarDefault: Story = {
   render: () => (
     <Toolbar>
       <span className="text-ui font-medium">Memories</span>
-      <Button size="sm">New</Button>
+      <Button>New</Button>
     </Toolbar>
   ),
 };
@@ -38,7 +38,7 @@ export const ToolbarLongText: Story = {
       <span className="text-ui font-medium">
         a-deliberately-long-unbroken-toolbar-title-that-must-wrap-inside-the-row
       </span>
-      <Button size="sm">New</Button>
+      <Button>New</Button>
     </Toolbar>
   ),
 };
@@ -61,7 +61,7 @@ export const FormActions: Story = {
       </FormGridItem>
       <FormGridActions alignFrom="sm">
         <Button>Save</Button>
-        <Button variant="ghost">Cancel</Button>
+        <Button variant="outline">Cancel</Button>
       </FormGridActions>
     </FormGrid>
   ),

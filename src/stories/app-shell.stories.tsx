@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 
 import { Field } from "../components/field";
+import type { ResourceListItem } from "../components/resource-list";
 import {
   Table,
   TableBody,
@@ -16,7 +17,6 @@ import {
   TableHeader,
   TableRow,
 } from "../components/table";
-import { EmptyState } from "../compositions/empty-state";
 import { SettingsSection } from "../compositions/settings-section";
 import { AppShell } from "../layouts/app-shell";
 import { DetailPage } from "../layouts/detail-page";
@@ -24,7 +24,7 @@ import { FormPage } from "../layouts/form-page";
 import { ListPage } from "../layouts/list-page";
 import { ReportPage } from "../layouts/report-page";
 import { SettingsPage } from "../layouts/settings-page";
-import { Badge } from "../primitives/badge";
+import { StatusBadge } from "../components/status-badge";
 import { Button } from "../primitives/button";
 import { Card, CardBody } from "../primitives/card";
 import { Input } from "../primitives/input";
@@ -99,37 +99,57 @@ const shell = {
   },
 };
 
-const rows = [
-  ["Send email", "Hermes", "9:14 AM", "Pending"],
-  ["Create invoice", "Hermes", "8:52 AM", "Pending"],
-  ["Delete branch", "Deploy bot", "Yesterday", "Approved"],
+const items: ResourceListItem[] = [
+  {
+    id: "1",
+    title: "Send email",
+    description: "From Hermes",
+    status: "pending",
+    timestamp: "2026-11-22T17:14:00Z",
+    action: { label: "Review", href: "#review" },
+    menu: [
+      {
+        label: "Deny",
+        onSelect: noop,
+        confirm: { title: "Deny this request?", confirmLabel: "Deny" },
+      },
+    ],
+  },
+  {
+    id: "2",
+    title: "Create invoice",
+    description: "From Hermes",
+    status: "pending",
+    timestamp: "2026-11-22T16:52:00Z",
+    action: { label: "Review", href: "#review" },
+  },
+  {
+    id: "3",
+    title: "Delete branch",
+    description: "From Deploy bot",
+    status: "ok",
+    timestamp: "2026-11-21T10:00:00Z",
+  },
 ];
 
-function ListBody() {
+function ReportBody() {
   return (
     <Table>
       <TableHeader>
         <TableRow>
           <TableHead>Request</TableHead>
           <TableHead>From</TableHead>
-          <TableHead>When</TableHead>
           <TableHead>Status</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
-        {rows.map((row) => (
-          <TableRow key={row[0]}>
-            {row.map((cell, i) => (
-              <TableCell key={cell}>
-                {i === 3 ? (
-                  <Badge tone={cell === "Pending" ? "warning" : "success"}>
-                    {cell}
-                  </Badge>
-                ) : (
-                  cell
-                )}
-              </TableCell>
-            ))}
+        {items.map((item) => (
+          <TableRow key={item.id}>
+            <TableCell>{item.title}</TableCell>
+            <TableCell>{item.description}</TableCell>
+            <TableCell>
+              {item.status ? <StatusBadge status={item.status} /> : null}
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -142,10 +162,18 @@ const renderList: Story["render"] = (args) => (
     <ListPage
       title="Approvals"
       description="Requests waiting for your decision."
-      actions={<Button>New request</Button>}
-    >
-      <ListBody />
-    </ListPage>
+      action={<Button>New request</Button>}
+      items={items}
+      search={{ value: "", onChange: noop, placeholder: "Search requests" }}
+      tabs={{
+        items: [
+          { value: "open", label: "Open" },
+          { value: "done", label: "Done" },
+        ],
+        value: "open",
+        onValueChange: noop,
+      }}
+    />
   </AppShell>
 );
 
@@ -167,14 +195,14 @@ export const Detail: Story = {
     <AppShell {...args}>
       <DetailPage
         title="Send email"
-        actions={
+        action={
           <>
             <Button variant="outline">Deny</Button>
             <Button>Approve</Button>
           </>
         }
         facts={[
-          { label: "Status", value: <Badge tone="warning">Pending</Badge> },
+          { label: "Status", value: <StatusBadge status="attention" /> },
           { label: "Requested by", value: "Hermes" },
           { label: "Created", value: "Nov 22, 2026, 9:14 AM" },
         ]}
@@ -226,7 +254,7 @@ export const Form: Story = {
         <Field label="Server">
           <Input placeholder="calendar" />
         </Field>
-        <Button className="self-start">Create policy</Button>
+        <Button>Create policy</Button>
       </FormPage>
     </AppShell>
   ),
@@ -245,7 +273,7 @@ export const Report: Story = {
           { label: "Denied", value: "94" },
         ]}
       >
-        <ListBody />
+        <ReportBody />
       </ReportPage>
     </AppShell>
   ),
@@ -258,12 +286,11 @@ export const Empty: Story = {
       <ListPage
         title="Approvals"
         status="empty"
-        emptyState={
-          <EmptyState
-            title="Nothing to approve"
-            description="New requests show up here."
-          />
-        }
+        items={[]}
+        empty={{
+          title: "Nothing to approve",
+          description: "New requests show up here.",
+        }}
       />
     </AppShell>
   ),
@@ -273,7 +300,7 @@ export const Loading: Story = {
   args: { ...shell, nav: nav("/"), breadcrumb: [{ label: "Approvals" }] },
   render: (args) => (
     <AppShell {...args}>
-      <ListPage title="Approvals" status="loading" />
+      <ListPage title="Approvals" status="loading" items={[]} />
     </AppShell>
   ),
 };

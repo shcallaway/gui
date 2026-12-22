@@ -26,7 +26,7 @@ export const Default: Story = {
   render: () => (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Open actions">
+        <Button variant="outline" aria-label="Open actions">
           ⋯
         </Button>
       </DropdownMenuTrigger>
@@ -85,7 +85,7 @@ export const WithShortcuts: Story = {
     <div className="flex h-72 w-72 items-start justify-end">
       <DropdownMenu defaultOpen modal={false}>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" size="sm">
+          <Button variant="outline">
             Actions
           </Button>
         </DropdownMenuTrigger>
@@ -113,7 +113,7 @@ export const GroupsAndShortcuts: Story = {
   render: () => (
     <DropdownMenu defaultOpen modal={false}>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm">
+        <Button variant="outline">
           Edit
         </Button>
       </DropdownMenuTrigger>

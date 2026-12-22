@@ -57,7 +57,7 @@ export const CompactPanel: Story = {
     <div className="w-[400px] border border-border">
       <CompactToolbar>
         <strong>Panel</strong>
-        <Button size="sm">New</Button>
+        <Button>New</Button>
       </CompactToolbar>
       <CompactList>
         {["One", "Two", "Three"].map((item) => (
@@ -79,13 +79,13 @@ export const ConstrainedFieldAction: Story = {
       <div className="w-[280px] rounded-lg border p-4">
         <ControlGroup>
           <Input placeholder="Add repository/path alias" />
-          <Button size="sm">Add</Button>
+          <Button>Add</Button>
         </ControlGroup>
       </div>
       <div className="w-[640px] rounded-lg border p-4">
         <ControlGroup>
           <Input placeholder="Add repository/path alias" />
-          <Button size="sm">Add</Button>
+          <Button>Add</Button>
         </ControlGroup>
       </div>
     </div>
