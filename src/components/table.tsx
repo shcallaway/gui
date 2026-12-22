@@ -6,20 +6,19 @@ import { cn } from "../lib/utils";
 
 export interface TableProps extends PlainProps<"table"> {
   /**
-   * Pin the header row while the body scrolls. Give the scroll container a
-   * height via `containerClassName` (e.g. `max-h-80`). The header paints
-   * `--table-header-bg` (defaults to the page background) so set
-   * `[--table-header-bg:var(--card)]` when the table sits on a Card.
+   * Pin the header row while the body scrolls; the table scrolls inside a
+   * fixed-height region (70% of the viewport).
    */
   stickyHeader?: boolean;
-  /** Classes for the scroll container that wraps the `<table>`. */
-  containerClassName?: string;
 }
 
 const Table = React.forwardRef<HTMLTableElement, TableProps>(
-  ({ stickyHeader = false, containerClassName, ...props }, ref) => (
+  ({ stickyHeader = false, ...props }, ref) => (
     <div
-      className={cn("relative w-full overflow-auto", containerClassName)}
+      className={cn(
+        "relative w-full overflow-auto",
+        stickyHeader && "max-h-[70svh]",
+      )}
       data-sticky-header={stickyHeader ? "" : undefined}
     >
       <table

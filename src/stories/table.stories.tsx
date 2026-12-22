@@ -226,7 +226,7 @@ const manyRows = Array.from({ length: 24 }, (_, i) => ({
 export const StickyHeader: Story = {
   render: () => (
     <div className="w-[480px]">
-      <Table stickyHeader containerClassName="max-h-64">
+      <Table stickyHeader>
         <TableHeader>
           <TableRow>
             <TableHead>Event</TableHead>
