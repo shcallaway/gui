@@ -1,5 +1,15 @@
 # @shcallaway/gui
 
+## 4.0.0-next.13
+
+Round 4 (desktop leftovers): fewer ways for the same thing to look different.
+
+- `FormActions` is as wide as a field (the one form width), so Cancel and the primary button sit under the inputs instead of at the page edge.
+- Status shows once: `StatusBadge` (and `ResourceList` `status`, `DetailPage` `state`, `DetailSheet` `status`) takes a tone or `{ tone, label }`. gui fixes the five tones; the label is the app's domain word from a short typed map ("Done", "Denied"). Don't repeat it in meta or facts.
+- `ResourceList` items take `toggle` (`{ label, checked, onChange }`): one trailing labelled `Switch` per row. New `Switch` primitive (Radix, shadcn).
+- `DisclosureTrigger` is a normal section heading (small, medium weight), not tiny tracked uppercase.
+- The page always shows its vertical scrollbar track, so the column does not shift between short and long pages (Safari before 18.2 ignores `scrollbar-gutter`).
+
 ## 4.0.0-next.12
 
 Round 3 (desktop review of Approvals and the gateway): one more set of choices removed.

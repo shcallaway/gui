@@ -55,3 +55,43 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** One trailing control per row: a labelled Switch, the same on every row. */
+export const WithToggle: Story = {
+  args: {
+    items: [
+      {
+        id: "a",
+        title: "read_note",
+        description: "Reads a note.",
+        toggle: { label: "Always ask", checked: true, onChange: noop },
+      },
+      {
+        id: "b",
+        title: "write_note",
+        description: "Writes a note.",
+        toggle: { label: "Always ask", checked: false, onChange: noop },
+      },
+    ],
+  },
+};
+
+/** The tone is fixed; the label is the app's own word for it. */
+export const DomainStatusWords: Story = {
+  args: {
+    items: [
+      {
+        id: "a",
+        title: "obsidian:vault_write_note",
+        status: { tone: "ok", label: "Done" },
+        timestamps: [{ at: "2026-12-01T18:30:00Z" }],
+      },
+      {
+        id: "b",
+        title: "gmail:send",
+        status: { tone: "off", label: "Denied" },
+        timestamps: [{ at: "2026-12-01T18:31:00Z" }],
+      },
+    ],
+  },
+};

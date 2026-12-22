@@ -148,7 +148,9 @@ function ReportBody() {
             <TableCell>{item.title}</TableCell>
             <TableCell>{item.description}</TableCell>
             <TableCell>
-              {item.status ? <StatusBadge status={item.status} /> : null}
+              {item.status === undefined ? null : (
+                <StatusBadge status={item.status} />
+              )}
             </TableCell>
           </TableRow>
         ))}

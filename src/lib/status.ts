@@ -16,5 +16,19 @@ const statusLabel: Record<Status, string> = {
   pending: "Pending",
 };
 
-export { statusLabel };
-export type { Status };
+/**
+ * A status as the tone plus, optionally, the app's own word for it: gui fixes
+ * the five tones (colours), the label is the domain word ("Done", "Denied")
+ * from a short typed map in the app (Atlassian Lozenge, Primer StateLabel).
+ * A bare key uses the set's default label.
+ */
+type StatusValue = Status | { tone: Status; label: string };
+
+function resolveStatus(value: StatusValue): { tone: Status; label: string } {
+  return typeof value === "string"
+    ? { tone: value, label: statusLabel[value] }
+    : value;
+}
+
+export { resolveStatus, statusLabel };
+export type { Status, StatusValue };
