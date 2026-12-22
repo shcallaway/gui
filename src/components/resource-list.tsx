@@ -5,6 +5,7 @@ import { hasText } from "../lib/has-text";
 import { isPresent } from "../lib/present";
 import type { StatusValue } from "../lib/status";
 import { formatTimestamp } from "../lib/time";
+import { Badge } from "../primitives/badge";
 import { BaseButton } from "../primitives/button";
 import { Switch } from "../primitives/switch";
 import { MetaLine } from "./meta-line";
@@ -45,6 +46,8 @@ interface ResourceListItem {
   description?: string;
   /** Shown inline after the title. */
   status?: StatusValue;
+  /** A short neutral tag after the title ("This browser"); never a status. */
+  badge?: string;
   /**
    * Short secondary facts ("OAuth", "12 operations", "alice"), joined with the
    * dates by "·" on one meta line. Long text and errors do not belong in a
@@ -199,6 +202,7 @@ function ResourceList({
                 <div className="min-w-0 truncate text-sm font-medium">
                   <RowTitle item={item} linkAs={linkAs} />
                 </div>
+                {hasText(item.badge) ? <Badge>{item.badge}</Badge> : null}
                 {isPresent(item.status) ? (
                   <StatusBadge status={item.status} />
                 ) : null}
