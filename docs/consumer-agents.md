@@ -35,7 +35,7 @@ For projects using `@shcallaway/gui` (design system, Storybook at https://gui.sh
 - No unit tests in this repo (no `*.test.*`, no vitest/jest). Verify with lint, typecheck, build and a live smoke check or screenshots.
 
 **Bumping gui**
-- `bun add @shcallaway/gui@latest` (set `GH_PACKAGES_TOKEN` for the registry), then run lint, typecheck, build, `bunx gui-check`, and re-screenshot every route in both themes. Do not stay behind: `bunx gui-check` reports the pin against the latest published version (E6).
+- `bun add -E https://github.com/shcallaway/gui/releases/download/v<latest>/shcallaway-gui-<latest>.tgz` (the newest release; no registry or token), then run lint, typecheck, build, `bunx gui-check`, and re-screenshot every route in both themes. Do not stay behind: `bunx gui-check` reports the pin against the latest released version (E6).
 - Refresh these rules after a bump: `bunx gui-check agents --install` (rewrites only the block between the `gui:agents` markers in `AGENTS.md`).
 
 ### Stable page frames

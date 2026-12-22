@@ -1,5 +1,14 @@
 # @shcallaway/gui
 
+## 4.0.0-next.7
+
+- One release method: a `v<version>` tag runs the shared `package-release.yml` from
+  `shcallaway/lint` (check, build, `npm pack`) and attaches
+  `shcallaway-gui-<version>.tgz` to the GitHub Release. Changesets, the publish
+  to GitHub Packages and the prune workflow are gone (versions already on GitHub
+  Packages stay). Install by pinning the release tarball URL.
+- `gui-check` E6 reads the latest version from GitHub Releases, so it needs no registry token.
+
 ## 4.0.0-next.6
 
 ### Major Changes

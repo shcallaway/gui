@@ -16,7 +16,7 @@ npm install https://github.com/shcallaway/gui/releases/download/v2.0.1/shcallawa
 npm install https://github.com/shcallaway/gui/releases/download/v2.0.1/shcallaway-gui-2.0.1.tgz
 ```
 
-The tarball pins the version. The [usage guide](docs/usage.md#from-github-packages) covers semver installs through GitHub Packages if you have registry access. Browse the [live Storybook](https://gui.sherwoodcallaway.com) for components, layouts and design guidelines.
+The tarball pins the version. There is no registry install: pin the release tarball. Browse the [live Storybook](https://gui.sherwoodcallaway.com) for components, layouts and design guidelines.
 
 ## Usage
 
