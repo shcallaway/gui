@@ -83,13 +83,13 @@ export const DomainStatusWords: Story = {
       {
         id: "a",
         title: "obsidian:vault_write_note",
-        status: { tone: "ok", label: "Done" },
+        status: "ok",
         timestamps: [{ at: "2026-12-01T18:30:00Z" }],
       },
       {
         id: "b",
         title: "gmail:send",
-        status: { tone: "off", label: "Denied" },
+        status: "off",
         timestamps: [{ at: "2026-12-01T18:31:00Z" }],
       },
     ],

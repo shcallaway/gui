@@ -35,8 +35,6 @@ interface PageProps extends Omit<
    * that is destructive asks first. Never a lone "…" inside the body.
    */
   menu?: OverflowMenuItem[];
-  /** Names the thing the menu belongs to ("this policy"). */
-  menuLabel?: string;
   /** One plain line under the header: a date, a status badge. */
   meta?: React.ReactNode;
   status?: PageStatus;
@@ -100,9 +98,6 @@ const Page = React.forwardRef<HTMLDivElement, PageProps>(
       description,
       action,
       menu,
-      menuLabel = title === undefined || typeof title !== "string"
-        ? "this page"
-        : title,
       meta,
       status,
       error,
@@ -131,7 +126,10 @@ const Page = React.forwardRef<HTMLDivElement, PageProps>(
               hasMenu ? (
                 <>
                   {action}
-                  <OverflowMenu label={menuLabel} items={menu} />
+                  <OverflowMenu
+                    label={typeof title === "string" ? title : "this page"}
+                    items={menu}
+                  />
                 </>
               ) : (
                 action

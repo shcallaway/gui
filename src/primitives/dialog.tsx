@@ -1,5 +1,4 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
 import { hasNode } from "../lib/present";
@@ -22,24 +21,16 @@ const DialogOverlay = React.forwardRef<
 ));
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
-const dialogContentVariants = cva(
-  "fixed left-1/2 top-1/2 z-50 min-w-0 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-lg border bg-background p-6 text-foreground shadow-lg focus:outline-none",
-  {
-    variants: {
-      size: { sm: "max-w-sm", md: "max-w-md", lg: "max-w-xl" },
-    },
-    defaultVariants: { size: "md" },
-  },
-);
+const dialogContentClass =
+  "fixed left-1/2 top-1/2 z-50 min-w-0 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-lg border bg-background p-6 text-foreground shadow-lg focus:outline-none max-w-md";
 
 /**
  * Centered modal dialog built on Radix. Renders its own overlay and a close
  * button; pair with DialogHeader/DialogTitle/DialogFooter for structure.
  */
-export interface DialogContentProps
-  extends
-    React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>,
-    VariantProps<typeof dialogContentVariants> {
+export interface DialogContentProps extends React.ComponentPropsWithoutRef<
+  typeof DialogPrimitive.Content
+> {
   /**
    * When false, disables the built-in close button and prevents Escape or
    * outside-pointer dismissal. Explicit DialogClose controls still work.
@@ -55,7 +46,6 @@ const DialogContent = React.forwardRef<
     {
       className,
       children,
-      size,
       dismissible = true,
       onEscapeKeyDown,
       onPointerDownOutside,
@@ -68,7 +58,7 @@ const DialogContent = React.forwardRef<
       <DialogPrimitive.Content
         ref={ref}
         data-slot="dialog-content"
-        className={cn(dialogContentVariants({ size }), className)}
+        className={cn(dialogContentClass, className)}
         onEscapeKeyDown={(event) => {
           onEscapeKeyDown?.(event);
           if (!dismissible) event.preventDefault();
@@ -166,8 +156,6 @@ export interface DialogProps extends Omit<
   onClose?: () => void;
   /** Shorthand only: see DialogContent `dismissible`. */
   dismissible?: boolean | undefined;
-  /** Shorthand only: content width. */
-  size?: DialogContentProps["size"];
   /** Shorthand only: classes for the content panel. */
   className?: string;
   /** Shorthand only: any other DialogContent prop. */
@@ -188,7 +176,6 @@ function Dialog({
   onClose,
   onOpenChange,
   dismissible,
-  size,
   className,
   contentProps,
   contentRef,
@@ -210,7 +197,6 @@ function Dialog({
     <DialogPrimitive.Root onOpenChange={handleOpenChange} {...root}>
       <DialogContent
         ref={contentRef}
-        size={size}
         dismissible={dismissible}
         className={className}
         {...contentProps}
@@ -230,7 +216,6 @@ function Dialog({
 
 export {
   Dialog,
-  dialogContentVariants,
   DialogTrigger,
   DialogPortal,
   DialogClose,

@@ -34,6 +34,10 @@ jobs:
       # grows above .gui-check-baseline.json.
       - run: bun run check:ratchet
 
+      # The public API report (api/gui.api.md) must match src: any added export
+      # or prop shows up in the PR diff.
+      - run: bun run api:check
+
       - run: bun run build
 
       - run: bun run build-storybook

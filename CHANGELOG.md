@@ -1,5 +1,13 @@
 # @shcallaway/gui
 
+## 4.0.0-next.16
+
+Backslide audit and revert (next.9 to next.16). Removed this round: `StatusValue` and the per-app status label, `DialogContent`/`Dialog` `size`, `dialogContentVariants`, `SidebarMenuBadge` `tone`, `Field` `optional`, `ResourceListItem` `badge`, `Page` `menuLabel`. Added: none.
+
+- `StatusBadge` has five fixed labels set by gui; no label prop or map. `ok` renders no badge anywhere (Polaris: don't badge the default state).
+- One dialog width. The nav attention badge has one look.
+- `api/gui.api.md` is the checked-in public API report (`bun run api:report`); CI fails when it is stale, so any added export or prop shows in the PR diff. Guideline: a change may not add a variant or prop unless it removes one.
+
 ## 4.0.0-next.15
 
 Round 6 (Approvals usability): fewer widths, shorter rows. Exports and props: 1 token removed (`--gui-measure-form`), 0 added.

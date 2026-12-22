@@ -4,12 +4,12 @@ import { Facts, type FactItem } from "../components/facts";
 import { StatusBadge } from "../components/status-badge";
 import { SectionHeader } from "../compositions/section-header";
 import { hasNode } from "../lib/present";
-import type { StatusValue } from "../lib/status";
+import type { Status } from "../lib/status";
 import { Page, type PageProps } from "./page";
 
 interface DetailPageProps extends PageProps {
   /** The record's status, as a StatusBadge under the title. */
-  state?: StatusValue;
+  state?: Status;
   /** One entity's attributes (at most 12), beside the body from `lg` up. */
   facts?: FactItem[];
   /** Heading of the related section; defaults to "Related". */

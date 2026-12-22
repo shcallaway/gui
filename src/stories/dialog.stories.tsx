@@ -129,7 +129,6 @@ export const LongText: Story = {
   render: () => (
     <Dialog
       defaultOpen
-      size="sm"
       title={longTitle}
       description="LongUnbrokenDialogDescriptionThatMustWrapInsideTheDialogContentAtAnyWidth"
       footer={<Button>Close</Button>}
@@ -160,12 +159,6 @@ export const ErrorState: Story = {
 };
 
 export const Mobile390: Story = { ...phone390, ...Titled };
-
-export const Sizes: Story = {
-  render: () => (
-    <Dialog defaultOpen size="lg" title="Large dialog" description="size=lg" />
-  ),
-};
 
 /** The scrim on its own. */
 export const OverlayOnly: Story = {

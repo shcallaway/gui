@@ -213,7 +213,6 @@ function ShellSidebar({
                     </SidebarMenuButton>
                     {item.attention !== undefined && item.attention > 0 ? (
                       <SidebarMenuBadge
-                        tone="warning"
                         aria-label={`${item.attention} need attention`}
                       >
                         {item.attention}
