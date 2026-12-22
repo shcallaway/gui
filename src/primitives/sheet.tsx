@@ -22,7 +22,7 @@ const sheetVariants = cva(
   },
 );
 
-export interface SheetProps
+interface SheetProps
   extends
     Omit<
       React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>,
