@@ -5,12 +5,12 @@ import * as React from "react";
 import { cn } from "../lib/utils";
 
 const sheetVariants = cva(
-  "fixed z-50 min-w-0 overflow-y-auto overscroll-contain border-border bg-card text-card-foreground shadow-2xl focus:outline-none",
+  "fixed z-50 min-w-0 max-w-full overflow-x-hidden overflow-y-auto overscroll-contain border-border bg-card text-card-foreground shadow-2xl focus:outline-none",
   {
     variants: {
       side: {
-        right: "inset-y-0 right-0 w-[min(90vw,24rem)] border-l",
-        left: "inset-y-0 left-0 w-[min(90vw,24rem)] border-r",
+        right: "inset-y-0 right-0 w-full border-l sm:w-96 sm:max-w-[90vw]",
+        left: "inset-y-0 left-0 w-full border-r sm:w-96 sm:max-w-[90vw]",
         top: "inset-x-0 top-0 max-h-[80dvh] border-b",
         bottom:
           "inset-x-0 bottom-0 max-h-[80dvh] border-t pb-[env(safe-area-inset-bottom)]",
@@ -91,7 +91,7 @@ const Sheet = React.forwardRef<
           <DialogPrimitive.Title className="sr-only">
             {title ?? "Panel"}
           </DialogPrimitive.Title>
-          {children}
+          <div className="min-w-0 max-w-full">{children}</div>
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>
     </DialogPrimitive.Root>

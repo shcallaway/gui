@@ -51,9 +51,13 @@ The one published usage guide for `@shcallaway/gui`, in the form Vercel, Primer 
 - Do: put the less-used actions of a row or header here; mark destructive items with `variant="destructive"` and place them last.
 - Don't: hide the single primary action in a menu.
 
-### Tabs, ToggleGroup
-- Do: `Tabs` switch between views of the same object; `ToggleGroup` switches a setting or filter.
-- Don't: use tabs for steps in a flow, or for navigation to other routes.
+### ChoiceGroup, Tabs, ToggleGroup
+- Do: choose one value in a form (a mode, a scope, a network) with `ChoiceGroup`: full-width stacked options with a one-line description each (shadcn RadioGroup cards, Primer RadioGroup). It never overflows a phone. `Tabs` switch between views of the same object; `ToggleGroup` filters a list view.
+- Don't: use tabs or a ToggleGroup to set a form value, for steps in a flow, or for navigation to other routes.
+
+### FormActions
+- Do: end every form, page, sheet or dialog with one `FormActions`: Cancel then the primary, primary last (Primer); stacked full width with the primary on top on a phone. Destructive or rare actions ("Remove policy", "Turn off") go in its `menu` and always confirm.
+- Don't: place Save next to a destructive button, left-align a lone primary, or lay buttons out yourself.
 
 ### Tooltip
 - Do: name an icon-only button; add a shortcut with `shortcut`.
@@ -62,7 +66,27 @@ The one published usage guide for `@shcallaway/gui`, in the form Vercel, Primer 
 ### ResourceList, Table, Pagination
 - Do: every page of things is a `ResourceList` (Polaris ResourceList) through `ListPage`: data in (title, description, status, timestamp, one primary action, overflow menu items), layout out. Page long lists with `Pagination`.
 - Do: use `Table` only inside a `ReportPage` for ranked or numeric data; right-align numbers.
-- Don't: build a list from `Table` rows, cards or hand-made rows, format timestamps yourself, or put a second button in a row (extra actions go in the overflow menu).
+- Do: a row that opens something is a whole-row link (`href`/`to`) with a chevron (Polaris, Atlassian); dates go in `timestamps` as Date or ISO values, and `<Timestamp value>` renders one elsewhere. gui formats every date the same way.
+- Don't: build a list from `Table` rows, cards or hand-made rows, format timestamps yourself, pass "Added Nov 7" strings, add a "Details" button, or put a second button in a row (extra actions go in the overflow menu).
+
+### Facts
+- Do: label over value at every width; any date value is a `<Timestamp>`.
+- Don't: build a two-column grid of your own.
+
+### Sheet, Dialog
+- Do: a sheet is full width on a phone and 24rem from `sm`; content wraps inside it.
+- Don't: size a sheet or let content scroll sideways.
+
+### Status
+- Do: every state is a `StatusBadge` or `StatusLine` (status plus its one action, e.g. "Everything on · 5:57 left · Turn off", in the page `meta` slot); an error that blocks is `Alert tone="danger"`.
+- Don't: write "Healthy" or "Connected" as plain text, or put the action in a separate button above.
+
+### SectionHeader
+- Do: a "See all" link is the `link` prop.
+- Don't: put a link in `actions` or in the title.
+
+### AuthScreen
+- Do: its buttons are full width; pass them as children.
 
 ### Page templates, SectionHeader, SettingsSection, ActionBar
 - Do: pass `title`, `description` and one `action` to the template; its header places them. One action per section, beside the heading.
@@ -110,3 +134,14 @@ shadcn's own pattern is one sidebar block (sidebar-07) with pages inside it; gui
 | `PageHeader`, `FilterBar`, `DataList`, `ListRow*`, `badgeVariants`, `statusDotVariants` | not exported |
 | `AppShell user` optional, `name`/`email` optional | required |
 | `className` or `style` on gui parts | removed from page parts and fields; E18 flags the rest |
+
+## Migrating to 4.0.0-next.10
+
+| Was | Now |
+|---|---|
+| `timestamp` on a ResourceList item | `timestamps: [{ label?, at }]` with Date or ISO values |
+| "Details" button in a row | `href`/`to` on the item (whole-row link) |
+| Save, Cancel and destructive buttons laid out by hand | `FormActions` (`menu` for destructive items) |
+| `Tabs` or `ToggleGroup` setting a form value | `ChoiceGroup` |
+| two-column grid of key-values | `Facts`, dates as `Timestamp` |
+| "See all" in `actions` | `SectionHeader link` |

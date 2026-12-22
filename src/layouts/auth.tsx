@@ -79,7 +79,12 @@ const AuthScreen = React.forwardRef<HTMLElement, AuthScreenProps>(
             </PageDescription>
           ) : null}
         </AuthHeader>
-        {children}
+        <div
+          data-slot="auth-body"
+          className="grid gap-3 [&_button]:w-full [&>a]:w-full"
+        >
+          {children}
+        </div>
         {hasNode(footer) ? (
           <div className="mt-5 text-center text-xs text-muted-foreground">
             {footer}
