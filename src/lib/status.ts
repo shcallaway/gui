@@ -9,7 +9,7 @@ const statuses = ["ok", "attention", "failing", "off", "pending"] as const;
 type Status = (typeof statuses)[number];
 
 const statusLabel: Record<Status, string> = {
-  ok: "Healthy",
+  ok: "OK",
   attention: "Needs attention",
   failing: "Failing",
   off: "Off",

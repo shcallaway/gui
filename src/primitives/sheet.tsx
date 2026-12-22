@@ -91,7 +91,9 @@ const Sheet = React.forwardRef<
           <DialogPrimitive.Title className="sr-only">
             {title ?? "Panel"}
           </DialogPrimitive.Title>
-          <div className="min-w-0 max-w-full">{children}</div>
+          <div className="flex h-full min-h-0 min-w-0 max-w-full flex-col">
+            {children}
+          </div>
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>
     </DialogPrimitive.Root>
@@ -99,22 +101,4 @@ const Sheet = React.forwardRef<
 );
 Sheet.displayName = "Sheet";
 
-const SheetClose = React.forwardRef<
-  HTMLButtonElement,
-  React.ComponentProps<"button">
->(({ className, children, ...props }, ref) => (
-  <DialogPrimitive.Close
-    ref={ref}
-    aria-label="Close"
-    className={cn(
-      "absolute right-2 top-2 flex size-8 touch:tap-target items-center justify-center rounded-md text-lg leading-none text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-      className,
-    )}
-    {...props}
-  >
-    {children ?? "×"}
-  </DialogPrimitive.Close>
-));
-SheetClose.displayName = "SheetClose";
-
-export { Sheet, SheetClose, sheetVariants };
+export { Sheet };

@@ -6,6 +6,7 @@ import { isPresent } from "../lib/present";
 import type { Status } from "../lib/status";
 import { formatTimestamp } from "../lib/time";
 import { BaseButton } from "../primitives/button";
+import { MetaLine } from "./meta-line";
 import { OverflowMenu, type OverflowMenuItem } from "./overflow-menu";
 import { StatusBadge } from "./status-badge";
 
@@ -32,7 +33,14 @@ interface ResourceListItem {
   id: string;
   title: string;
   description?: string;
+  /** Shown inline after the title. */
   status?: Status;
+  /**
+   * Short secondary facts ("OAuth", "12 operations", "alice"), joined with the
+   * dates by "·" on one meta line. Long text and errors do not belong in a
+   * row: put them on the thing's detail.
+   */
+  meta?: string[];
   /** Dates for the row, in the one format. Never pass a preformatted string. */
   timestamps?: ResourceTimestamp[];
   /**
@@ -135,9 +143,12 @@ function RowTitle({
 
 /**
  * The one list for a page of things (Polaris ResourceList): pass data, gui
- * decides the layout. Each row is a title, one description line, a status and
- * dates, with trailing actions on the title line at every width: a row that
- * opens something is a whole-row link with a chevron, a row with a real action
+ * decides the layout. Each row is a title with its status beside it, one
+ * truncated description line and one meta line (facts and dates joined by
+ * "·"), with trailing actions at every width. A row either opens something
+ * (it has `href`, `to` or `onOpen`, so it always has a chevron) or it is
+ * static (it never has one); gui decides from the data, so rows in one list
+ * never differ. A row that opens something is a whole-row link, a row with a real action
  * has one outline button, and extra or destructive actions live in the "…"
  * menu and always confirm (Primer). Dates are data (Date or ISO), formatted
  * here. It takes no className and no row renderer, so two apps' lists cannot differ.
@@ -168,29 +179,32 @@ function ResourceList({
             className="relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 px-4 py-3"
           >
             <div className="min-w-0 space-y-1">
-              <div className="text-sm font-medium [overflow-wrap:anywhere]">
-                <RowTitle item={item} linkAs={linkAs} />
+              <div className="flex min-w-0 items-center gap-2">
+                <div className="min-w-0 truncate text-sm font-medium">
+                  <RowTitle item={item} linkAs={linkAs} />
+                </div>
+                {isPresent(item.status) ? (
+                  <StatusBadge status={item.status} />
+                ) : null}
               </div>
               {hasText(item.description) ? (
-                <p className="text-sm text-muted-foreground [overflow-wrap:anywhere]">
+                <p className="truncate text-sm text-muted-foreground">
                   {item.description}
                 </p>
               ) : null}
-              {isPresent(item.status) || stamps.length > 0 ? (
-                <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground tabular-nums">
-                  {isPresent(item.status) ? (
-                    <StatusBadge status={item.status} />
-                  ) : null}
-                  {stamps.map((stamp) => (
+              <MetaLine
+                items={[
+                  ...(item.meta ?? []),
+                  ...stamps.map((stamp) => (
                     <span
                       key={`${stamp.label ?? ""}${stamp.iso ?? stamp.text}`}
                     >
                       {hasText(stamp.label) ? `${stamp.label} ` : ""}
                       <time dateTime={stamp.iso}>{stamp.text}</time>
                     </span>
-                  ))}
-                </div>
-              ) : null}
+                  )),
+                ]}
+              />
             </div>
             {isPresent(item.action) || hasMenu || navigable ? (
               <div className="relative z-10 -my-1 flex shrink-0 items-center gap-1 self-start">

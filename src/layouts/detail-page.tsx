@@ -1,11 +1,15 @@
 import * as React from "react";
 
 import { Facts, type FactItem } from "../components/facts";
+import { StatusBadge } from "../components/status-badge";
 import { SectionHeader } from "../compositions/section-header";
 import { hasNode } from "../lib/present";
+import type { Status } from "../lib/status";
 import { Page, type PageProps } from "./page";
 
 interface DetailPageProps extends PageProps {
+  /** The record's status, as a StatusBadge under the title. */
+  state?: Status;
   /** One entity's attributes (at most 12), beside the body from `lg` up. */
   facts?: FactItem[];
   /** Heading of the related section; defaults to "Related". */
@@ -16,12 +20,38 @@ interface DetailPageProps extends PageProps {
 
 /**
  * The detail template: header, then the body next to a properties column,
- * then a related section at the end. The facts column holds attributes only;
- * links to other pages go in `related`.
+ * then a related section at the end. The properties column is a Facts list and holds
+ * attributes only (ids and client strings as `code` facts); links to other
+ * pages go in `related`. A record's body is flat sections, never cards inside
+ * cards.
  */
 const DetailPage = React.forwardRef<HTMLDivElement, DetailPageProps>(
-  ({ facts, relatedTitle = "Related", related, children, ...props }, ref) => (
-    <Page ref={ref} {...props}>
+  (
+    {
+      state,
+      meta,
+      facts,
+      relatedTitle = "Related",
+      related,
+      children,
+      ...props
+    },
+    ref,
+  ) => (
+    <Page
+      ref={ref}
+      meta={
+        state === undefined ? (
+          meta
+        ) : (
+          <>
+            <StatusBadge status={state} />
+            {meta}
+          </>
+        )
+      }
+      {...props}
+    >
       <div
         data-slot="detail-body"
         className={

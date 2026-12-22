@@ -1,7 +1,6 @@
 import * as React from "react";
 
 import { hasNode } from "../lib/present";
-import { cn } from "../lib/utils";
 import { Label } from "../primitives/label";
 import { FieldError } from "./field-error";
 
@@ -17,7 +16,13 @@ export interface FieldProps {
   label?: React.ReactNode;
   hint?: React.ReactNode;
   error?: React.ReactNode;
+  /** Sets the control's `required` attribute. Required fields carry no marker. */
   required?: boolean;
+  /**
+   * Marks the field "(optional)" after its label. The one convention
+   * (Polaris, Primer): mark optional fields only, never required ones.
+   */
+  optional?: boolean;
   /** Override the generated id wired to the label and control. */
   htmlFor?: string;
   /** A single form control (Input, Select, Textarea, …). */
@@ -31,7 +36,7 @@ export interface FieldProps {
  * `<div><Label/><Input/></div>` boilerplate repeated across every app.
  */
 const Field = React.forwardRef<HTMLDivElement, FieldProps>(
-  ({ label, hint, error, required, htmlFor, children }, ref) => {
+  ({ label, hint, error, required, optional, htmlFor, children }, ref) => {
     const generatedId = React.useId();
     const id = htmlFor ?? children.props.id ?? generatedId;
     const isRequired = required ?? children.props.required;
@@ -51,35 +56,26 @@ const Field = React.forwardRef<HTMLDivElement, FieldProps>(
     });
 
     return (
-      <div
-        ref={ref}
-        data-slot="field"
-        className="grid min-w-0 gap-x-6 gap-y-1.5 md:grid-cols-[11rem_minmax(0,1fr)] md:items-start"
-      >
+      <div ref={ref} data-slot="field" className="grid min-w-0 gap-1.5">
         {hasNode(label) ? (
           <Label
             htmlFor={id}
             className={
-              isDisabled === true
-                ? "cursor-not-allowed opacity-70 md:truncate md:whitespace-nowrap md:pt-2"
-                : "md:truncate md:whitespace-nowrap md:pt-2"
+              isDisabled === true ? "cursor-not-allowed opacity-70" : undefined
             }
           >
             {label}
-            {isRequired === true ? (
-              <span aria-hidden="true" className="text-destructive">
+            {optional === true ? (
+              <span className="font-normal text-muted-foreground">
                 {" "}
-                *
+                (optional)
               </span>
             ) : null}
           </Label>
         ) : null}
         <div
           data-slot="field-control"
-          className={cn(
-            "grid min-w-0 max-w-(--gui-measure-form) gap-1.5",
-            hasNode(label) ? null : "md:col-start-2",
-          )}
+          className="grid min-w-0 max-w-(--gui-measure-form) gap-1.5"
         >
           {control}
           {hasNode(hint) ? (

@@ -165,7 +165,11 @@ export {
   ActionMessage,
   type ActionMessageProps,
 } from "./components/action-message";
-export { StatusLine, type StatusLineProps } from "./components/status-line";
+export {
+  StatusLine,
+  type StatusLineAction,
+  type StatusLineProps,
+} from "./components/status-line";
 export {
   DecisionQueue,
   type DecisionQueueProps,
@@ -208,12 +212,8 @@ export {
 } from "./compositions/empty-state";
 export { SectionLabel } from "./primitives/section-label";
 export { Separator, type SeparatorProps } from "./primitives/separator";
-export {
-  Sheet,
-  SheetClose,
-  sheetVariants,
-  type SheetProps,
-} from "./primitives/sheet";
+export { DetailSheet, type DetailSheetProps } from "./components/detail-sheet";
+export { MetaLine, type MetaLineProps } from "./components/meta-line";
 export { Textarea, textareaVariants } from "./primitives/textarea";
 export { Checkbox } from "./primitives/checkbox";
 export {

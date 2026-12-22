@@ -21,7 +21,7 @@ export const TemporaryMode: Story = {
   args: {
     status: "pending",
     children: "Auto-approve on · 42:10 left",
-    action: { label: "Turn off" },
+    actions: [{ label: "Turn off" }],
   },
 };
 

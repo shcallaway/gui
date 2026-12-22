@@ -23,23 +23,6 @@ type Story = StoryObj<typeof meta>;
 
 export const SaveAndCancel: Story = {};
 
-export const WithDangerMenu: Story = {
-  args: {
-    menuLabel: "this policy",
-    menu: [
-      {
-        label: "Remove policy",
-        onSelect: noop,
-        confirm: {
-          title: "Remove this policy?",
-          description: "Calls it covered go back to the default.",
-          confirmLabel: "Remove",
-        },
-      },
-    ],
-  },
-};
-
 export const ChoiceGroupExample: Story = {
   render: function Render() {
     const [value, setValue] = React.useState("manual");
