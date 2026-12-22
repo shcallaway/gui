@@ -60,7 +60,7 @@ const TooltipContent = React.forwardRef<
       {shortcut && shortcut.length > 0 ? (
         <KbdGroup>
           {positional(shortcut, (key) => (
-            <Kbd className="h-4 min-w-4 text-2xs">{key}</Kbd>
+            <Kbd>{key}</Kbd>
           ))}
         </KbdGroup>
       ) : null}

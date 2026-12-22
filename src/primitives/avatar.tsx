@@ -31,7 +31,7 @@ export interface AvatarProps extends PlainProps<"span"> {
 
 const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
   (
-    { src, alt, size = 32, name, style, children, ...props },
+    { src, alt, size = 32, name, children, ...props },
     ref,
   ) => {
     const initialsStyle: React.CSSProperties =
@@ -53,7 +53,6 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
           height: size,
           fontSize: size * 0.38,
           ...initialsStyle,
-          ...style,
         }}
         {...props}
       >

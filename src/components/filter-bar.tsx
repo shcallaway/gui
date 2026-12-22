@@ -1,4 +1,3 @@
-import type { PlainProps } from "../lib/utils";
 import { Search } from "lucide-react";
 import * as React from "react";
 
@@ -7,14 +6,14 @@ import { cn } from "../lib/utils";
 import { Input } from "../primitives/input";
 
 interface FilterBarProps extends Omit<
-  PlainProps<"div">,
+  React.ComponentProps<"div">,
   "className" | "style"
 > {
   /**
    * The search field. Omit it for a bar of filters only. `aria-label` defaults
    * to "Search"; pass `value` and `onChange` to control it.
    */
-  search?: Omit<PlainProps<"input">, "size" | "type">;
+  search?: Omit<React.ComponentProps<"input">, "size" | "type">;
   /** Result count or the active-filter summary, pushed to the end. */
   trailing?: React.ReactNode;
 }
@@ -37,7 +36,7 @@ const FilterBar = React.forwardRef<HTMLDivElement, FilterBarProps>(
         <div
           data-slot="filter-bar-search"
           className={cn(
-            "relative min-w-0 sm:flex-1",
+            "relative min-w-0 sm:flex-1 [&_input]:pl-8",
             // Search spans the list it searches; beside filters it stops at 30rem.
             hasNode(children) ? "sm:max-w-120 sm:min-w-56" : null,
           )}
@@ -50,8 +49,7 @@ const FilterBar = React.forwardRef<HTMLDivElement, FilterBarProps>(
             type="search"
             aria-label="Search"
             {...search}
-            className={cn("pl-8", search.className)}
-          />
+                      />
         </div>
       ) : null}
       {hasNode(children) ? (

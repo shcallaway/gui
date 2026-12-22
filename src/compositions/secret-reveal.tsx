@@ -3,7 +3,6 @@ import * as React from "react";
 
 import { CodeBlock } from "../components/code-block";
 import { hasNode } from "../lib/present";
-import { cn } from "../lib/utils";
 import { Alert, AlertDescription, AlertTitle } from "../primitives/alert";
 
 interface SecretRevealProps extends Omit<
@@ -38,13 +37,12 @@ const SecretReveal = React.forwardRef<HTMLDivElement, SecretRevealProps>(
     <Alert
       ref={ref}
       variant="success"
-      className={cn("space-y-3")}
       {...props}
     >
       <div>
         <AlertTitle>{title}</AlertTitle>
         {hasNode(description) ? (
-          <AlertDescription className="text-muted-foreground">
+          <AlertDescription>
             {description}
           </AlertDescription>
         ) : null}

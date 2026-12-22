@@ -113,10 +113,10 @@ const CompactToolbar = React.forwardRef<
   HTMLDivElement,
   PlainProps<"div"> & { edge?: "top" | "bottom" }
 >(({ edge = "top", ...props }, ref) => (
-  <Toolbar
+  <div
     ref={ref}
     className={cn(
-      "flex-row items-center justify-between gap-2 px-3 py-2",
+      "flex min-w-0 flex-row items-center justify-between gap-2 px-3 py-2 [&>*]:min-w-0",
       edge === "top" ? "border-b border-border" : "border-t border-border",
     )}
     {...props}

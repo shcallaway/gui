@@ -57,7 +57,7 @@ function PageBody({
   children: React.ReactNode;
 }) {
   if (status === "loading") {
-    return <LoadingState className="min-h-40 py-0" aria-busy />;
+    return <LoadingState aria-busy />;
   }
   if (status === "error") {
     return (

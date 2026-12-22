@@ -47,7 +47,7 @@ const CopyField = React.forwardRef<HTMLDivElement, CopyFieldProps>(
         ref={ref}
         data-slot="copy-field"
         data-state={copied ? "copied" : "idle"}
-        className={cn("flex min-w-0 items-center gap-2")}
+        className={cn("flex min-w-0 items-center gap-2 [&>input]:flex-1 [&>input]:font-mono")}
         {...props}
       >
         <Input
@@ -60,7 +60,6 @@ const CopyField = React.forwardRef<HTMLDivElement, CopyFieldProps>(
           onFocus={(event) => {
             event.currentTarget.select();
           }}
-          className="flex-1 font-mono"
         />
         <BaseButton
           type="button"

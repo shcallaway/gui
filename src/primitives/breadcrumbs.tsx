@@ -36,7 +36,7 @@ const BreadcrumbItem = React.forwardRef<
 >((props, ref) => (
   <li
     ref={ref}
-    className={cn("flex min-w-0 items-center gap-1")}
+    className={cn("flex min-w-0 items-center gap-1 not-last:shrink-0")}
     {...props}
   />
 ));

@@ -1,4 +1,3 @@
-import type { PlainPropsWithoutRef } from "../lib/utils";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
@@ -26,7 +25,7 @@ const sheetVariants = cva(
 interface SheetProps
   extends
     Omit<
-      PlainPropsWithoutRef<typeof DialogPrimitive.Content>,
+      React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>,
       "title"
     >,
     VariantProps<typeof sheetVariants> {
@@ -55,6 +54,7 @@ const Sheet = React.forwardRef<
       open,
       onClose,
       side,
+      className,
       children,
       title,
       dismissible = true,
@@ -75,7 +75,7 @@ const Sheet = React.forwardRef<
         <DialogPrimitive.Content
           ref={ref}
           aria-describedby={undefined}
-          className={cn(sheetVariants({ side }))}
+          className={cn(sheetVariants({ side }), className)}
           onEscapeKeyDown={(event) => {
             onEscapeKeyDown?.(event);
             if (!dismissible) event.preventDefault();

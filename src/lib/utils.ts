@@ -22,12 +22,14 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+type DistributiveOmit<T, K extends PropertyKey> = T extends unknown
+  ? Omit<T, K>
+  : never;
+
 /** Props of an element or component minus `className` and `style`: gui parts cannot be restyled. */
-export type PlainProps<T extends React.ElementType> = Omit<
+export type PlainProps<T extends React.ElementType> = DistributiveOmit<
   React.ComponentProps<T>,
   "className" | "style"
 >;
-export type PlainPropsWithoutRef<T extends React.ElementType> = Omit<
-  React.ComponentPropsWithoutRef<T>,
-  "className" | "style"
->;
+export type PlainPropsWithoutRef<T extends React.ElementType> =
+  DistributiveOmit<React.ComponentPropsWithoutRef<T>, "className" | "style">;

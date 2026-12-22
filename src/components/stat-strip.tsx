@@ -3,7 +3,6 @@ import * as React from "react";
 
 import { positional } from "../lib/positional";
 import { hasNode } from "../lib/present";
-import { cn } from "../lib/utils";
 import { Stat, StatGrid, StatLabel, StatValue } from "./stat";
 
 interface StatStripItem {
@@ -33,7 +32,6 @@ const StatStrip = React.forwardRef<HTMLDivElement, StatStripProps>(
       columns={columnsFor(items.length)}
       ref={ref}
       data-slot="stat-strip"
-      className={cn("grid-cols-2")}
       {...props}
     >
       {positional(items, (item) => (

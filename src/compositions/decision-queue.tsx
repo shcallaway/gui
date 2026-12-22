@@ -173,7 +173,7 @@ function SelectionBar({
           : selectAllLabel(total, maxSelection)}
       </label>
       {selected.length > 0 ? (
-        <ActionBar pinned className="sm:justify-end">
+        <ActionBar pinned>
           {ordered.map((decision) => (
             <BaseButton
               key={decision.id}
@@ -251,7 +251,6 @@ function QueueRow({
                 toggle(item.id, value === true);
               }}
               aria-labelledby={`${selectId} ${titleId}`}
-              className="row-span-2 self-start mt-0.5 sm:row-span-1 sm:self-center sm:mt-0"
             />
           </>
         ) : null}

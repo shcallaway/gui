@@ -100,7 +100,6 @@ const BaseButton = React.forwardRef<HTMLButtonElement, BaseButtonProps>(
           <Spinner
             decorative
             size={spinnerSize}
-            className="text-current opacity-70"
           />
         ) : null}
         <Slottable>{children}</Slottable>

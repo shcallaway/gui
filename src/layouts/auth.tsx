@@ -8,9 +8,11 @@ import { PageDescription, PageTitle } from "../primitives/typography";
 
 const AuthCard = React.forwardRef<HTMLDivElement, PlainProps<"div">>(
   ({ children, ...props }, ref) => (
-    <Card ref={ref} className={cn("w-full max-w-sm")} {...props}>
-      <CardBody>{children}</CardBody>
-    </Card>
+    <div className="w-full max-w-sm">
+      <Card ref={ref} {...props}>
+        <CardBody>{children}</CardBody>
+      </Card>
+    </div>
   ),
 );
 AuthCard.displayName = "AuthCard";
@@ -50,13 +52,12 @@ interface AuthScreenProps extends Omit<PlainProps<"main">, "title"> {
   description?: React.ReactNode;
   icon?: React.ReactNode;
   footer?: React.ReactNode;
-  cardClassName?: string;
 }
 
 /** The auth template (shadcn's login block): a centred card on the page background. */
 const AuthScreen = React.forwardRef<HTMLElement, AuthScreenProps>(
   (
-    { title, description, icon, footer, cardClassName, children, ...props },
+    { title, description, icon, footer, children, ...props },
     ref,
   ) => (
     <main
@@ -65,7 +66,7 @@ const AuthScreen = React.forwardRef<HTMLElement, AuthScreenProps>(
       className="flex min-h-svh items-center justify-center bg-background px-4 py-12"
       {...props}
     >
-      <AuthCard className={cardClassName}>
+      <AuthCard>
         <AuthHeader>
           {hasNode(icon) ? (
             <div className="mx-auto flex size-9 items-center justify-center text-3xl [&>svg]:size-8">
@@ -74,7 +75,7 @@ const AuthScreen = React.forwardRef<HTMLElement, AuthScreenProps>(
           ) : null}
           <PageTitle align="center">{title}</PageTitle>
           {hasNode(description) ? (
-            <PageDescription className="text-center">
+            <PageDescription>
               {description}
             </PageDescription>
           ) : null}

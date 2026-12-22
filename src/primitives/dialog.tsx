@@ -153,8 +153,6 @@ export interface DialogProps extends Omit<
   onClose?: () => void;
   /** Shorthand only: see DialogContent `dismissible`. */
   dismissible?: boolean | undefined;
-  /** Shorthand only: classes for the content panel. */
-  className?: string;
   /** Shorthand only: any other DialogContent prop. */
   contentProps?: Omit<DialogContentProps, "children" | "title">;
   /** Shorthand only: ref to the content panel. */
@@ -194,7 +192,6 @@ function Dialog({
       <DialogContent
         ref={contentRef}
         dismissible={dismissible}
-        className={className}
         {...contentProps}
       >
         <DialogHeader>

@@ -65,7 +65,7 @@ const DocsPage = React.forwardRef<HTMLDivElement, DocsPageProps>(
   ) => {
     const showToc = (toc?.length ?? 0) >= 3;
     return (
-      <SitePage ref={ref} className={className} {...props}>
+      <SitePage ref={ref} {...props}>
         <div data-slot="docs-page-header" className="min-w-0 space-y-3">
           <PageHeader
             title={title}

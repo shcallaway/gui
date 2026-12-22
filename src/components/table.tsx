@@ -231,7 +231,7 @@ const SKELETON_WIDTHS = ["w-24", "w-16", "w-20", "w-12", "w-28", "w-14"];
 const TableSkeletonRows = ({ rows = 3, columns }: TableSkeletonRowsProps) => (
   <>
     {Array.from({ length: rows }, (_row, r) => (
-      <TableRow key={r} aria-hidden="true" className="hover:bg-transparent">
+      <TableRow key={r} aria-hidden="true">
         {Array.from({ length: columns }, (_column, c) => (
           <TableCell key={c}>
             <div
