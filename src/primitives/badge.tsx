@@ -1,85 +1,41 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
-import type { Tone } from "../lib/tone";
 import { cn } from "../lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex min-w-0 max-w-full w-fit items-center gap-1 rounded-md border font-medium leading-snug tabular-nums transition-colors [overflow-wrap:break-word]",
+  "inline-flex min-w-0 max-w-full w-fit items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium leading-snug tabular-nums transition-colors [overflow-wrap:break-word]",
   {
     variants: {
       variant: {
         default: "border-transparent bg-primary text-primary-foreground",
         secondary: "border-transparent bg-secondary text-secondary-foreground",
         outline: "text-foreground",
-        neutral: "border-transparent bg-secondary text-secondary-foreground",
-        // Status tones (shared with Alert, StatusDot, Toast) are an extension: shadcn has none.
-        destructive:
-          "border-transparent bg-destructive/10 text-[color-mix(in_oklab,var(--destructive)_80%,var(--foreground))]",
-        success:
-          "border-transparent bg-success/10 text-[color-mix(in_oklab,var(--success)_80%,var(--foreground))]",
-        warning:
-          "border-transparent bg-warning/10 text-[color-mix(in_oklab,var(--warning)_80%,var(--foreground))]",
-        info: "border-transparent bg-info/10 text-[color-mix(in_oklab,var(--info)_80%,var(--foreground))]",
-      },
-      size: {
-        sm: "px-1.5 py-px text-2xs",
-        default: "px-2 py-0.5 text-2xs",
-        lg: "px-2.5 py-0.5 text-xs",
       },
     },
     defaultVariants: {
-      variant: "default",
-      size: "default",
+      variant: "secondary",
     },
   },
 );
 
-/** The shared `tone` names, as the Badge variant that carries each one. */
-const toneVariant = {
-  neutral: "neutral",
-  info: "info",
-  success: "success",
-  warning: "warning",
-  danger: "destructive",
-} as const satisfies Record<Tone, string>;
-
 interface BadgeProps
-  extends React.ComponentProps<"span">, VariantProps<typeof badgeVariants> {
-  /**
-   * Status tone shared with Alert, StatusDot and Toast. When set it picks the
-   * matching variant (`danger` is the destructive tint) and wins over `variant`.
-   */
-  tone?: Tone;
-  /** Render a leading status dot in the badge's text color. */
-  dot?: boolean;
-}
+  extends
+    Omit<React.ComponentProps<"span">, "className" | "style">,
+    VariantProps<typeof badgeVariants> {}
 
+/**
+ * shadcn's Badge: a short neutral label (a count, a kind, a version). It has
+ * no status colours; a resource's status is a StatusBadge.
+ */
 const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
-  (
-    { className, variant, tone, size, dot = false, children, ...props },
-    ref,
-  ) => (
+  ({ variant, ...props }, ref) => (
     <span
       ref={ref}
       data-slot="badge"
-      data-tone={tone}
-      className={cn(
-        badgeVariants({ variant: tone ? toneVariant[tone] : variant, size }),
-        dot && "gap-1.5 pl-1.5",
-        className,
-      )}
+      className={cn(badgeVariants({ variant }))}
       {...props}
-    >
-      {dot ? (
-        <span
-          aria-hidden="true"
-          data-slot="badge-dot"
-          className="size-1.5 shrink-0 rounded-full bg-current"
-        />
-      ) : null}
-      {children}
-    </span>
+    />
   ),
 );
 Badge.displayName = "Badge";

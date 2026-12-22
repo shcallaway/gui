@@ -3,7 +3,6 @@ import * as React from "react";
 import { LoadingState } from "../components/loading-state";
 import { PageHeader } from "../components/page-header";
 import { hasNode, isPresent } from "../lib/present";
-import { cn } from "../lib/utils";
 import {
   Alert,
   AlertActions,
@@ -15,15 +14,19 @@ import { BaseButton } from "../primitives/button";
 /** Where a page's data is: usable, on its way, or failed. */
 type PageStatus = "ready" | "loading" | "error";
 
-interface PageProps extends Omit<React.ComponentProps<"div">, "title"> {
+interface PageProps extends Omit<
+  React.ComponentProps<"div">,
+  "title" | "className" | "style"
+> {
   title?: React.ReactNode;
   description?: React.ReactNode;
-  /** Header actions; at most one primary. */
-  actions?: React.ReactNode;
+  /**
+   * The page's one primary action (a Button), in the header's fixed slot.
+   * Row actions belong in a ResourceList, not here.
+   */
+  action?: React.ReactNode;
   /** One plain line under the header: a date, a status badge. */
   meta?: React.ReactNode;
-  /** A TabsList that switches views of this same page. */
-  tabs?: React.ReactNode;
   status?: PageStatus;
   /** The reason a failed load gives. */
   error?: React.ReactNode;
@@ -75,13 +78,11 @@ const Page = React.forwardRef<HTMLDivElement, PageProps>(
     {
       title,
       description,
-      actions,
+      action,
       meta,
-      tabs,
       status,
       error,
       onRetry,
-      className,
       children,
       ...props
     },
@@ -90,21 +91,17 @@ const Page = React.forwardRef<HTMLDivElement, PageProps>(
     <div
       ref={ref}
       data-slot="page"
-      className={cn(
-        "mx-auto flex w-full min-w-0 max-w-5xl flex-col gap-6",
-        className,
-      )}
+      className="mx-auto flex w-full min-w-0 max-w-5xl flex-col gap-6"
       {...props}
     >
-      {isPresent(title) || isPresent(description) || hasNode(actions) ? (
-        <PageHeader title={title} description={description} actions={actions} />
+      {isPresent(title) || isPresent(description) || hasNode(action) ? (
+        <PageHeader title={title} description={description} action={action} />
       ) : null}
       {hasNode(meta) ? (
         <div className="-mt-3 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
           {meta}
         </div>
       ) : null}
-      {tabs}
       <PageBody status={status} error={error} onRetry={onRetry}>
         {children}
       </PageBody>

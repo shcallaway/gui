@@ -4,7 +4,6 @@ import type * as React from "react";
 import { hasText } from "../lib/has-text";
 import { positional } from "../lib/positional";
 import { hasNode, isPresent } from "../lib/present";
-import { cn } from "../lib/utils";
 import { Avatar } from "../primitives/avatar";
 import {
   BreadcrumbCurrent,

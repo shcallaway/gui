@@ -3,9 +3,18 @@ import { cva } from "class-variance-authority";
 import * as React from "react";
 
 import { hasNode } from "../lib/present";
+import type { Status } from "../lib/status";
 import type { Tone } from "../lib/tone";
 import { cn } from "../lib/utils";
 import { StatusDot } from "./status-dot";
+
+const toneStatus = {
+  neutral: "off",
+  info: "pending",
+  success: "ok",
+  warning: "attention",
+  danger: "failing",
+} as const satisfies Record<Tone, Status>;
 
 const ToastViewport = React.forwardRef<
   HTMLDivElement,
@@ -101,7 +110,9 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
           {...props}
         >
           {tone ? (
-            <StatusDot tone={tone} className="mr-2 align-middle" />
+            <span className="mr-2 align-middle">
+              <StatusDot status={toneStatus[tone]} />
+            </span>
           ) : null}
           {hasNode(dimPrefix) ? (
             <span className="opacity-70">{dimPrefix}</span>
