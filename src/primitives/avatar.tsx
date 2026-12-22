@@ -4,7 +4,10 @@ import { hasText } from "../lib/has-text";
 import { cn } from "../lib/utils";
 
 function nameToInitials(name: string): string {
-  const parts = name.trim().split(/\s+/);
+  // Letters only: "s.h.callaway@gmail.com" reads "SH", never "S.".
+  const parts = name
+    .split(/[^\p{L}]+/u)
+    .filter((part) => part.length > 0);
   const first = parts[0] ?? "";
   const last = parts.at(-1) ?? first;
   if (parts.length === 1) return first.slice(0, 2).toUpperCase();

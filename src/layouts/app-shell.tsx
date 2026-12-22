@@ -77,9 +77,10 @@ interface AppShellBrand {
   href?: string;
 }
 
-/** The signed-in account. Name and email are required, so the avatar is never blank (initials of the name when there is no photo). */
+/** The signed-in account. The email is required, so the avatar is never blank (initials of the name, else of the email, when there is no photo). */
 interface AppShellUser {
-  name: string;
+  /** Optional: with no name the email shows once, on one line. */
+  name?: string;
   email: string;
   /** Photo; the avatar falls back to the initials of `name`. */
   avatarUrl?: string;
@@ -194,6 +195,9 @@ function ShellSidebar({
                       asChild
                       isActive={item.active ?? false}
                       aria-disabled={item.disabled === true ? true : undefined}
+                      {...(item.attention !== undefined && item.attention > 0
+                        ? { title: `${item.attention} need attention` }
+                        : {})}
                       onClick={() => {
                         setOpenMobile(false);
                       }}
@@ -209,6 +213,7 @@ function ShellSidebar({
                     </SidebarMenuButton>
                     {item.attention !== undefined && item.attention > 0 ? (
                       <SidebarMenuBadge
+                        tone="warning"
                         aria-label={`${item.attention} need attention`}
                       >
                         {item.attention}
@@ -231,17 +236,23 @@ function ShellSidebar({
                   className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
                 >
                   <Avatar
-                    name={user.name}
+                    name={hasText(user.name) ? user.name : user.email}
                     {...(hasText(user.avatarUrl)
                       ? { src: user.avatarUrl, alt: "" }
                       : {})}
                     size={32}
                   />
                   <div className="grid flex-1 text-left text-sm leading-tight">
-                    <span className="truncate font-medium">{user.name}</span>
-                    <span className="truncate text-xs text-muted-foreground">
-                      {user.email}
-                    </span>
+                    {hasText(user.name) ? (
+                      <>
+                        <span className="truncate font-medium">{user.name}</span>
+                        <span className="truncate text-xs text-muted-foreground">
+                          {user.email}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="truncate font-medium">{user.email}</span>
+                    )}
                   </div>
                   <ChevronsUpDown className="ml-auto size-4" />
                 </SidebarMenuButton>

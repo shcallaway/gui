@@ -11,9 +11,9 @@ export interface CodeBlockProps extends Omit<
 > {
   value: string;
   label?: React.ReactNode;
-  wrap?: boolean;
   copyLabel?: string;
   /**
+   * Long lines always wrap (GitHub, Primer): a block never scrolls sideways.
    * Cap the height and scroll inside (320px). Only for logs and other output
    * read from the bottom; code and payloads show in full, so a page never
    * holds a scroll box per block.
@@ -27,7 +27,6 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
       className,
       value,
       label,
-      wrap = false,
       copyLabel = "Copy",
       scroll = false,
       ...props
@@ -66,9 +65,8 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
         </div>
         <pre
           className={cn(
-            scroll ? "max-h-80 overflow-auto" : "overflow-x-auto",
-            "p-3 font-mono text-xs leading-relaxed text-foreground",
-            wrap ? "whitespace-pre-wrap break-words" : "whitespace-pre",
+            scroll ? "max-h-80 overflow-y-auto" : "",
+            "whitespace-pre-wrap break-words p-3 font-mono text-xs leading-relaxed text-foreground",
           )}
         >
           {value}

@@ -247,7 +247,7 @@ function ResourceList({
                 {hasMenu ? (
                   <OverflowMenu label={item.title} items={item.menu ?? []} />
                 ) : null}
-                {navigable && !isPresent(item.action) ? (
+                {navigable ? (
                   <ChevronRight
                     aria-hidden="true"
                     className="pointer-events-none size-4 text-muted-foreground"
