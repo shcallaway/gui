@@ -29,7 +29,10 @@ export interface AvatarProps extends React.ComponentProps<"span"> {
 }
 
 const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
-  ({ className, src, alt, size = 32, name, style, children, ...props }, ref) => {
+  (
+    { className, src, alt, size = 32, name, style, children, ...props },
+    ref,
+  ) => {
     const initialsStyle: React.CSSProperties =
       hasText(name) && !hasText(src)
         ? {
@@ -55,7 +58,11 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
         {...props}
       >
         {hasText(src) ? (
-          <img src={src} alt={alt ?? ""} className="aspect-square h-full w-full object-cover" />
+          <img
+            src={src}
+            alt={alt ?? ""}
+            className="aspect-square h-full w-full object-cover"
+          />
         ) : (
           fallback
         )}
