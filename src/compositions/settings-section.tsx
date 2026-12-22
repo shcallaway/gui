@@ -1,12 +1,10 @@
 import * as React from "react";
 
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 import { SectionHeader } from "./section-header";
 
-interface SettingsSectionProps extends Omit<
-  React.ComponentProps<"section">,
-  "title"
-> {
+interface SettingsSectionProps extends Omit<PlainProps<"section">, "title"> {
   title: React.ReactNode;
   /** Only when it says what the heading does not. */
   description?: React.ReactNode;
@@ -18,11 +16,11 @@ interface SettingsSectionProps extends Omit<
  * themselves at form width, lists fill the page. Drop several into a SettingsPage.
  */
 const SettingsSection = React.forwardRef<HTMLElement, SettingsSectionProps>(
-  ({ className, title, description, children, ...props }, ref) => (
+  ({ title, description, children, ...props }, ref) => (
     <section
       ref={ref}
       data-slot="settings-section"
-      className={cn("grid min-w-0 gap-3", className)}
+      className={cn("grid min-w-0 gap-3")}
       {...props}
     >
       <SectionHeader title={title} description={description} />

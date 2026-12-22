@@ -30,7 +30,7 @@ export const Stack: Story = {
         <ToastAction>Undo</ToastAction>
         <ToastClose />
       </Toast>
-      <Toast className="flex gap-2.5">
+      <Toast>
         <CircleCheck
           aria-hidden="true"
           className="mt-0.5 size-4 shrink-0 text-success"
@@ -41,7 +41,7 @@ export const Stack: Story = {
         </div>
         <ToastClose />
       </Toast>
-      <Toast className="flex gap-2.5">
+      <Toast>
         <CircleAlert
           aria-hidden="true"
           className="mt-0.5 size-4 shrink-0 text-destructive"
@@ -74,7 +74,7 @@ export const InViewport: Story = {
 
 export const Empty: Story = {
   render: () => (
-    <Toast className="w-[22rem]">
+    <Toast>
       <ToastTitle>Saved</ToastTitle>
     </Toast>
   ),
@@ -82,7 +82,7 @@ export const Empty: Story = {
 
 export const LongText: Story = {
   render: () => (
-    <Toast className="w-[22rem]">
+    <Toast>
       <ToastTitle>
         LongUnbrokenToastTitleThatMustWrapInsideTheToastAtAnyWidth
       </ToastTitle>
@@ -96,7 +96,7 @@ export const LongText: Story = {
 
 export const ErrorState: Story = {
   render: () => (
-    <Toast tone="danger" className="w-[22rem]">
+    <Toast tone="danger">
       <ToastTitle>Couldn’t save changes</ToastTitle>
       <ToastDescription>Check your connection and try again.</ToastDescription>
       <ToastAction>Retry</ToastAction>

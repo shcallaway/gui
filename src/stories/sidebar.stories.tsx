@@ -37,9 +37,7 @@ export const Default: Story = {
   render: () => (
     <SidebarProvider>
       <Sidebar>
-        <SidebarHeader className="px-4 py-3 font-semibold">
-          Example
-        </SidebarHeader>
+        <SidebarHeader>Example</SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
             <SidebarGroupLabel>Workspace</SidebarGroupLabel>
@@ -62,9 +60,7 @@ export const Default: Story = {
             </SidebarGroupContent>
           </SidebarGroup>
         </SidebarContent>
-        <SidebarFooter className="px-4 py-3 text-sm">
-          ada@example.com
-        </SidebarFooter>
+        <SidebarFooter>ada@example.com</SidebarFooter>
       </Sidebar>
       <SidebarInset>
         <header className="flex h-16 items-center gap-2 border-b px-4">

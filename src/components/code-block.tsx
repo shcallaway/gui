@@ -2,13 +2,11 @@ import { Check, Copy } from "lucide-react";
 import * as React from "react";
 
 import { useCopy } from "../lib/use-copy";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 import { BaseButton } from "../primitives/button";
 
-export interface CodeBlockProps extends Omit<
-  React.ComponentProps<"div">,
-  "children"
-> {
+export interface CodeBlockProps extends Omit<PlainProps<"div">, "children"> {
   value: string;
   label?: React.ReactNode;
   copyLabel?: string;
@@ -22,17 +20,14 @@ export interface CodeBlockProps extends Omit<
 }
 
 const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
-  (
-    { className, value, label, copyLabel = "Copy", scroll = false, ...props },
-    ref,
-  ) => {
+  ({ value, label, copyLabel = "Copy", scroll = false, ...props }, ref) => {
     const { copied, copy } = useCopy();
 
     return (
       <div
         ref={ref}
         data-slot="code-block"
-        className={cn("overflow-hidden rounded-lg bg-muted/40", className)}
+        className={cn("overflow-hidden rounded-lg bg-muted/40")}
         {...props}
       >
         <div className="flex items-center justify-between gap-3 px-3 py-2">

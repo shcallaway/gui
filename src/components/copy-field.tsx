@@ -3,12 +3,13 @@ import * as React from "react";
 
 import { hasText } from "../lib/has-text";
 import { useCopy } from "../lib/use-copy";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 import { BaseButton } from "../primitives/button";
 import { Input } from "../primitives/input";
 
 interface CopyFieldProps extends Omit<
-  React.ComponentProps<"div">,
+  PlainProps<"div">,
   "children" | "onCopy"
 > {
   /** The text shown and copied. */
@@ -30,7 +31,6 @@ interface CopyFieldProps extends Omit<
 const CopyField = React.forwardRef<HTMLDivElement, CopyFieldProps>(
   (
     {
-      className,
       value,
       label,
       copyLabel = "Copy",
@@ -47,7 +47,9 @@ const CopyField = React.forwardRef<HTMLDivElement, CopyFieldProps>(
         ref={ref}
         data-slot="copy-field"
         data-state={copied ? "copied" : "idle"}
-        className={cn("flex min-w-0 items-center gap-2", className)}
+        className={cn(
+          "flex min-w-0 items-center gap-2 [&>input]:flex-1 [&>input]:font-mono",
+        )}
         {...props}
       >
         <Input
@@ -60,7 +62,6 @@ const CopyField = React.forwardRef<HTMLDivElement, CopyFieldProps>(
           onFocus={(event) => {
             event.currentTarget.select();
           }}
-          className="flex-1 font-mono"
         />
         <BaseButton
           type="button"

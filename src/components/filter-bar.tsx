@@ -36,7 +36,7 @@ const FilterBar = React.forwardRef<HTMLDivElement, FilterBarProps>(
         <div
           data-slot="filter-bar-search"
           className={cn(
-            "relative min-w-0 sm:flex-1",
+            "relative min-w-0 sm:flex-1 [&_input]:pl-8",
             // Search spans the list it searches; beside filters it stops at 30rem.
             hasNode(children) ? "sm:max-w-120 sm:min-w-56" : null,
           )}
@@ -45,12 +45,7 @@ const FilterBar = React.forwardRef<HTMLDivElement, FilterBarProps>(
             aria-hidden="true"
             className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground"
           />
-          <Input
-            type="search"
-            aria-label="Search"
-            {...search}
-            className={cn("pl-8", search.className)}
-          />
+          <Input type="search" aria-label="Search" {...search} />
         </div>
       ) : null}
       {hasNode(children) ? (

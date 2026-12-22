@@ -1,6 +1,7 @@
 import * as CheckboxPrimitive from "@radix-ui/react-checkbox";
 import * as React from "react";
 
+import type { PlainPropsWithoutRef } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 /**
@@ -9,13 +10,12 @@ import { cn } from "../lib/utils";
  */
 const Checkbox = React.forwardRef<
   React.ComponentRef<typeof CheckboxPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>
->(({ className, ...props }, ref) => (
+  PlainPropsWithoutRef<typeof CheckboxPrimitive.Root>
+>((props, ref) => (
   <CheckboxPrimitive.Root
     ref={ref}
     className={cn(
       "peer group/checkbox relative size-4 shrink-0 touch:tap-target rounded-[4px] border border-input shadow-xs transition-shadow outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground",
-      className,
     )}
     {...props}
   >

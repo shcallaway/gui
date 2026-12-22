@@ -12,24 +12,16 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  render: () => <SectionLabel className="w-96">Waiting</SectionLabel>,
+  render: () => <SectionLabel>Waiting</SectionLabel>,
 };
 
 export const WithCount: Story = {
-  render: () => (
-    <SectionLabel className="w-96" count={4}>
-      Waiting
-    </SectionLabel>
-  ),
+  render: () => <SectionLabel count={4}>Waiting</SectionLabel>,
 };
 
 export const WithRightSlot: Story = {
   render: () => (
-    <SectionLabel
-      className="w-96"
-      count={12}
-      right={<span>updated 2m ago</span>}
-    >
+    <SectionLabel count={12} right={<span>updated 2m ago</span>}>
       Sessions
     </SectionLabel>
   ),

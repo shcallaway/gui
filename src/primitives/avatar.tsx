@@ -1,6 +1,7 @@
 import * as React from "react";
 
 import { hasText } from "../lib/has-text";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 function nameToInitials(name: string): string {
@@ -18,7 +19,7 @@ function nameToHue(name: string): number {
   return h;
 }
 
-export interface AvatarProps extends React.ComponentProps<"span"> {
+export interface AvatarProps extends PlainProps<"span"> {
   /** Image source; falls back to `name` initials or `children` when absent. */
   src?: string;
   alt?: string;
@@ -29,10 +30,7 @@ export interface AvatarProps extends React.ComponentProps<"span"> {
 }
 
 const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
-  (
-    { className, src, alt, size = 32, name, style, children, ...props },
-    ref,
-  ) => {
+  ({ src, alt, size = 32, name, children, ...props }, ref) => {
     const initialsStyle: React.CSSProperties =
       hasText(name) && !hasText(src)
         ? {
@@ -46,14 +44,12 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
         ref={ref}
         className={cn(
           "relative flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full bg-muted font-medium tracking-wide text-muted-foreground",
-          className,
         )}
         style={{
           width: size,
           height: size,
           fontSize: size * 0.38,
           ...initialsStyle,
-          ...style,
         }}
         {...props}
       >

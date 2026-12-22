@@ -3,6 +3,7 @@ import * as React from "react";
 
 import { positional } from "../lib/positional";
 import { isPresent } from "../lib/present";
+import type { PlainProps, PlainPropsWithoutRef } from "../lib/utils";
 import { cn } from "../lib/utils";
 import { Kbd, KbdGroup } from "./kbd";
 
@@ -12,16 +13,15 @@ const DropdownMenuGroup = DropdownMenuPrimitive.Group;
 
 const DropdownMenuContent = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content>
->(({ className, sideOffset = 4, align = "end", ...props }, ref) => (
+  PlainPropsWithoutRef<typeof DropdownMenuPrimitive.Content>
+>(({ sideOffset = 4, align = "end", ...props }, ref) => (
   <DropdownMenuPrimitive.Portal>
     <DropdownMenuPrimitive.Content
       ref={ref}
       sideOffset={sideOffset}
       align={align}
       className={cn(
-        "z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-[10rem] max-w-[calc(100vw-1rem)] overflow-x-hidden overflow-y-auto overscroll-contain rounded-md border bg-popover p-1 text-popover-foreground shadow-md",
-        className,
+        "z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-56 max-w-72 overflow-x-hidden overflow-y-auto overscroll-contain rounded-md border bg-popover p-1 text-popover-foreground shadow-md",
       )}
       {...props}
     />
@@ -35,14 +35,12 @@ DropdownMenuContent.displayName = DropdownMenuPrimitive.Content.displayName;
  */
 const DropdownMenuShortcut = ({
   keys,
-  className,
   children,
   ...props
-}: React.ComponentProps<"span"> & { keys?: string[] }) => (
+}: PlainProps<"span"> & { keys?: string[] }) => (
   <span
     className={cn(
       "ml-auto flex shrink-0 items-center pl-4 text-xs text-muted-foreground",
-      className,
     )}
     {...props}
   >
@@ -61,7 +59,7 @@ DropdownMenuShortcut.displayName = "DropdownMenuShortcut";
 
 const DropdownMenuItem = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.Item>,
-  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item> & {
+  PlainPropsWithoutRef<typeof DropdownMenuPrimitive.Item> & {
     variant?: "default" | "destructive";
     /**
      * Optional trailing shortcut: an array of keys renders Kbd chips,
@@ -69,7 +67,7 @@ const DropdownMenuItem = React.forwardRef<
      */
     shortcut?: string[] | React.ReactNode;
   }
->(({ className, variant = "default", shortcut, children, ...props }, ref) => (
+>(({ variant = "default", shortcut, children, ...props }, ref) => (
   <DropdownMenuPrimitive.Item
     ref={ref}
     className={cn(
@@ -77,7 +75,6 @@ const DropdownMenuItem = React.forwardRef<
       variant === "destructive" &&
         "text-destructive focus:bg-destructive/10 focus:text-destructive",
       isPresent(shortcut) && "gap-2",
-      className,
     )}
     {...props}
   >
@@ -99,13 +96,12 @@ DropdownMenuItem.displayName = DropdownMenuPrimitive.Item.displayName;
 
 const DropdownMenuLabel = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.Label>,
-  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Label>
->(({ className, ...props }, ref) => (
+  PlainPropsWithoutRef<typeof DropdownMenuPrimitive.Label>
+>((props, ref) => (
   <DropdownMenuPrimitive.Label
     ref={ref}
     className={cn(
       "min-w-0 px-2.5 py-1.5 text-2xs font-medium uppercase tracking-[0.09em] text-faint [overflow-wrap:anywhere]",
-      className,
     )}
     {...props}
   />
@@ -114,11 +110,11 @@ DropdownMenuLabel.displayName = DropdownMenuPrimitive.Label.displayName;
 
 const DropdownMenuSeparator = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.Separator>,
-  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Separator>
->(({ className, ...props }, ref) => (
+  PlainPropsWithoutRef<typeof DropdownMenuPrimitive.Separator>
+>((props, ref) => (
   <DropdownMenuPrimitive.Separator
     ref={ref}
-    className={cn("-mx-1 my-1 h-px bg-border", className)}
+    className={cn("-mx-1 my-1 h-px bg-border")}
     {...props}
   />
 ));

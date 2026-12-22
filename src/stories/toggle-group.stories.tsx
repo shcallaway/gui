@@ -46,7 +46,6 @@ function SegmentedDemo() {
         onValueChange={(v) => {
           if (v !== "") setValue(v);
         }}
-        className="w-48"
       >
         <ToggleGroupItem value="left">L</ToggleGroupItem>
         <ToggleGroupItem value="center">C</ToggleGroupItem>

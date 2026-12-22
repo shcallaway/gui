@@ -1,11 +1,12 @@
 import * as React from "react";
 
 import { hasNode } from "../lib/present";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 const gutter = "mx-auto w-full max-w-5xl px-4 sm:px-6";
 
-interface SiteHeaderProps extends React.ComponentProps<"header"> {
+interface SiteHeaderProps extends PlainProps<"header"> {
   /** The site name or logo; usually a link home. */
   brand: React.ReactNode;
   /** Top-level links (a few `<a>`s); they stay in one row. */
@@ -20,13 +21,12 @@ interface SiteHeaderProps extends React.ComponentProps<"header"> {
  * AppShell.
  */
 const SiteHeader = React.forwardRef<HTMLElement, SiteHeaderProps>(
-  ({ brand, actions, className, children, ...props }, ref) => (
+  ({ brand, actions, children, ...props }, ref) => (
     <header
       ref={ref}
       data-slot="site-header"
       className={cn(
         "sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60",
-        className,
       )}
       {...props}
     >
@@ -46,26 +46,25 @@ const SiteHeader = React.forwardRef<HTMLElement, SiteHeaderProps>(
 SiteHeader.displayName = "SiteHeader";
 
 /** The content-site footer: one muted line of copy and links. */
-const SiteFooter = React.forwardRef<
-  HTMLElement,
-  React.ComponentProps<"footer">
->(({ className, children, ...props }, ref) => (
-  <footer
-    ref={ref}
-    data-slot="site-footer"
-    className={cn("mt-auto border-t", className)}
-    {...props}
-  >
-    <div
-      className={cn(
-        gutter,
-        "flex flex-wrap items-center justify-between gap-2 py-6 text-sm text-muted-foreground",
-      )}
+const SiteFooter = React.forwardRef<HTMLElement, PlainProps<"footer">>(
+  ({ children, ...props }, ref) => (
+    <footer
+      ref={ref}
+      data-slot="site-footer"
+      className={cn("mt-auto border-t")}
+      {...props}
     >
-      {children}
-    </div>
-  </footer>
-));
+      <div
+        className={cn(
+          gutter,
+          "flex flex-wrap items-center justify-between gap-2 py-6 text-sm text-muted-foreground",
+        )}
+      >
+        {children}
+      </div>
+    </footer>
+  ),
+);
 SiteFooter.displayName = "SiteFooter";
 
 /**
@@ -74,15 +73,15 @@ SiteFooter.displayName = "SiteFooter";
  */
 const SiteShell = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<"div"> & {
+  PlainProps<"div"> & {
     header?: React.ReactNode;
     footer?: React.ReactNode;
   }
->(({ header, footer, className, children, ...props }, ref) => (
+>(({ header, footer, children, ...props }, ref) => (
   <div
     ref={ref}
     data-slot="site-shell"
-    className={cn("flex min-h-svh flex-col bg-background", className)}
+    className={cn("flex min-h-svh flex-col bg-background")}
     {...props}
   >
     {header}
@@ -93,12 +92,12 @@ const SiteShell = React.forwardRef<
 SiteShell.displayName = "SiteShell";
 
 /** The page column of a content site. */
-const SitePage = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>(
-  ({ className, ...props }, ref) => (
+const SitePage = React.forwardRef<HTMLDivElement, PlainProps<"div">>(
+  (props, ref) => (
     <div
       ref={ref}
       data-slot="site-page"
-      className={cn(gutter, "flex flex-col gap-10 py-10 sm:py-14", className)}
+      className={cn(gutter, "flex flex-col gap-10 py-10 sm:py-14")}
       {...props}
     />
   ),

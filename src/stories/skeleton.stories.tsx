@@ -15,8 +15,8 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: () => (
     <div className="flex flex-col gap-3">
-      <Skeleton className="h-8 w-48" />
-      <Skeleton className="h-24 w-full max-w-md" />
+      <Skeleton />
+      <Skeleton />
     </div>
   ),
 };

@@ -24,16 +24,12 @@ export const Default: Story = {
             Billing
           </TabsTrigger>
         </TabsList>
-        <TabsContent value="overview" className="text-ui text-muted-foreground">
+        <TabsContent value="overview">
           Arrow keys move between tabs; the selected tab lifts onto a raised
           surface.
         </TabsContent>
-        <TabsContent value="activity" className="text-ui text-muted-foreground">
-          Recent activity.
-        </TabsContent>
-        <TabsContent value="settings" className="text-ui text-muted-foreground">
-          Workspace settings.
-        </TabsContent>
+        <TabsContent value="activity">Recent activity.</TabsContent>
+        <TabsContent value="settings">Workspace settings.</TabsContent>
       </Tabs>
       <Tabs defaultValue="code">
         <TabsList>
@@ -58,16 +54,10 @@ export const Default: Story = {
 export const FullWidth: Story = {
   render: () => (
     <Tabs defaultValue="week" className="w-80">
-      <TabsList className="flex w-full">
-        <TabsTrigger value="day" className="flex-1">
-          Day
-        </TabsTrigger>
-        <TabsTrigger value="week" className="flex-1">
-          Week
-        </TabsTrigger>
-        <TabsTrigger value="month" className="flex-1">
-          Month
-        </TabsTrigger>
+      <TabsList>
+        <TabsTrigger value="day">Day</TabsTrigger>
+        <TabsTrigger value="week">Week</TabsTrigger>
+        <TabsTrigger value="month">Month</TabsTrigger>
       </TabsList>
     </Tabs>
   ),

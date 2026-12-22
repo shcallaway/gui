@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 const badgeVariants = cva(
@@ -21,7 +22,7 @@ const badgeVariants = cva(
 
 interface BadgeProps
   extends
-    Omit<React.ComponentProps<"span">, "className" | "style">,
+    Omit<PlainProps<"span">, "className" | "style">,
     VariantProps<typeof badgeVariants> {}
 
 /**

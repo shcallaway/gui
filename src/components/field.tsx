@@ -1,6 +1,7 @@
 import * as React from "react";
 
 import { hasNode } from "../lib/present";
+import { cn } from "../lib/utils";
 import { Checkbox } from "../primitives/checkbox";
 import { Label } from "../primitives/label";
 import { FieldError } from "./field-error";
@@ -60,15 +61,11 @@ const Field = React.forwardRef<HTMLDivElement, FieldProps>(
         <div
           ref={ref}
           data-slot="field"
-          className="grid min-w-0 grid-cols-[auto_1fr] items-start gap-x-3 gap-y-1"
+          className="grid min-w-0 grid-cols-[auto_1fr] items-start gap-x-3 gap-y-1 [&_label]:leading-5"
         >
           <div className="flex pt-0.5">{control}</div>
           <div className="grid min-w-0 gap-1">
-            {hasNode(label) ? (
-              <Label htmlFor={id} className="leading-5">
-                {label}
-              </Label>
-            ) : null}
+            {hasNode(label) ? <Label htmlFor={id}>{label}</Label> : null}
             {hasNode(hint) ? (
               <p
                 id={hintId}
@@ -84,17 +81,16 @@ const Field = React.forwardRef<HTMLDivElement, FieldProps>(
     }
 
     return (
-      <div ref={ref} data-slot="field" className="grid min-w-0 gap-1.5">
-        {hasNode(label) ? (
-          <Label
-            htmlFor={id}
-            className={
-              isDisabled === true ? "cursor-not-allowed opacity-70" : undefined
-            }
-          >
-            {label}
-          </Label>
-        ) : null}
+      <div
+        ref={ref}
+        data-slot="field"
+        className={cn(
+          "grid min-w-0 gap-1.5",
+          isDisabled === true &&
+            "[&_label]:cursor-not-allowed [&_label]:opacity-70",
+        )}
+      >
+        {hasNode(label) ? <Label htmlFor={id}>{label}</Label> : null}
         <div data-slot="field-control" className="grid min-w-0 gap-1.5">
           {control}
           {hasNode(hint) ? (

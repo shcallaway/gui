@@ -7,6 +7,7 @@ import {
 } from "../components/overflow-menu";
 import { PageHeader } from "../components/page-header";
 import { hasNode, isPresent } from "../lib/present";
+import type { PlainProps } from "../lib/utils";
 import {
   Alert,
   AlertActions,
@@ -19,7 +20,7 @@ import { BaseButton } from "../primitives/button";
 type PageStatus = "ready" | "loading" | "error";
 
 interface PageProps extends Omit<
-  React.ComponentProps<"div">,
+  PlainProps<"div">,
   "title" | "className" | "style"
 > {
   title?: React.ReactNode;
@@ -56,7 +57,7 @@ function PageBody({
   children: React.ReactNode;
 }) {
   if (status === "loading") {
-    return <LoadingState className="min-h-40 py-0" aria-busy />;
+    return <LoadingState aria-busy />;
   }
   if (status === "error") {
     return (

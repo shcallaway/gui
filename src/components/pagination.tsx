@@ -1,13 +1,11 @@
 import * as React from "react";
 
 import { isPresent } from "../lib/present";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 import { BaseButton } from "../primitives/button";
 
-interface PaginationProps extends Omit<
-  React.ComponentProps<"nav">,
-  "onChange"
-> {
+interface PaginationProps extends Omit<PlainProps<"nav">, "onChange"> {
   /** Current page, starting at 1. */
   page: number;
   pageCount: number;
@@ -27,16 +25,7 @@ interface PaginationProps extends Omit<
  */
 const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
   (
-    {
-      className,
-      page,
-      pageCount,
-      total,
-      pageSize,
-      onPageChange,
-      hrefFor,
-      ...props
-    },
+    { page, pageCount, total, pageSize, onPageChange, hrefFor, ...props },
     ref,
   ) => {
     const hasRange = isPresent(total) && isPresent(pageSize) && total > 0;
@@ -76,7 +65,6 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
         data-slot="pagination"
         className={cn(
           "flex min-w-0 items-center justify-between gap-3 text-ui text-muted-foreground tabular-nums",
-          className,
         )}
         {...props}
       >

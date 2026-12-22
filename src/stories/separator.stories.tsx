@@ -15,7 +15,7 @@ export const Horizontal: Story = {
   render: () => (
     <div className="w-64">
       <p className="text-sm">Above</p>
-      <Separator className="my-3" />
+      <Separator />
       <p className="text-sm">Below</p>
     </div>
   ),

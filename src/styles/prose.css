@@ -340,8 +340,7 @@ ol.gui-steps {
   border-radius: calc(var(--radius) - 5px);
   background: var(--muted);
 }
-.gui-prose[data-variant="reading"]
-  pre:not(.gui-code pre, [data-slot="code-block"] pre) {
+.gui-prose[data-variant="reading"] pre:not(.gui-code pre, [data-slot="code-block"] pre) {
   padding: 0.875rem 1.125rem;
   border: 0;
   border-radius: calc(var(--radius) + 2px);

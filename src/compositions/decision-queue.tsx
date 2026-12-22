@@ -13,6 +13,7 @@ import {
 import { isUserCancel, messageOf } from "../lib/action";
 import { hasText } from "../lib/has-text";
 import { hasNode } from "../lib/present";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 import { BaseButton } from "../primitives/button";
 import { Checkbox } from "../primitives/checkbox";
@@ -48,10 +49,7 @@ interface QueueItem {
   blockedReason?: React.ReactNode;
 }
 
-interface DecisionQueueProps extends Omit<
-  React.ComponentProps<"section">,
-  "children"
-> {
+interface DecisionQueueProps extends Omit<PlainProps<"section">, "children"> {
   /** Accessible name of the queue, e.g. "Waiting for you". */
   label: string;
   items: QueueItem[];
@@ -172,7 +170,7 @@ function SelectionBar({
           : selectAllLabel(total, maxSelection)}
       </label>
       {selected.length > 0 ? (
-        <ActionBar pinned className="sm:justify-end">
+        <ActionBar pinned>
           {ordered.map((decision) => (
             <BaseButton
               key={decision.id}
@@ -250,7 +248,6 @@ function QueueRow({
                 toggle(item.id, value === true);
               }}
               aria-labelledby={`${selectId} ${titleId}`}
-              className="row-span-2 self-start mt-0.5 sm:row-span-1 sm:self-center sm:mt-0"
             />
           </>
         ) : null}
@@ -331,7 +328,6 @@ function DecisionQueue({
   empty,
   linkAs: LinkAs,
   maxSelection = 100,
-  className,
   ...props
 }: DecisionQueueProps) {
   const queueId = React.useId();
@@ -378,7 +374,7 @@ function DecisionQueue({
     <section
       aria-label={label}
       data-slot="decision-queue"
-      className={cn("flex min-w-0 flex-col gap-3", className)}
+      className={cn("flex min-w-0 flex-col gap-3")}
       {...props}
     >
       {hasNode(status) ? (

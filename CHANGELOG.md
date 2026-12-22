@@ -1,5 +1,11 @@
 # @shcallaway/gui
 
+## 4.0.0-next.18
+
+Parts can't be restyled (Polaris model). Exports: 0 removed, 0 added. Props removed: `className` and `style` from every exported part (types; shadcn-derived parts included), plus `AuthScreen cardClassName`, `Dialog className`, `Table containerClassName`. Added: none. `Table stickyHeader` now scrolls inside a fixed 70svh region.
+
+- gui keeps its own internal styling; a part takes no className or style, so an app cannot restyle it.
+
 ## 4.0.0-next.17
 
 Round 6 (phone fixes). Exports and props: 0 removed, 0 added; four per-part spacing and surface choices removed.

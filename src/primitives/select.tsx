@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 const selectVariants = cva(
@@ -33,12 +34,11 @@ const selectVariants = cva(
  */
 const Select = React.forwardRef<
   HTMLSelectElement,
-  Omit<React.ComponentProps<"select">, "size"> &
-    VariantProps<typeof selectVariants>
->(({ className, variant, size, children, ...props }, ref) => (
+  Omit<PlainProps<"select">, "size"> & VariantProps<typeof selectVariants>
+>(({ variant, size, children, ...props }, ref) => (
   <select
     ref={ref}
-    className={cn(selectVariants({ variant, size }), className)}
+    className={cn(selectVariants({ variant, size }))}
     {...props}
   >
     {children}

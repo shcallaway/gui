@@ -20,7 +20,7 @@ type Story = StoryObj<typeof meta>;
 
 const form = (
   <Card>
-    <CardBody className="space-y-4">
+    <CardBody>
       <Field label="Display name">
         <Input defaultValue="Jordan Lee" />
       </Field>

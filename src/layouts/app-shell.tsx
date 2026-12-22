@@ -230,10 +230,7 @@ function ShellSidebar({
           <SidebarMenuItem>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <SidebarMenuButton
-                  size="lg"
-                  className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
-                >
+                <SidebarMenuButton size="lg">
                   <Avatar
                     name={hasText(user.name) ? user.name : user.email}
                     {...(hasText(user.avatarUrl)
@@ -259,14 +256,11 @@ function ShellSidebar({
                 </SidebarMenuButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent
-                className="min-w-56 max-w-72"
                 side={isMobile ? "bottom" : "right"}
                 align="end"
                 sideOffset={4}
               >
-                <DropdownMenuLabel className="truncate font-normal text-muted-foreground">
-                  {user.email}
-                </DropdownMenuLabel>
+                <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
                 {user.menu}
                 {user.onSignOut ? (
                   <>
@@ -325,7 +319,7 @@ function ShellBreadcrumb({
           const last = index === items.length - 1;
           const target = crumb.to ?? crumb.href;
           return (
-            <BreadcrumbItem className={last ? "" : "shrink-0"}>
+            <BreadcrumbItem>
               {last || !hasText(target) ? (
                 <BreadcrumbCurrent>{crumb.label}</BreadcrumbCurrent>
               ) : (
@@ -358,10 +352,10 @@ function AppShell({
   return (
     <SidebarProvider defaultOpen={defaultOpen}>
       <ShellSidebar brand={brand} nav={nav} user={user} linkAs={linkAs} />
-      <SidebarInset className="min-w-0">
-        <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
-          <SidebarTrigger className="-ml-1" />
-          <Separator orientation="vertical" className="mr-2 h-4" />
+      <SidebarInset>
+        <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4 [&>[aria-orientation=vertical]]:mr-2 [&>[aria-orientation=vertical]]:h-4">
+          <SidebarTrigger />
+          <Separator orientation="vertical" />
           {breadcrumb !== undefined && breadcrumb.length > 0 ? (
             <ShellBreadcrumb items={breadcrumb} linkAs={linkAs} />
           ) : null}

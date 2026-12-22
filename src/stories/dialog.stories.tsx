@@ -79,7 +79,7 @@ export const Pending: Story = {
 export const LongContent: Story = {
   render: () => (
     <Dialog defaultOpen>
-      <DialogContent className="max-w-xs">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>
             LongUnbrokenDialogTitleThatMustStayInsideTheViewport

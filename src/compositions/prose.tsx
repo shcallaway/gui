@@ -2,9 +2,10 @@ import * as React from "react";
 
 import { hasNode } from "../lib/present";
 import type { Tone } from "../lib/tone";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
-interface ProseProps extends React.ComponentProps<"div"> {
+interface ProseProps extends PlainProps<"div"> {
   /**
    * `default` is the compact documentation scale. `reading` is the scale for
    * notes and articles read at length (17/28 body, 40rem measure, filled
@@ -21,19 +22,19 @@ interface ProseProps extends React.ComponentProps<"div"> {
  * `/html` renderers inline, so a server-rendered docs page and this one match.
  */
 const Prose = React.forwardRef<HTMLDivElement, ProseProps>(
-  ({ variant = "default", className, ...props }, ref) => (
+  ({ variant = "default", ...props }, ref) => (
     <div
       ref={ref}
       data-slot="prose"
       data-variant={variant === "reading" ? "reading" : undefined}
-      className={cn("gui-prose", className)}
+      className={cn("gui-prose")}
       {...props}
     />
   ),
 );
 Prose.displayName = "Prose";
 
-interface ProseCalloutProps extends Omit<React.ComponentProps<"div">, "title"> {
+interface ProseCalloutProps extends Omit<PlainProps<"div">, "title"> {
   /** Shared status tone. Default `neutral`. */
   tone?: Tone;
   /** Bold first line. */
@@ -45,12 +46,12 @@ interface ProseCalloutProps extends Omit<React.ComponentProps<"div">, "title"> {
  * and static: for a status that changes after an action use `Alert`.
  */
 const ProseCallout = React.forwardRef<HTMLDivElement, ProseCalloutProps>(
-  ({ tone = "neutral", title, className, children, ...props }, ref) => (
+  ({ tone = "neutral", title, children, ...props }, ref) => (
     <div
       ref={ref}
       data-slot="callout"
       data-tone={tone}
-      className={cn("gui-callout", className)}
+      className={cn("gui-callout")}
       {...props}
     >
       {hasNode(title) ? (
@@ -63,20 +64,14 @@ const ProseCallout = React.forwardRef<HTMLDivElement, ProseCalloutProps>(
 ProseCallout.displayName = "ProseCallout";
 
 /** An ordered procedure with numbered markers. Children are `ProseStep`s. */
-const ProseSteps = React.forwardRef<
-  HTMLOListElement,
-  React.ComponentProps<"ol">
->(({ className, ...props }, ref) => (
-  <ol
-    ref={ref}
-    data-slot="steps"
-    className={cn("gui-steps", className)}
-    {...props}
-  />
-));
+const ProseSteps = React.forwardRef<HTMLOListElement, PlainProps<"ol">>(
+  (props, ref) => (
+    <ol ref={ref} data-slot="steps" className={cn("gui-steps")} {...props} />
+  ),
+);
 ProseSteps.displayName = "ProseSteps";
 
-interface ProseStepProps extends Omit<React.ComponentProps<"li">, "title"> {
+interface ProseStepProps extends Omit<PlainProps<"li">, "title"> {
   title: React.ReactNode;
 }
 

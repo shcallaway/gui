@@ -2,6 +2,7 @@ import { cva } from "class-variance-authority";
 import * as React from "react";
 
 import { hasNode, isPresent } from "../lib/present";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 import { SectionDescription } from "./section-description";
 
@@ -10,7 +11,7 @@ const sectionTitleVariants = cva(
   "min-w-0 text-base font-semibold tracking-tight [overflow-wrap:anywhere]",
 );
 
-type SectionHeaderProps = Omit<React.ComponentProps<"div">, "title"> & {
+type SectionHeaderProps = Omit<PlainProps<"div">, "title"> & {
   title?: React.ReactNode;
   description?: React.ReactNode;
   actions?: React.ReactNode;
@@ -29,7 +30,6 @@ type SectionHeaderProps = Omit<React.ComponentProps<"div">, "title"> & {
 const SectionHeader = React.forwardRef<HTMLDivElement, SectionHeaderProps>(
   (
     {
-      className,
       title,
       description,
       actions,
@@ -50,7 +50,6 @@ const SectionHeader = React.forwardRef<HTMLDivElement, SectionHeaderProps>(
           // Actions stay beside the title while both fit and wrap under it only when
           // the text needs the room: a "See all" link never gets its own line.
           "flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-2",
-          className,
         )}
         {...props}
       >

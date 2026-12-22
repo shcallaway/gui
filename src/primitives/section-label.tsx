@@ -1,6 +1,7 @@
 import * as React from "react";
 
 import { hasNode } from "../lib/present";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 /**
@@ -9,12 +10,12 @@ import { cn } from "../lib/utils";
  */
 const SectionLabel = React.forwardRef<
   HTMLElement,
-  React.ComponentProps<"div"> & {
+  PlainProps<"div"> & {
     count?: number;
     right?: React.ReactNode;
     headingLevel?: 2 | 3 | 4;
   }
->(({ className, children, count, right, headingLevel, ...props }, ref) => {
+>(({ children, count, right, headingLevel, ...props }, ref) => {
   const tag =
     headingLevel === undefined ? "div" : (`h${headingLevel}` as const);
   return React.createElement(
@@ -23,7 +24,6 @@ const SectionLabel = React.forwardRef<
       ref,
       className: cn(
         "flex min-w-0 flex-wrap items-baseline gap-2 text-2xs font-medium uppercase leading-4 tracking-[0.08em] text-muted-foreground",
-        className,
       ),
       ...props,
     },

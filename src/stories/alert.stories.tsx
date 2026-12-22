@@ -19,7 +19,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
-    <Alert className="max-w-md">
+    <Alert>
       <AlertTitle>Heads up</AlertTitle>
       <AlertDescription>
         You can add components to your app using the CLI.
@@ -30,7 +30,7 @@ export const Default: Story = {
 
 export const Destructive: Story = {
   render: () => (
-    <Alert variant="destructive" className="max-w-md">
+    <Alert variant="destructive">
       <AlertTitle>Error</AlertTitle>
       <AlertDescription>
         Your session has expired. Sign in again.
@@ -41,7 +41,7 @@ export const Destructive: Story = {
 
 export const Warning: Story = {
   render: () => (
-    <Alert variant="warning" className="max-w-md">
+    <Alert variant="warning">
       <AlertTitle>Copy this now — it won't be shown again</AlertTitle>
       <AlertDescription>
         <code className="font-mono text-xs">warp_abc123…</code>
@@ -52,7 +52,7 @@ export const Warning: Story = {
 
 export const StaticGuidance: Story = {
   render: () => (
-    <Alert variant="info" announce={false} className="max-w-md">
+    <Alert variant="info" announce={false}>
       <AlertTitle>Before you begin</AlertTitle>
       <AlertDescription>
         This panel is always present, so it is not exposed as a live status.
@@ -63,7 +63,7 @@ export const StaticGuidance: Story = {
 
 export const WithActions: Story = {
   render: () => (
-    <Alert tone="warning" className="max-w-md">
+    <Alert tone="warning">
       <AlertTitle>Update available</AlertTitle>
       <AlertDescription>Reload to get the latest version.</AlertDescription>
       <AlertActions>

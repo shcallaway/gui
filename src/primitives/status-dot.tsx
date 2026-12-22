@@ -3,6 +3,7 @@ import * as React from "react";
 
 import { isPresent } from "../lib/present";
 import type { Status } from "../lib/status";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 const statusDotVariants = cva("inline-block size-2 shrink-0 rounded-full", {
@@ -19,7 +20,7 @@ const statusDotVariants = cva("inline-block size-2 shrink-0 rounded-full", {
 });
 
 interface StatusDotProps extends Omit<
-  React.ComponentProps<"span">,
+  PlainProps<"span">,
   "className" | "style"
 > {
   /** The shared status set; the same keys as StatusBadge. */

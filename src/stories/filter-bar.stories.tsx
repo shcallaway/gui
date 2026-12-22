@@ -23,7 +23,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const types = (
-  <Select aria-label="Type" defaultValue="" className="w-36">
+  <Select aria-label="Type" defaultValue="">
     <option value="">All types</option>
     <option value="pdf">PDF</option>
     <option value="image">Image</option>

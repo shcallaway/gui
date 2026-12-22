@@ -1,8 +1,9 @@
 import * as React from "react";
 
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
-interface ActionBarProps extends React.ComponentProps<"div"> {
+interface ActionBarProps extends PlainProps<"div"> {
   /**
    * Fix the bar to the bottom of the viewport on a phone even when the page is
    * short (a decision screen), and reserve its height so nothing hides behind
@@ -18,7 +19,7 @@ interface ActionBarProps extends React.ComponentProps<"div"> {
  * `ActionMessage`.
  */
 const ActionBar = React.forwardRef<HTMLDivElement, ActionBarProps>(
-  ({ className, pinned = false, ...props }, ref) => (
+  ({ pinned = false, ...props }, ref) => (
     <>
       {pinned ? (
         <div
@@ -33,7 +34,6 @@ const ActionBar = React.forwardRef<HTMLDivElement, ActionBarProps>(
         className={cn(
           "z-10 flex items-center gap-2 bg-background/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-md backdrop-blur max-sm:[&>*]:flex-1 sm:static sm:mx-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none",
           pinned ? "fixed inset-x-0 bottom-0" : "sticky bottom-0 -mx-4",
-          className,
         )}
         {...props}
       />

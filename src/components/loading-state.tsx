@@ -1,9 +1,10 @@
 import * as React from "react";
 
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 import { Spinner } from "../primitives/spinner";
 
-export interface LoadingStateProps extends React.ComponentProps<"div"> {
+export interface LoadingStateProps extends PlainProps<"div"> {
   label?: string;
 }
 
@@ -12,13 +13,12 @@ export interface LoadingStateProps extends React.ComponentProps<"div"> {
  * apps kept hand-rolling as `<div>Loading…</div>`.
  */
 const LoadingState = React.forwardRef<HTMLDivElement, LoadingStateProps>(
-  ({ label = "Loading…", className, ...props }, ref) => (
+  ({ label = "Loading…", ...props }, ref) => (
     <div
       ref={ref}
       role="status"
       className={cn(
         "flex min-w-0 items-center justify-center gap-2 py-16 text-ui text-muted-foreground",
-        className,
       )}
       {...props}
     >

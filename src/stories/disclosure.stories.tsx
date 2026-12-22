@@ -32,7 +32,7 @@ export const Default: Story = {
 
 export const LongContent: Story = {
   render: () => (
-    <Disclosure className="w-52">
+    <Disclosure>
       <DisclosureTrigger>
         LongUnbrokenDisclosureLabelThatMustStayContained
       </DisclosureTrigger>
