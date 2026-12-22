@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority";
+import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
 import * as React from "react";
 
 import type { Tone } from "../lib/tone";
@@ -10,7 +11,7 @@ const alertVariants = cva(
     variants: {
       variant: {
         default: "text-card-foreground",
-        destructive: "text-destructive [&>svg]:text-current",
+        destructive: "text-card-foreground [&>svg]:text-destructive",
         warning: "text-card-foreground [&>svg]:text-warning",
         success: "text-card-foreground [&>svg]:text-success",
         info: "text-card-foreground [&>svg]:text-info",
@@ -75,6 +76,14 @@ function liveRole(
   return live === "assertive" ? "alert" : "status";
 }
 
+/** Every tone but neutral leads with its icon, so no two alerts differ in shape. */
+const variantIcon = {
+  destructive: CircleAlert,
+  warning: TriangleAlert,
+  success: CircleCheck,
+  info: Info,
+} as const;
+
 const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
   (
     { announce = true, className, variant: variantProp, tone, ...props },
@@ -82,6 +91,10 @@ const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
   ) => {
     const variant = tone ? toneVariant[tone] : variantProp;
     const live = liveRegion(announce, variant);
+    const Icon =
+      variant === undefined || variant === null || variant === "default"
+        ? null
+        : variantIcon[variant];
     return (
       <div
         ref={ref}
@@ -92,7 +105,10 @@ const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
         data-tone={tone}
         className={cn(alertVariants({ variant }), className)}
         {...props}
-      />
+      >
+        {Icon === null ? null : <Icon aria-hidden="true" />}
+        {props.children}
+      </div>
     );
   },
 );

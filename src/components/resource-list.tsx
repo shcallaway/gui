@@ -91,7 +91,8 @@ function renderLink(
   className: string,
   children: React.ReactNode,
 ) {
-  if (linkAs === undefined)
+  // An external `href` is a plain anchor even when `linkAs` is a router Link.
+  if (linkAs === undefined || target.to === undefined)
     return (
       <a href={target.href ?? target.to} className={className}>
         {children}
@@ -170,7 +171,7 @@ function RowTitle({
  * never differ. A row that opens something is a whole-row link, a row with a real action
  * has one outline button, and extra or destructive actions live in the "…"
  * menu and always confirm (Primer). Dates are data (Date or ISO), formatted
- * here. It takes no className and no row renderer, so two apps' lists cannot differ.
+ * here. Inside a `DetailSheet` the list is flat (no border or card around it). It takes no className and no row renderer, so two apps' lists cannot differ.
  */
 function ResourceList({
   items,
@@ -181,7 +182,7 @@ function ResourceList({
     <ul
       data-slot="resource-list"
       aria-label={ariaLabel}
-      className="grid min-w-0 divide-y divide-border overflow-hidden rounded-lg border border-border bg-card"
+      className="grid min-w-0 divide-y divide-border overflow-hidden rounded-lg border border-border bg-card in-data-[slot=detail-sheet-body]:rounded-none in-data-[slot=detail-sheet-body]:border-0 in-data-[slot=detail-sheet-body]:bg-transparent"
     >
       {items.map((item) => {
         const stamps = (item.timestamps ?? []).map((stamp) => ({
@@ -195,7 +196,7 @@ function ResourceList({
           <li
             key={item.id}
             data-slot="resource-list-item"
-            className="relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 px-4 py-3"
+            className="relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 px-4 py-3 in-data-[slot=detail-sheet-body]:px-0"
           >
             <div className="min-w-0 space-y-1">
               <div className="flex min-w-0 items-center gap-2">
@@ -247,7 +248,7 @@ function ResourceList({
                 {hasMenu ? (
                   <OverflowMenu label={item.title} items={item.menu ?? []} />
                 ) : null}
-                {navigable && !isPresent(item.action) ? (
+                {navigable ? (
                   <ChevronRight
                     aria-hidden="true"
                     className="pointer-events-none size-4 text-muted-foreground"

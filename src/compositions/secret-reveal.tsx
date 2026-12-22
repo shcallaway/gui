@@ -49,7 +49,7 @@ const SecretReveal = React.forwardRef<HTMLDivElement, SecretRevealProps>(
           </AlertDescription>
         ) : null}
       </div>
-      <CodeBlock label={label} value={value} wrap />
+      <CodeBlock label={label} value={value} />
       {children}
     </Alert>
   ),

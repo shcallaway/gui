@@ -29,7 +29,6 @@ export const WithFollowUp: Story = {
       <CodeBlock
         label="Connect Claude Code"
         value={`claude mcp add --transport http mcp-gateway https://api.example.com/mcp --header "Authorization: Bearer ${args.value}"`}
-        wrap
       />
     </SecretReveal>
   ),

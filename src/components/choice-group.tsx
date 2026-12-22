@@ -21,9 +21,10 @@ interface ChoiceGroupProps {
 }
 
 /**
- * Pick one value for a setting (shadcn RadioGroup cards, Primer RadioGroup):
- * full-width stacked options, each with its label and a one-line description,
- * at every width, so three choices never overflow a phone. Tabs are for
+ * Pick one value for a setting (shadcn RadioGroup, Primer RadioGroup):
+ * compact stacked rows, each a radio with its label and a one-line
+ * description, at every width, so three choices never overflow a phone and a
+ * form stays short (no card per option). Tabs are for
  * navigation and ToggleGroup is for view filters; a form value is a ChoiceGroup.
  */
 function ChoiceGroup({
@@ -39,13 +40,13 @@ function ChoiceGroup({
       role="radiogroup"
       aria-label={ariaLabel}
       data-slot="choice-group"
-      className="grid min-w-0 gap-2"
+      className="grid min-w-0 gap-0.5"
     >
       {options.map((option) => (
         <label
           key={option.value}
           className={cn(
-            "flex min-w-0 cursor-pointer items-start gap-3 rounded-lg border border-border bg-card px-4 py-3 text-sm transition-colors has-[:checked]:border-primary has-[:checked]:bg-accent has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50",
+            "flex min-w-0 cursor-pointer items-start gap-3 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-accent has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50",
           )}
         >
           <input
