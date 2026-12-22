@@ -3,7 +3,7 @@ import { X } from "lucide-react";
 import * as React from "react";
 
 import { hasNode } from "../lib/present";
-import type { StatusValue } from "../lib/status";
+import type { Status } from "../lib/status";
 import { BaseButton } from "../primitives/button";
 import { Sheet } from "../primitives/sheet";
 import { StatusBadge } from "./status-badge";
@@ -14,7 +14,7 @@ interface DetailSheetProps {
   /** The thing's name (not its description): shown in the fixed header. */
   title: string;
   /** The thing's status, next to the name. */
-  status?: StatusValue;
+  status?: Status;
   /** Primary action(s) in the fixed footer, a FormActions or one Button. */
   footer?: React.ReactNode;
   children: React.ReactNode;

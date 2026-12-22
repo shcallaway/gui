@@ -1,6 +1,6 @@
 {
   "name": "@shcallaway/gui",
-  "version": "4.0.0-next.15",
+  "version": "4.0.0-next.16",
   "description": "React components, design tokens, and page templates",
   "type": "module",
   "license": "MIT",
@@ -51,6 +51,8 @@
     "dev": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "typecheck": "tsc --noEmit",
+    "api:report": "bun scripts/api-report.ts",
+    "api:check": "bun scripts/api-report.ts --check",
     "lint": "shcallaway-lint check",
     "tokens": "bun scripts/gen-tokens.ts",
     "tokens:check": "bun scripts/gen-tokens.ts --check",

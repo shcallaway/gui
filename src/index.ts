@@ -149,7 +149,7 @@ export {
   type ResourceToggle,
 } from "./components/resource-list";
 export { StatusBadge, type StatusBadgeProps } from "./components/status-badge";
-export type { Status, StatusValue } from "./lib/status";
+export type { Status } from "./lib/status";
 export { FormActions, type FormActionsProps } from "./components/form-actions";
 export {
   ChoiceGroup,
@@ -238,7 +238,6 @@ export {
   DialogFooter,
   DialogTitle,
   DialogDescription,
-  dialogContentVariants,
   type DialogContentProps,
   type DialogProps,
 } from "./primitives/dialog";

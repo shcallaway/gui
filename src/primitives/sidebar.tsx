@@ -460,9 +460,8 @@ function SidebarMenuButton({
 
 function SidebarMenuBadge({
   className,
-  tone,
   ...props
-}: React.ComponentProps<"div"> & { tone?: "warning" }) {
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-menu-badge"
@@ -474,8 +473,7 @@ function SidebarMenuBadge({
         "peer-data-[size=default]/menu-button:top-1.5",
         "peer-data-[size=lg]/menu-button:top-2.5",
         "group-data-[collapsible=icon]:hidden",
-        tone === "warning" &&
-          "bg-warning/10 text-[color-mix(in_oklab,var(--warning)_80%,var(--foreground))] peer-hover/menu-button:text-[color-mix(in_oklab,var(--warning)_80%,var(--foreground))] peer-data-[active=true]/menu-button:text-[color-mix(in_oklab,var(--warning)_80%,var(--foreground))]",
+        "bg-warning/10 text-[color-mix(in_oklab,var(--warning)_80%,var(--foreground))] peer-hover/menu-button:text-[color-mix(in_oklab,var(--warning)_80%,var(--foreground))] peer-data-[active=true]/menu-button:text-[color-mix(in_oklab,var(--warning)_80%,var(--foreground))]",
         className,
       )}
       {...props}

@@ -24,7 +24,7 @@ export const Default: Story = {
 
 export const WithHint: Story = {
   render: () => (
-    <Field label="Slug" hint="Lowercase, no spaces." optional>
+    <Field label="Slug" hint="Lowercase, no spaces.">
       <Input placeholder="my-project" />
     </Field>
   ),
