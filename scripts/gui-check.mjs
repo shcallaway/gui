@@ -23,7 +23,7 @@
 //   E6 pin         the repo's gui pin versus the latest published version
 //   E7 archetype   route files without a page template
 //   A1 agents      agent instruction files (CLAUDE.md, AGENTS.md, ...) are banned
-import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, extname, join, relative, resolve, sep } from "node:path";
 
 import {
@@ -57,6 +57,7 @@ import {
 import {
   guiSurface,
   hit,
+  isAgentFile,
   results,
   rule,
   ruleArchetype,
@@ -69,32 +70,6 @@ import {
   total,
   walk,
 } from "./gui-check-rules.mjs";
-
-// ---------------------------------------------------------------- A1 / agent files
-const BANNED_AGENT_FILES = new Set([
-  "CLAUDE.md",
-  "AGENTS.md",
-  "GEMINI.md",
-  ".cursorrules",
-  "copilot-instructions.md",
-]);
-const AGENT_SKIP = new Set(["node_modules", ".git", "dist"]);
-
-function findAgentFiles(dir, base = dir, out = []) {
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (AGENT_SKIP.has(entry.name)) continue;
-    const path = join(dir, entry.name);
-    const rel = relative(base, path).split(sep).join("/");
-    if (entry.isDirectory()) {
-      if (rel === ".cursor/rules") {
-        out.push(rel);
-        continue;
-      }
-      findAgentFiles(path, base, out);
-    } else if (BANNED_AGENT_FILES.has(entry.name)) out.push(rel);
-  }
-  return out;
-}
 
 // ---------------------------------------------------------------- fleet
 export // oxlint-disable-next-line eslint/complexity -- sequential gh calls with per-step fallbacks; kept inline so the flow reads top to bottom
@@ -303,11 +278,11 @@ async function runReport() {
   }
   if (on("E6")) await ruleVersionPin(ignore);
   if (on("A1") && !selfMode) {
-    for (const file of findAgentFiles(targetDir))
+    for (const file of walk(targetDir, [], [], isAgentFile))
       hit(
         "A1",
         "agent instruction files are banned; enforce the rule in lint/types/tests instead",
-        file,
+        relative(targetDir, file),
         "banned",
       );
   } else results.delete("A1");

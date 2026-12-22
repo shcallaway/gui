@@ -11,14 +11,31 @@ import {
 } from "./gui-check-core.mjs";
 
 // ---------------------------------------------------------------- helpers
-export function walk(dir, ignore, out = []) {
+const AGENT_FILES = new Set([
+  "CLAUDE.md",
+  "AGENTS.md",
+  "GEMINI.md",
+  ".cursorrules",
+  "copilot-instructions.md",
+]);
+// A1: agent instruction files are banned (match for walk).
+export const isAgentFile = (
+  /** @type {string} */ name,
+  /** @type {string} */ rel,
+) => AGENT_FILES.has(name) || rel.startsWith(".cursor/rules/");
+
+export function walk(dir, ignore, out = [], match) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
     const rel = relative(targetDir, path).split(sep).join("/");
     if (ignore.some((p) => rel === p || rel.startsWith(`${p}/`))) continue;
     if (entry.isDirectory()) {
-      if (!SKIP_DIRS.has(entry.name)) walk(path, ignore, out);
-    } else if (SOURCE_EXT.has(extname(entry.name)) && !isGenerated(entry.name))
+      if (!SKIP_DIRS.has(entry.name)) walk(path, ignore, out, match);
+    } else if (
+      match
+        ? match(entry.name, rel)
+        : SOURCE_EXT.has(extname(entry.name)) && !isGenerated(entry.name)
+    )
       out.push(path);
   }
   return out;
