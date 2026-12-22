@@ -1,3 +1,4 @@
+import { hasText } from "../lib/has-text";
 import { htmlCss } from "./css";
 import { escapeHtml, linkAttrs, renderInline } from "./escape";
 import { PAGE_SCRIPT } from "./live-status";
@@ -47,7 +48,7 @@ export interface HtmlPageOptions {
 }
 
 export function renderActions(actions: readonly HtmlAction[] | undefined) {
-  if (!actions?.length) return "";
+  if (!(actions !== undefined && actions.length > 0)) return "";
   return `<div class="gui-actions">${actions
     .map((action) => {
       const attrs = linkAttrs(action.href);
@@ -60,9 +61,9 @@ export function renderActions(actions: readonly HtmlAction[] | undefined) {
 }
 
 export function renderTopbar(options: HtmlPageOptions): string {
-  if (!options.brand) return "";
+  if (!hasText(options.brand)) return "";
   return `<header class="gui-topbar"><div class="gui-topbar-in"><a class="gui-brand" href="${escapeHtml(options.brandHref ?? "/")}">${escapeHtml(options.brand)}</a>${
-    options.nav?.length
+    options.nav !== undefined && options.nav.length > 0
       ? `<nav class="gui-nav" aria-label="Site">${options.nav
           .map((l) => {
             const attrs = linkAttrs(l.href);
@@ -74,9 +75,13 @@ export function renderTopbar(options: HtmlPageOptions): string {
 }
 
 export function renderFooter(options: HtmlPageOptions): string {
-  if (!options.footerText && !options.footerLinks?.length) return "";
-  return `<footer class="gui-footer">${options.footerText ? `<p>${renderInline(options.footerText)}</p>` : ""}${
-    options.footerLinks?.length
+  if (
+    !hasText(options.footerText) &&
+    !(options.footerLinks !== undefined && options.footerLinks.length > 0)
+  )
+    return "";
+  return `<footer class="gui-footer">${hasText(options.footerText) ? `<p>${renderInline(options.footerText)}</p>` : ""}${
+    options.footerLinks !== undefined && options.footerLinks.length > 0
       ? `<nav aria-label="Footer">${options.footerLinks
           .map((l) => {
             const attrs = linkAttrs(l.href);
@@ -99,11 +104,13 @@ export function renderDocument(
 ): string {
   const title =
     options.documentTitle ??
-    (options.brand && options.brand !== options.title
+    (hasText(options.brand) && options.brand !== options.title
       ? `${options.title} · ${options.brand}`
       : options.title);
   const description = options.metaDescription ?? options.description;
-  const nonce = options.nonce ? ` nonce="${escapeHtml(options.nonce)}"` : "";
+  const nonce = hasText(options.nonce)
+    ? ` nonce="${escapeHtml(options.nonce)}"`
+    : "";
   const theme = options.theme ?? "system";
   return [
     "<!doctype html>",
@@ -113,7 +120,7 @@ export function renderDocument(
     '<meta name="viewport" content="width=device-width,initial-scale=1">',
     '<meta name="color-scheme" content="light dark">',
     `<title>${escapeHtml(plainText(title))}</title>`,
-    description
+    hasText(description)
       ? `<meta name="description" content="${escapeHtml(plainText(description))}">`
       : "",
     `<style${nonce}>${htmlCss}</style>`,
@@ -122,7 +129,7 @@ export function renderDocument(
     "<body>",
     parts.body,
     parts.config ?? "",
-    parts.script ? `<script${nonce}>${PAGE_SCRIPT}</script>` : "",
+    parts.script === true ? `<script${nonce}>${PAGE_SCRIPT}</script>` : "",
     "</body>",
     "</html>",
   ].join("");

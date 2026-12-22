@@ -1,6 +1,7 @@
 import * as React from "react";
 
 import { CodeBlock } from "../components/code-block";
+import { hasNode } from "../lib/present";
 import { cn } from "../lib/utils";
 import { Alert, AlertDescription, AlertTitle } from "../primitives/alert";
 
@@ -42,7 +43,7 @@ const SecretReveal = React.forwardRef<HTMLDivElement, SecretRevealProps>(
     >
       <div>
         <AlertTitle>{title}</AlertTitle>
-        {description ? (
+        {hasNode(description) ? (
           <AlertDescription className="text-muted-foreground">
             {description}
           </AlertDescription>

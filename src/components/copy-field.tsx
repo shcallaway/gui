@@ -1,6 +1,7 @@
 import { Check, Copy } from "lucide-react";
 import * as React from "react";
 
+import { hasText } from "../lib/has-text";
 import { useCopy } from "../lib/use-copy";
 import { cn } from "../lib/utils";
 import { Button } from "../primitives/button";
@@ -53,17 +54,21 @@ const CopyField = React.forwardRef<HTMLDivElement, CopyFieldProps>(
           readOnly
           value={value}
           id={id}
-          aria-label={id ? undefined : (label ?? "Value")}
+          aria-label={hasText(id) ? undefined : (label ?? "Value")}
           aria-describedby={describedBy}
           aria-invalid={invalid}
-          onFocus={(event) => event.currentTarget.select()}
+          onFocus={(event) => {
+            event.currentTarget.select();
+          }}
           className="flex-1 font-mono"
         />
         <Button
           type="button"
           variant="outline"
           aria-label={`${copyLabel} ${label ?? "value"}`}
-          onClick={() => copy(value)}
+          onClick={() => {
+            copy(value);
+          }}
         >
           {copied ? (
             <Check aria-hidden="true" className="size-3.5" />

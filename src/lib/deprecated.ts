@@ -1,3 +1,4 @@
+import { hasText } from "./has-text";
 const warned = new Set<string>();
 
 /**
@@ -21,7 +22,7 @@ export function warnDeprecated(
   if (production) return;
   warned.add(name);
   console.warn(
-    replacement
+    hasText(replacement)
       ? `[@shcallaway/gui] ${name} is deprecated and will be removed in ${removedIn}. Use ${replacement}.`
       : `[@shcallaway/gui] ${name} has no consumers and will be removed in ${removedIn} unless an app adopts it.`,
   );

@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { hasNode } from "../lib/present";
 import type { Tone } from "../lib/tone";
 import { cn } from "../lib/utils";
 
@@ -52,7 +53,9 @@ const ProseCallout = React.forwardRef<HTMLDivElement, ProseCalloutProps>(
       className={cn("gui-callout", className)}
       {...props}
     >
-      {title ? <strong data-slot="callout-title">{title}</strong> : null}
+      {hasNode(title) ? (
+        <strong data-slot="callout-title">{title}</strong>
+      ) : null}
       {children}
     </div>
   ),

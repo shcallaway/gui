@@ -2,6 +2,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
+import { hasNode } from "../lib/present";
 import { cn } from "../lib/utils";
 
 const DialogTrigger = DialogPrimitive.Trigger;
@@ -146,7 +147,12 @@ const DialogDescription = React.forwardRef<
 ));
 DialogDescription.displayName = DialogPrimitive.Description.displayName;
 
-export interface DialogProps extends DialogPrimitive.DialogProps {
+export interface DialogProps extends Omit<
+  DialogPrimitive.DialogProps,
+  "onOpenChange"
+> {
+  /** Called with the next open state. A property (not a method) so it can be passed on unbound. */
+  onOpenChange?: (open: boolean) => void;
   /**
    * Shorthand: when set, Dialog renders the content, header and footer for
    * you. Leave it out to compose DialogContent,
@@ -180,7 +186,6 @@ function Dialog({
   description,
   footer,
   onClose,
-  // oxlint-disable-next-line typescript/unbound-method -- Radix declares onOpenChange as a method; it is a plain callback prop
   onOpenChange,
   dismissible,
   size,
@@ -212,12 +217,12 @@ function Dialog({
       >
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
-          {description ? (
+          {hasNode(description) ? (
             <DialogDescription>{description}</DialogDescription>
           ) : null}
         </DialogHeader>
         {children}
-        {footer ? <DialogFooter>{footer}</DialogFooter> : null}
+        {hasNode(footer) ? <DialogFooter>{footer}</DialogFooter> : null}
       </DialogContent>
     </DialogPrimitive.Root>
   );

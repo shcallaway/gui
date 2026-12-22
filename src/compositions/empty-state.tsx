@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { hasNode } from "../lib/present";
 import { cn } from "../lib/utils";
 
 type EmptyStateProps = Omit<React.ComponentProps<"div">, "title"> & {
@@ -28,13 +29,15 @@ const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(
       )}
       {...props}
     >
-      {icon ? <EmptyStateIcon>{icon}</EmptyStateIcon> : null}
-      {title ? <EmptyStateTitle>{title}</EmptyStateTitle> : null}
-      {description ? (
+      {hasNode(icon) ? <EmptyStateIcon>{icon}</EmptyStateIcon> : null}
+      {hasNode(title) ? <EmptyStateTitle>{title}</EmptyStateTitle> : null}
+      {hasNode(description) ? (
         <EmptyStateDescription>{description}</EmptyStateDescription>
       ) : null}
       {children}
-      {actions ? <EmptyStateActions>{actions}</EmptyStateActions> : null}
+      {hasNode(actions) ? (
+        <EmptyStateActions>{actions}</EmptyStateActions>
+      ) : null}
     </div>
   ),
 );

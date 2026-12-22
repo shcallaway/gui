@@ -1,6 +1,7 @@
 import * as React from "react";
 
 import { StatStrip, type StatStripItem } from "../components/stat-strip";
+import { hasNode } from "../lib/present";
 import { Page, type PageProps } from "./page";
 
 interface ReportPageProps extends PageProps {
@@ -22,12 +23,14 @@ const ReportPage = React.forwardRef<HTMLDivElement, ReportPageProps>(
   ({ window, stats, children, ...props }, ref) => {
     return (
       <Page ref={ref} {...props}>
-        {window ? (
+        {hasNode(window) ? (
           <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
             {window}
           </div>
         ) : null}
-        {stats?.length ? <StatStrip items={stats} /> : null}
+        {stats !== undefined && stats.length > 0 ? (
+          <StatStrip items={stats} />
+        ) : null}
         {children}
       </Page>
     );

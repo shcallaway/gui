@@ -2,7 +2,7 @@ import * as React from "react";
 
 import { LoadingState } from "../components/loading-state";
 import { PageHeader } from "../components/page-header";
-import { isPresent } from "../lib/present";
+import { hasNode, isPresent } from "../lib/present";
 import { cn } from "../lib/utils";
 import {
   Alert,
@@ -49,7 +49,7 @@ function PageBody({
     return (
       <Alert tone="danger" data-slot="page-error">
         <AlertTitle>Couldn&apos;t load this page</AlertTitle>
-        {error ? <AlertDescription>{error}</AlertDescription> : null}
+        {hasNode(error) ? <AlertDescription>{error}</AlertDescription> : null}
         {onRetry ? (
           <AlertActions>
             <Button type="button" size="sm" variant="outline" onClick={onRetry}>
@@ -96,10 +96,10 @@ const Page = React.forwardRef<HTMLDivElement, PageProps>(
       )}
       {...props}
     >
-      {isPresent(title) || isPresent(description) || actions ? (
+      {isPresent(title) || isPresent(description) || hasNode(actions) ? (
         <PageHeader title={title} description={description} actions={actions} />
       ) : null}
-      {meta ? (
+      {hasNode(meta) ? (
         <div className="-mt-3 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
           {meta}
         </div>

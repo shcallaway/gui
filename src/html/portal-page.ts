@@ -1,3 +1,4 @@
+import { hasText } from "../lib/has-text";
 import { type BlockInput, renderBlocks } from "./blocks";
 import {
   type HtmlAction,
@@ -55,25 +56,27 @@ export function renderPortalPage(options: PortalPageOptions): string {
     : "";
   const sections = (options.sections ?? [])
     .map((section) => {
-      const items = section.items?.length
-        ? `<ul class="gui-grid">${section.items
-            .map((item) => {
-              const attrs = item.href ? linkAttrs(item.href) : "";
-              const title = attrs
-                ? `<a ${attrs}>${escapeHtml(item.title)}</a>`
-                : escapeHtml(item.title);
-              return `<li class="gui-item"><h3>${title}</h3>${item.description ? `<p>${renderInline(item.description)}</p>` : ""}</li>`;
-            })
-            .join("")}</ul>`
-        : "";
-      const prose = section.blocks?.length
-        ? `<div class="gui-prose">${renderBlocks(section.blocks)}</div>`
-        : "";
-      return `<section class="gui-section"><h2>${escapeHtml(section.title)}</h2>${section.description ? `<p>${renderInline(section.description)}</p>` : ""}${items}${prose}</section>`;
+      const items =
+        section.items !== undefined && section.items.length > 0
+          ? `<ul class="gui-grid">${section.items
+              .map((item) => {
+                const attrs = hasText(item.href) ? linkAttrs(item.href) : "";
+                const title = attrs
+                  ? `<a ${attrs}>${escapeHtml(item.title)}</a>`
+                  : escapeHtml(item.title);
+                return `<li class="gui-item"><h3>${title}</h3>${hasText(item.description) ? `<p>${renderInline(item.description)}</p>` : ""}</li>`;
+              })
+              .join("")}</ul>`
+          : "";
+      const prose =
+        section.blocks !== undefined && section.blocks.length > 0
+          ? `<div class="gui-prose">${renderBlocks(section.blocks)}</div>`
+          : "";
+      return `<section class="gui-section"><h2>${escapeHtml(section.title)}</h2>${hasText(section.description) ? `<p>${renderInline(section.description)}</p>` : ""}${items}${prose}</section>`;
     })
     .join("");
 
-  const page = `<div class="gui-page">${renderTopbar(options)}<main class="gui-main"><header class="gui-hero"><h1>${escapeHtml(options.title)}</h1>${options.description ? `<p>${renderInline(options.description)}</p>` : ""}${status ? `<div class="gui-head-row">${status}</div>` : ""}${copy}${renderActions(options.actions)}</header>${sections}</main>${renderFooter(options)}</div>`;
+  const page = `<div class="gui-page">${renderTopbar(options)}<main class="gui-main"><header class="gui-hero"><h1>${escapeHtml(options.title)}</h1>${hasText(options.description) ? `<p>${renderInline(options.description)}</p>` : ""}${status ? `<div class="gui-head-row">${status}</div>` : ""}${copy}${renderActions(options.actions)}</header>${sections}</main>${renderFooter(options)}</div>`;
 
   return renderDocument(options, {
     body: page,

@@ -1,6 +1,7 @@
 import { Search } from "lucide-react";
 import * as React from "react";
 
+import { hasNode } from "../lib/present";
 import { cn } from "../lib/utils";
 import { Input } from "../primitives/input";
 
@@ -23,7 +24,6 @@ const FilterBar = React.forwardRef<HTMLDivElement, FilterBarProps>(
   ({ className, search, trailing, children, ...props }, ref) => (
     <div
       ref={ref}
-      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- FilterBar is a div by contract; <search> is not yet in every supported browser
       role="search"
       data-slot="filter-bar"
       className={cn(
@@ -38,7 +38,7 @@ const FilterBar = React.forwardRef<HTMLDivElement, FilterBarProps>(
           className={cn(
             "relative min-w-0 sm:flex-1",
             // Search spans the list it searches; beside filters it stops at 30rem.
-            children ? "sm:max-w-120 sm:min-w-56" : null,
+            hasNode(children) ? "sm:max-w-120 sm:min-w-56" : null,
           )}
         >
           <Search
@@ -53,7 +53,7 @@ const FilterBar = React.forwardRef<HTMLDivElement, FilterBarProps>(
           />
         </div>
       ) : null}
-      {children ? (
+      {hasNode(children) ? (
         <div
           data-slot="filter-bar-filters"
           className="flex min-w-0 flex-wrap items-center gap-2"
@@ -61,7 +61,7 @@ const FilterBar = React.forwardRef<HTMLDivElement, FilterBarProps>(
           {children}
         </div>
       ) : null}
-      {trailing ? (
+      {hasNode(trailing) ? (
         <div
           data-slot="filter-bar-trailing"
           className="min-w-0 text-ui text-muted-foreground tabular-nums sm:ml-auto"

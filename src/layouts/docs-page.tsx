@@ -2,6 +2,7 @@ import * as React from "react";
 
 import { PageHeader } from "../components/page-header";
 import { Prose } from "../compositions/prose";
+import { hasNode } from "../lib/present";
 import { cn } from "../lib/utils";
 import { SitePage } from "./site";
 
@@ -71,7 +72,7 @@ const DocsPage = React.forwardRef<HTMLDivElement, DocsPageProps>(
             description={description}
             actions={actions}
           />
-          {meta ? (
+          {hasNode(meta) ? (
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-ui text-muted-foreground">
               {meta}
             </div>
@@ -120,7 +121,7 @@ const DocsPage = React.forwardRef<HTMLDivElement, DocsPageProps>(
                 ) : null}
               </nav>
             ) : null}
-            {footer ? (
+            {hasNode(footer) ? (
               <div className="mt-8 text-ui text-muted-foreground">{footer}</div>
             ) : null}
           </div>

@@ -6,6 +6,12 @@ import { warnDeprecated } from "../lib/deprecated";
 import { cn } from "../lib/utils";
 import { Spinner } from "./spinner";
 
+/** Variants kept until the next major; declared apart so the deprecation tag sits on the declaration. */
+const deprecatedVariants = {
+  /** @deprecated Use `ghost` with a `text-destructive` class. Removed in 5.0. */
+  "ghost-destructive": "text-destructive hover:bg-destructive/10",
+};
+
 const buttonVariants = cva(
   "relative inline-flex max-w-full items-center justify-center gap-2 rounded-md text-center text-sm font-medium transition-all outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
   {
@@ -18,9 +24,7 @@ const buttonVariants = cva(
         outline:
           "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground",
         ghost: "hover:bg-accent hover:text-accent-foreground",
-        /** @deprecated Use `ghost` with a `text-destructive` class. Removed in 5.0. */
-        // oxlint-disable-next-line typescript/no-deprecated -- the variant is deprecated but public until 5.0; this is its definition
-        "ghost-destructive": "text-destructive hover:bg-destructive/10",
+        ...deprecatedVariants,
         destructive:
           "bg-destructive-solid text-destructive-foreground shadow-xs hover:bg-destructive-solid-hover",
         link: "text-primary underline-offset-4 hover:underline",
@@ -91,7 +95,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         type={asChild ? undefined : (type ?? "button")}
         disabled={asChild ? undefined : isDisabled}
         aria-disabled={asChild && isDisabled ? true : undefined}
-        aria-busy={loading ? true : undefined}
+        aria-busy={loading === true ? true : undefined}
         tabIndex={asChild && isDisabled ? -1 : tabIndex}
         onClickCapture={(event: React.MouseEvent<HTMLButtonElement>) => {
           if (asChild && isDisabled) {
@@ -111,7 +115,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         }}
         {...props}
       >
-        {loading ? (
+        {loading === true ? (
           <Spinner
             decorative
             size={spinnerSize}

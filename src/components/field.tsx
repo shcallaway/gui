@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { hasNode } from "../lib/present";
 import { cn } from "../lib/utils";
 import { Label } from "../primitives/label";
 import { FieldError } from "./field-error";
@@ -36,8 +37,8 @@ const Field = React.forwardRef<HTMLDivElement, FieldProps>(
     const id = htmlFor ?? children.props.id ?? generatedId;
     const isRequired = required ?? children.props.required;
     const isDisabled = children.props.disabled;
-    const hintId = hint ? `${id}-hint` : undefined;
-    const errorId = error ? `${id}-error` : undefined;
+    const hintId = hasNode(hint) ? `${id}-hint` : undefined;
+    const errorId = hasNode(error) ? `${id}-error` : undefined;
     const describedBy =
       [children.props["aria-describedby"], hintId, errorId]
         .filter(Boolean)
@@ -46,7 +47,7 @@ const Field = React.forwardRef<HTMLDivElement, FieldProps>(
     const control = React.cloneElement(children, {
       id,
       required: isRequired,
-      "aria-invalid": error ? true : children.props["aria-invalid"],
+      "aria-invalid": hasNode(error) ? true : children.props["aria-invalid"],
       "aria-describedby": describedBy,
     });
 
@@ -59,13 +60,15 @@ const Field = React.forwardRef<HTMLDivElement, FieldProps>(
           className,
         )}
       >
-        {label ? (
+        {hasNode(label) ? (
           <Label
             htmlFor={id}
-            className={isDisabled ? "cursor-not-allowed opacity-70" : undefined}
+            className={
+              isDisabled === true ? "cursor-not-allowed opacity-70" : undefined
+            }
           >
             {label}
-            {isRequired ? (
+            {isRequired === true ? (
               <span aria-hidden="true" className="text-destructive">
                 {" "}
                 *
@@ -74,7 +77,7 @@ const Field = React.forwardRef<HTMLDivElement, FieldProps>(
           </Label>
         ) : null}
         {control}
-        {hint ? (
+        {hasNode(hint) ? (
           <p
             id={hintId}
             className="text-xs text-muted-foreground [overflow-wrap:anywhere]"

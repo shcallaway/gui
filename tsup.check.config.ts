@@ -1,10 +1,14 @@
 import { defineConfig } from "tsup";
 
-// gui-check ships as one zero-dependency file (dist/check.mjs): the rules live
-// in several modules under scripts/, bundled here so a consumer runs a single
-// file. Built after the main config because that one cleans dist/.
+// The CLIs ship as zero-dependency files (dist/check.mjs, check-layout.mjs,
+// codemod.mjs): gui-check's rules live in several modules under scripts/,
+// bundled here so a consumer runs a single file. Built after the main config because that one cleans dist/.
 export default defineConfig({
-  entry: { check: "scripts/gui-check.mjs" },
+  entry: {
+    check: "scripts/gui-check.ts",
+    "check-layout": "scripts/check-layout.ts",
+    codemod: "scripts/codemod.ts",
+  },
   format: ["esm"],
   platform: "node",
   target: "node20",

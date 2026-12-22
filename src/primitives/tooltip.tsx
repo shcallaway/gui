@@ -1,6 +1,7 @@
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import * as React from "react";
 
+import { positional } from "../lib/positional";
 import { cn } from "../lib/utils";
 import { Kbd, KbdGroup } from "./kbd";
 
@@ -58,14 +59,8 @@ const TooltipContent = React.forwardRef<
       <span className="min-w-0">{children}</span>
       {shortcut && shortcut.length > 0 ? (
         <KbdGroup>
-          {shortcut.map((key, i) => (
-            <Kbd
-              // oxlint-disable-next-line react/no-array-index-key -- keys are plain strings that may repeat; the list is static and order-significant
-              key={`${key}-${i}`}
-              className="h-4 min-w-4 text-2xs"
-            >
-              {key}
-            </Kbd>
+          {positional(shortcut, (key) => (
+            <Kbd className="h-4 min-w-4 text-2xs">{key}</Kbd>
           ))}
         </KbdGroup>
       ) : null}

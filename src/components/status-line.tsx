@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { hasNode } from "../lib/present";
 import type { Tone } from "../lib/tone";
 import { cn } from "../lib/utils";
 import { StatusDot } from "../primitives/status-dot";
@@ -36,7 +37,7 @@ const StatusLine = React.forwardRef<HTMLDivElement, StatusLineProps>(
       <StatusDot tone={tone} className="tabular-nums">
         <span className="text-foreground">{children}</span>
       </StatusDot>
-      {action ? (
+      {hasNode(action) ? (
         <>
           <span aria-hidden="true">·</span>
           <span className="inline-flex items-center">{action}</span>

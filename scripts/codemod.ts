@@ -48,12 +48,12 @@ const SKIP = new Set([
 ]);
 const EXT = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs"]);
 
-const PAGE = {
+const PAGE: Record<string, string> = {
   CenteredPage: "centered",
   AuthPage: "auth",
   AppContainer: "container",
 };
-const RENAME = {
+const RENAME: Record<string, string> = {
   Modal: "Dialog",
   ModalProps: "DialogProps",
   StatusToast: "Toast",
@@ -61,7 +61,7 @@ const RENAME = {
   PageHeading: "PageHeader",
   PageHeadingProps: "PageHeaderProps",
 };
-const MANUAL = {
+const MANUAL: Record<string, string> = {
   SectionTitle: 'use <SectionHeader title="..." /> (or a plain heading)',
   AppShell: "use <AppFrame nav={...}>",
   CommandPalette: "removed, no replacement",
@@ -78,7 +78,7 @@ const MANUAL = {
   Skeleton: "removed, no replacement",
 };
 
-function walk(dir, out = []) {
+function walk(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
     if (entry.isDirectory()) {
@@ -92,44 +92,64 @@ const IMPORT_RE =
   /import\s+(type\s+)?\{([^}]*)\}\s*from\s*(["'])@shcallaway\/gui\3/g;
 
 /** 1. Imports: rename, swap page wrappers for Page, drop duplicates. */
-function rewriteImports(source, wanted, notes, manual) {
-  return source.replace(IMPORT_RE, (_whole, typeKw, list, quote) => {
-    const names = list
-      .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean);
-    const next = [];
-    for (const raw of names) {
-      const isType = /^type\s+/.test(raw);
-      const [name, alias] = raw.replace(/^type\s+/, "").split(/\s+as\s+/);
-      if (PAGE[name]) {
-        wanted.add(name);
-        next.push("Page");
-        notes.push(`import ${name} -> Page`);
-      } else if (RENAME[name]) {
-        wanted.add(name);
-        next.push(
-          `${isType ? "type " : ""}${RENAME[name]}${alias ? ` as ${alias}` : ""}`,
-        );
-        notes.push(`import ${name} -> ${RENAME[name]}`);
-      } else {
-        if (MANUAL[name]) manual.push(`${name}: ${MANUAL[name]}`);
-        next.push(raw);
+function rewriteImports(
+  source: string,
+  wanted: Set<string>,
+  notes: string[],
+  manual: string[],
+): string {
+  return source.replace(
+    IMPORT_RE,
+    (
+      whole: string,
+      typeKw: string | undefined,
+      list: string | undefined,
+      quote: string | undefined,
+    ) => {
+      const names = (list ?? "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter((s) => s !== "");
+      const next: string[] = [];
+      for (const raw of names) {
+        const isType = /^type\s+/.test(raw);
+        const [name = "", alias] = raw
+          .replace(/^type\s+/, "")
+          .split(/\s+as\s+/);
+        const renamed = RENAME[name];
+        const manualNote = MANUAL[name];
+        if (PAGE[name] !== undefined) {
+          wanted.add(name);
+          next.push("Page");
+          notes.push(`import ${name} -> Page`);
+        } else if (renamed !== undefined) {
+          wanted.add(name);
+          next.push(
+            `${isType ? "type " : ""}${renamed}${alias === undefined ? "" : ` as ${alias}`}`,
+          );
+          notes.push(`import ${name} -> ${renamed}`);
+        } else {
+          if (manualNote !== undefined) manual.push(`${name}: ${manualNote}`);
+          next.push(raw);
+        }
       }
-    }
-    if (next.every((n, i) => n === names[i])) return _whole;
-    const seen = new Set();
-    const unique = next.filter((n) => (seen.has(n) ? false : seen.add(n)));
-    return `import ${typeKw ?? ""}{ ${unique.join(", ")} } from ${quote}@shcallaway/gui${quote}`;
-  });
+      if (next.every((n, i) => n === names[i])) return whole;
+      const unique = [...new Set(next)];
+      return `import ${typeKw ?? ""}{ ${unique.join(", ")} } from ${quote ?? ""}@shcallaway/gui${quote ?? ""}`;
+    },
+  );
 }
 
 /** 2. JSX tags and type names. */
-function renameTags(source, wanted, notes) {
+function renameTags(
+  source: string,
+  wanted: Set<string>,
+  notes: string[],
+): string {
   let out = source;
   for (const name of Object.keys(PAGE)) {
     if (!wanted.has(name)) continue;
-    const archetype = PAGE[name];
+    const archetype = PAGE[name] ?? "";
     out = out.replace(new RegExp(`<${name}(?=[\\s>/])`, "g"), () => {
       notes.push(`<${name}> -> <Page archetype="${archetype}">`);
       return `<Page archetype="${archetype}"`;
@@ -147,42 +167,48 @@ function renameTags(source, wanted, notes) {
     if (!wanted.has(name)) continue;
     out = out.replace(
       new RegExp(`<${name}(?=[\\s>/])`, "g"),
-      `<${RENAME[name]}`,
+      `<${RENAME[name] ?? name}`,
     );
-    out = out.replace(new RegExp(`</${name}>`, "g"), `</${RENAME[name]}>`);
-    notes.push(`<${name}> -> <${RENAME[name]}>`);
+    out = out.replace(
+      new RegExp(`</${name}>`, "g"),
+      `</${RENAME[name] ?? name}>`,
+    );
+    notes.push(`<${name}> -> <${RENAME[name] ?? name}>`);
   }
   for (const name of ["StatusToastProps", "ModalProps", "PageHeadingProps"]) {
     if (wanted.has(name))
-      out = out.replace(new RegExp(`\\b${name}\\b`, "g"), RENAME[name]);
+      out = out.replace(new RegExp(`\\b${name}\\b`, "g"), RENAME[name] ?? name);
   }
   return out;
 }
 
 /** 3. StatusDot legacy tones. */
-function fixStatusDotTones(source, notes) {
+function fixStatusDotTones(source: string, notes: string[]): string {
   return source.replace(/<StatusDot\b[^>]*>/g, (tag) =>
-    tag.replace(/tone=(["'])(muted|destructive)\1/, (_m, q, tone) => {
-      notes.push(`StatusDot tone="${tone}"`);
-      return `tone=${q}${tone === "muted" ? "neutral" : "danger"}${q}`;
-    }),
+    tag.replace(
+      /tone=(["'])(muted|destructive)\1/,
+      (_m, q: string, tone: string) => {
+        notes.push(`StatusDot tone="${tone}"`);
+        return `tone=${q}${tone === "muted" ? "neutral" : "danger"}${q}`;
+      },
+    ),
   );
 }
 
 /** 4. Names that need a person. */
-function addManualNames(out, manual) {
-  for (const name of Object.keys(MANUAL)) {
+function addManualNames(out: string, manual: string[]): void {
+  for (const [name, note] of Object.entries(MANUAL)) {
     if (
       new RegExp(`<${name}\\b`).test(out) &&
       !manual.some((m) => m.startsWith(`${name}:`))
     ) {
-      manual.push(`${name}: ${MANUAL[name]}`);
+      manual.push(`${name}: ${note}`);
     }
   }
 }
 
 /** Which width props a template tag loses: the frame owns width (3.0). */
-function widthProps(name, tag) {
+function widthProps(name: string, tag: string): string[] {
   if (name === "AppFrame" || name === "AppHeader") return ["width"];
   const keepWidth =
     name === "Page" &&
@@ -191,24 +217,29 @@ function widthProps(name, tag) {
 }
 
 /** 5. 3.0: the frame owns width. */
-function dropWidthProps(source, notes, manual) {
+function dropWidthProps(
+  source: string,
+  notes: string[],
+  manual: string[],
+): string {
   const out = source;
   const TEMPLATES =
     /<(AppPage|Page|EntityListPage|DetailPage|ReportPage|DocsPage|MarketingPage|AppFooter|AppFrame|AppHeader)\b/g;
   let rebuilt = "";
   let last = 0;
   for (const m of out.matchAll(TEMPLATES)) {
-    if (m.index < last) continue;
+    const start = m.index;
+    if (start < last) continue;
     let depth = 0;
-    let end = m.index;
+    let end = start;
     for (; end < out.length; end += 1) {
       const c = out[end];
       if (c === "{") depth += 1;
       else if (c === "}") depth -= 1;
       else if (c === ">" && depth === 0) break;
     }
-    const tag = out.slice(m.index, end);
-    const name = m[1];
+    const tag = out.slice(start, end);
+    const name = m[1] ?? "";
     const props = widthProps(name, tag);
     let next = tag;
     for (const prop of props) {
@@ -225,17 +256,17 @@ function dropWidthProps(source, notes, manual) {
         'AppFrame: choose frame="tool" (960, default) or frame="data" (1200, tables and grids) for the whole app',
       );
     }
-    rebuilt += out.slice(last, m.index) + next;
+    rebuilt += out.slice(last, start) + next;
     last = end;
   }
   return rebuilt + out.slice(last);
 }
 
 /** Manual notes that depend on the finished output. */
-function addTrailingManual(out, manual) {
+function addTrailingManual(out: string, manual: string[]): void {
   if (
     /<AppAccountMenu\b[^>]*>(?!\s*<\/AppAccountMenu>)/.test(out) &&
-    /<\/AppAccountMenu>/.test(out)
+    out.includes("</AppAccountMenu>")
   ) {
     manual.push(
       "AppAccountMenu: children are now menu items (DropdownMenuItem); the email moves into the menu",
@@ -257,12 +288,16 @@ function addTrailingManual(out, manual) {
   }
 }
 
-function transform(source) {
-  const notes = [];
-  const manual = [];
+function transform(source: string): {
+  out: string;
+  notes: string[];
+  manual: string[];
+} {
+  const notes: string[] = [];
+  const manual: string[] = [];
   if (!/@shcallaway\/gui["']/.test(source))
     return { out: source, notes, manual };
-  const wanted = new Set();
+  const wanted = new Set<string>();
   let out = rewriteImports(source, wanted, notes, manual);
   out = renameTags(out, wanted, notes);
   out = fixStatusDotTones(out, notes);
@@ -299,4 +334,4 @@ console.log(
 console.log(
   "Then: bump @shcallaway/gui to the new major, run lint, typecheck and build, and re-run `bunx gui-check`.",
 );
-process.exit(manualCount ? 1 : 0);
+process.exit(manualCount > 0 ? 1 : 0);

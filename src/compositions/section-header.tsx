@@ -1,7 +1,7 @@
 import { cva } from "class-variance-authority";
 import * as React from "react";
 
-import { isPresent } from "../lib/present";
+import { hasNode, isPresent } from "../lib/present";
 import { cn } from "../lib/utils";
 import { SectionDescription } from "./section-description";
 
@@ -52,7 +52,7 @@ const SectionHeader = React.forwardRef<HTMLDivElement, SectionHeaderProps>(
           ) : null}
           {children}
         </div>
-        {actions ? (
+        {hasNode(actions) ? (
           <div
             data-slot="section-header-actions"
             className="flex shrink-0 flex-wrap items-center gap-2"

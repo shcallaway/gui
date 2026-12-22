@@ -1,3 +1,4 @@
+import { hasText } from "../lib/has-text";
 import {
   type HtmlPageOptions,
   renderDocument,
@@ -75,7 +76,7 @@ export function renderConsentPage(options: ConsentPageOptions): string {
   const heading = `Authorize ${clientName}`;
   const buttonName = escapeHtml(form.buttonName ?? "action");
   const logo =
-    client.logoUrl && /^https:\/\//i.test(client.logoUrl)
+    hasText(client.logoUrl) && /^https:\/\//i.test(client.logoUrl)
       ? `<img class="gui-logo" src="${escapeHtml(client.logoUrl)}" alt="" width="36" height="36">`
       : "";
 
@@ -85,7 +86,7 @@ export function renderConsentPage(options: ConsentPageOptions): string {
       : `<ul class="gui-grants">${options.grants
           .map(
             (g) =>
-              `<li>${escapeHtml(g.label)}${g.description ? `<small>${renderInline(g.description)}</small>` : ""}</li>`,
+              `<li>${escapeHtml(g.label)}${hasText(g.description) ? `<small>${renderInline(g.description)}</small>` : ""}</li>`,
           )
           .join("")}</ul>`;
 
@@ -93,7 +94,7 @@ export function renderConsentPage(options: ConsentPageOptions): string {
     ? (() => {
         const type = form.field.type ?? "password";
         const id = `field-${escapeHtml(form.field.name)}`;
-        return `<div class="gui-field"><label for="${id}">${escapeHtml(form.field.label)}</label><div class="gui-field-row"><input class="gui-input" data-mono id="${id}" name="${escapeHtml(form.field.name)}" type="${type}"${form.field.placeholder ? ` placeholder="${escapeHtml(form.field.placeholder)}"` : ""}${form.field.required === false ? "" : " required"} autocomplete="off" autocapitalize="off" spellcheck="false">${type === "password" ? `<button type="button" class="gui-btn" data-variant="outline" data-reveal="${id}" aria-pressed="false">Show</button>` : ""}</div>${form.field.hint ? `<p class="gui-hint">${renderInline(form.field.hint)}</p>` : ""}</div>`;
+        return `<div class="gui-field"><label for="${id}">${escapeHtml(form.field.label)}</label><div class="gui-field-row"><input class="gui-input" data-mono id="${id}" name="${escapeHtml(form.field.name)}" type="${type}"${hasText(form.field.placeholder) ? ` placeholder="${escapeHtml(form.field.placeholder)}"` : ""}${form.field.required === false ? "" : " required"} autocomplete="off" autocapitalize="off" spellcheck="false">${type === "password" ? `<button type="button" class="gui-btn" data-variant="outline" data-reveal="${id}" aria-pressed="false">Show</button>` : ""}</div>${hasText(form.field.hint) ? `<p class="gui-hint">${renderInline(form.field.hint)}</p>` : ""}</div>`;
       })()
     : "";
 
@@ -104,11 +105,11 @@ export function renderConsentPage(options: ConsentPageOptions): string {
     )
     .join("");
 
-  const error = options.error
+  const error = hasText(options.error)
     ? `<div class="gui-callout gui-notice" data-tone="danger" role="alert">${renderInline(options.error)}</div>`
     : "";
 
-  const card = `<div class="gui-dialog"><div class="gui-card gui-dialog-card"><header>${logo}<h1>${escapeHtml(heading)}</h1><p>${escapeHtml(clientName)} ${options.resource ? `wants access to ${escapeHtml(options.resource)}` : "is asking for access"}${options.signedInAs ? `, as ${escapeHtml(options.signedInAs)}` : ""}.</p></header>${error}<dl class="gui-facts"><div><dt>Client</dt><dd data-mono>${escapeHtml(client.id)}</dd></div><div><dt>Sends access to</dt><dd data-mono>${escapeHtml(options.destination)}</dd></div><div><dt>Allows</dt><dd>${grants}</dd></div></dl><form method="post" action="${escapeHtml(form.action)}">${hidden}${field}<div class="gui-buttons"><button class="gui-btn" data-variant="secondary" type="submit" name="${buttonName}" value="deny" formnovalidate>${escapeHtml(form.denyLabel ?? "Deny")}</button><button class="gui-btn" data-variant="primary" type="submit" name="${buttonName}" value="approve">${escapeHtml(form.approveLabel ?? "Approve")}</button></div></form></div></div>`;
+  const card = `<div class="gui-dialog"><div class="gui-card gui-dialog-card"><header>${logo}<h1>${escapeHtml(heading)}</h1><p>${escapeHtml(clientName)} ${hasText(options.resource) ? `wants access to ${escapeHtml(options.resource)}` : "is asking for access"}${hasText(options.signedInAs) ? `, as ${escapeHtml(options.signedInAs)}` : ""}.</p></header>${error}<dl class="gui-facts"><div><dt>Client</dt><dd data-mono>${escapeHtml(client.id)}</dd></div><div><dt>Sends access to</dt><dd data-mono>${escapeHtml(options.destination)}</dd></div><div><dt>Allows</dt><dd>${grants}</dd></div></dl><form method="post" action="${escapeHtml(form.action)}">${hidden}${field}<div class="gui-buttons"><button class="gui-btn" data-variant="secondary" type="submit" name="${buttonName}" value="deny" formnovalidate>${escapeHtml(form.denyLabel ?? "Deny")}</button><button class="gui-btn" data-variant="primary" type="submit" name="${buttonName}" value="approve">${escapeHtml(form.approveLabel ?? "Approve")}</button></div></form></div></div>`;
 
   const title = heading;
   return renderDocument(

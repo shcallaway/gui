@@ -2,6 +2,7 @@ import { Slot } from "@radix-ui/react-slot";
 import { cva } from "class-variance-authority";
 import * as React from "react";
 
+import { hasNode } from "../lib/present";
 import type { Tone } from "../lib/tone";
 import { cn } from "../lib/utils";
 import { StatusDot } from "./status-dot";
@@ -12,7 +13,6 @@ const ToastViewport = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- ToastViewport is a div by contract; swapping to <section> changes the element type
     role="region"
     aria-label="Notifications"
     data-slot="toast-viewport"
@@ -91,7 +91,6 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
       return (
         <div
           ref={ref}
-          // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- the pill toast is a div by contract; swapping to <output> changes the element type
           role="status"
           aria-live="polite"
           aria-atomic="true"
@@ -104,7 +103,9 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
           {tone ? (
             <StatusDot tone={tone} className="mr-2 align-middle" />
           ) : null}
-          {dimPrefix ? <span className="opacity-70">{dimPrefix}</span> : null}
+          {hasNode(dimPrefix) ? (
+            <span className="opacity-70">{dimPrefix}</span>
+          ) : null}
           {children}
         </div>
       );
@@ -150,11 +151,10 @@ ToastDescription.displayName = "ToastDescription";
 const ToastAction = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<"button">
->(({ className, type = "button", ...props }, ref) => (
+>(({ className, ...props }, ref) => (
   <button
     ref={ref}
-    // oxlint-disable-next-line react/button-has-type -- type is a prop that defaults to "button"
-    type={type}
+    type="button"
     className={cn(
       "relative mt-2 inline-flex h-6 touch:h-8 touch:tap-target items-center rounded-md border border-border bg-secondary px-2 text-xs font-medium text-secondary-foreground transition-colors duration-fast hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
       className,
@@ -168,11 +168,10 @@ ToastAction.displayName = "ToastAction";
 const ToastClose = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<"button">
->(({ className, type = "button", children, ...props }, ref) => (
+>(({ className, children, ...props }, ref) => (
   <button
     ref={ref}
-    // oxlint-disable-next-line react/button-has-type -- type is a prop that defaults to "button"
-    type={type}
+    type="button"
     aria-label="Dismiss"
     data-toast-close=""
     className={cn(

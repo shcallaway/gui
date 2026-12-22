@@ -1,7 +1,15 @@
 {
   "extends": "@shcallaway/lint/tsconfig/web.json",
   "compilerOptions": {
-    "noEmit": true
+    "noEmit": true,
+    "types": [
+      "node"
+    ],
+    "allowImportingTsExtensions": false
   },
-  "include": ["src", ".storybook"]
+  "include": [
+    "src",
+    "scripts",
+    ".storybook"
+  ]
 }

@@ -1,3 +1,4 @@
+import { hasText } from "../lib/has-text";
 import { type BlockInput, renderBlocks } from "./blocks";
 import {
   type HtmlAction,
@@ -84,8 +85,8 @@ export function renderDocsPage(options: DocsPageOptions): string {
       : "";
 
   const status = renderStatus(options.status);
-  const page = `<div class="gui-page">${renderTopbar(options)}<main class="gui-main"><header class="gui-head"><div class="gui-head-row"><h1>${escapeHtml(options.title)}</h1>${status}</div>${options.description ? `<p>${renderInline(options.description)}</p>` : ""}${
-    options.meta?.length
+  const page = `<div class="gui-page">${renderTopbar(options)}<main class="gui-main"><header class="gui-head"><div class="gui-head-row"><h1>${escapeHtml(options.title)}</h1>${status}</div>${hasText(options.description) ? `<p>${renderInline(options.description)}</p>` : ""}${
+    options.meta !== undefined && options.meta.length > 0
       ? `<div class="gui-meta">${options.meta.map((m) => `<span>${escapeHtml(m)}</span>`).join("")}</div>`
       : ""
   }${renderActions(options.actions)}</header><div class="gui-docs">${toc}<div class="gui-docs-content"><article class="gui-prose">${body}</article>${pager}</div></div></main>${renderFooter(options)}</div>`;

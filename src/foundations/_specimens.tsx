@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { hasNode } from "../lib/present";
 import { cn } from "../lib/utils";
 
 /**
@@ -12,19 +13,22 @@ import { cn } from "../lib/utils";
 function useTokenValue(name: string): string {
   const [value, setValue] = React.useState("");
   React.useEffect(() => {
-    const read = () =>
+    const read = () => {
       setValue(
         getComputedStyle(document.documentElement)
           .getPropertyValue(name)
           .trim(),
       );
+    };
     read();
     const obs = new MutationObserver(read);
     obs.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["class"],
     });
-    return () => obs.disconnect();
+    return () => {
+      obs.disconnect();
+    };
   }, [name]);
   return value;
 }
@@ -41,7 +45,7 @@ export function Page({
   return (
     <div className="mx-auto w-full max-w-4xl px-8 py-10 text-foreground">
       <h1 className="mb-2 text-2xl font-semibold tracking-tight">{title}</h1>
-      {intro ? (
+      {hasNode(intro) ? (
         <p className="mb-8 max-w-2xl text-ui leading-relaxed text-muted-foreground">
           {intro}
         </p>

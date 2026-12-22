@@ -1,8 +1,8 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 
-import { targetDir } from "./gui-check-core.mjs";
-import { hit } from "./gui-check-rules.mjs";
+import { targetDir } from "./gui-check-core";
+import { hit } from "./gui-check-rules";
 
 // ---------------------------------------------------------------- structural contracts (E12-E17)
 // Each rule matches one documented contract in guidelines.md. They read
@@ -11,8 +11,13 @@ import { hit } from "./gui-check-rules.mjs";
 const PAGE_TEMPLATES =
   "Page|ListPage|DetailPage|ReportPage|SettingsPage|FormPage|DocsPage";
 
+/** The start offset of a `matchAll` or `exec` match (always set for those). */
+function at(m: RegExpMatchArray): number {
+  return m.index ?? 0;
+}
+
 // The text of a JSX attribute's {...} value, braces balanced; null if absent.
-function attrExpression(text, from) {
+function attrExpression(text: string, from: number): string | null {
   const open = text.indexOf("{", from);
   if (open < 0) return null;
   let depth = 0;
@@ -27,7 +32,7 @@ function attrExpression(text, from) {
 }
 
 // The opening tag starting at `index`, up to its closing `>` at depth 0 of braces.
-function openingTag(text, index) {
+function openingTag(text: string, index: number): string {
   let depth = 0;
   for (let i = index; i < text.length; i += 1) {
     const c = text[i];
@@ -39,7 +44,7 @@ function openingTag(text, index) {
 }
 
 // The element's body: from its opening tag to the matching close (same name, nesting counted).
-function elementBody(text, index, name) {
+function elementBody(text: string, index: number, name: string): string {
   const head = openingTag(text, index);
   if (head.endsWith("/>")) return "";
   const start = index + head.length;
@@ -47,22 +52,23 @@ function elementBody(text, index, name) {
   re.lastIndex = start;
   let depth = 1;
   for (let m = re.exec(text); m; m = re.exec(text)) {
-    if (m[1]) depth -= 1;
-    else if (!openingTag(text, m.index).endsWith("/>")) depth += 1;
-    if (depth === 0) return text.slice(start, m.index);
+    if (m[1] !== undefined && m[1] !== "") depth -= 1;
+    else if (!openingTag(text, at(m)).endsWith("/>")) depth += 1;
+    if (depth === 0) return text.slice(start, at(m));
   }
   return text.slice(start);
 }
 
-const firstLine = (s) => s.trim().split("\n")[0].slice(0, 120);
+const firstLine = (s: string): string =>
+  (s.trim().split("\n")[0] ?? "").slice(0, 120);
 
 // E12: pages have one fixed width and no width props.
-export function ruleWidthProps(file, text, ext) {
+export function ruleWidthProps(file: string, text: string, ext: string): void {
   if (ext !== ".tsx" && ext !== ".jsx") return;
-  if (!/@shcallaway\/gui/.test(text)) return;
+  if (!text.includes("@shcallaway/gui")) return;
   const pages = new RegExp(`<(${PAGE_TEMPLATES})\\b`, "g");
   for (const m of text.matchAll(pages)) {
-    const tag = openingTag(text, m.index);
+    const tag = openingTag(text, at(m));
     if (/\s(?:layout|size)\s*=/.test(tag))
       hit(
         "E12",
@@ -76,25 +82,29 @@ export function ruleWidthProps(file, text, ext) {
 // E13: a status is not an action. `actions` holds things you press.
 const STATUS_TAG =
   /<(Badge|StatusDot|StatusLine|[A-Z]\w*(?:Indicator|Status|Badge))\b/;
-export function ruleStatusInActions(file, text, ext) {
+export function ruleStatusInActions(
+  file: string,
+  text: string,
+  ext: string,
+): void {
   if (ext !== ".tsx" && ext !== ".jsx") return;
-  if (!/@shcallaway\/gui/.test(text)) return;
+  if (!text.includes("@shcallaway/gui")) return;
   for (const m of text.matchAll(/\bactions\s*=\s*\{/g)) {
-    const expr = attrExpression(text, m.index);
-    if (!expr) continue;
+    const expr = attrExpression(text, at(m));
+    if (expr === null || expr === "") continue;
     const found = STATUS_TAG.exec(expr);
-    if (found)
+    if (found !== null)
       hit(
         "E13",
         "status in an actions slot; put it in meta (or the queue's status)",
         file,
-        `actions={<${found[1]} ...`,
+        `actions={<${found[1] ?? ""} ...`,
       );
   }
 }
 
 // E14: FieldError is the validation line inside Field. Action results use ActionMessage.
-export function ruleFieldError(file, text, ext) {
+export function ruleFieldError(file: string, text: string, ext: string): void {
   if (ext !== ".tsx" && ext !== ".jsx") return;
   if (
     !/import[^;]*\bFieldError\b[^;]*from\s*["']@shcallaway\/gui["']/.test(text)
@@ -105,17 +115,17 @@ export function ruleFieldError(file, text, ext) {
       "E14",
       "FieldError outside Field; use Field error= or ActionMessage",
       file,
-      firstLine(openingTag(text, m.index)),
+      firstLine(openingTag(text, at(m))),
     );
   }
 }
 
 // E15: a list row has at most two lines: title, then description OR meta.
-export function ruleRowDensity(file, text, ext) {
+export function ruleRowDensity(file: string, text: string, ext: string): void {
   if (ext !== ".tsx" && ext !== ".jsx") return;
-  if (!/@shcallaway\/gui/.test(text)) return;
+  if (!text.includes("@shcallaway/gui")) return;
   for (const m of text.matchAll(/<ListRowContent\b/g)) {
-    const body = elementBody(text, m.index, "ListRowContent");
+    const body = elementBody(text, at(m), "ListRowContent");
     if (/<ListRowDescription\b/.test(body) && /<ListRowMeta\b/.test(body)) {
       hit(
         "E15",
@@ -128,13 +138,17 @@ export function ruleRowDensity(file, text, ext) {
 }
 
 // E16: a warning names its fix. A warning Alert with no action or link is a state (StatusLine) or noise.
-export function ruleWarningWithoutFix(file, text, ext) {
+export function ruleWarningWithoutFix(
+  file: string,
+  text: string,
+  ext: string,
+): void {
   if (ext !== ".tsx" && ext !== ".jsx") return;
-  if (!/@shcallaway\/gui/.test(text)) return;
+  if (!text.includes("@shcallaway/gui")) return;
   for (const m of text.matchAll(/<Alert\b/g)) {
-    const tag = openingTag(text, m.index);
+    const tag = openingTag(text, at(m));
     if (!/\b(?:variant|tone)\s*=\s*["']warning["']/.test(tag)) continue;
-    const body = elementBody(text, m.index, "Alert");
+    const body = elementBody(text, at(m), "Alert");
     if (
       /<(AlertActions|Button|a|Link|TextLink|NavLink)\b|\bhref\s*=/.test(body)
     )
@@ -149,9 +163,13 @@ export function ruleWarningWithoutFix(file, text, ext) {
 }
 
 // E17: hand-built bulk selection over a list. DecisionQueue owns select-all, per-row and bulk decisions.
-export function ruleHandBuiltQueue(file, text, ext) {
+export function ruleHandBuiltQueue(
+  file: string,
+  text: string,
+  ext: string,
+): void {
   if (ext !== ".tsx" && ext !== ".jsx") return;
-  if (!/@shcallaway\/gui/.test(text)) return;
+  if (!text.includes("@shcallaway/gui")) return;
   if (!/<Checkbox\b/.test(text) || !/<(?:DataListItem|ListRow)\b/.test(text))
     return;
   if (!/["'`>]\s*Select (?:all|first)\b/.test(text)) return;
@@ -165,17 +183,17 @@ export function ruleHandBuiltQueue(file, text, ext) {
   );
 }
 
-export function ruleRootScroll(file, text, ext) {
+export function ruleRootScroll(file: string, text: string, ext: string): void {
   if (/\bscrollbar-gutter\s*:|\bscrollbarGutter\s*:/.test(text))
     hit("E9", "scrollbar-gutter override", file, "scrollbar-gutter");
   const css =
     ext === ".css"
       ? [text]
       : [...text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map(
-          (m) => m[1],
+          (m) => m[1] ?? "",
         );
   for (const source of css) {
-    for (const [, selector, declarations] of source.matchAll(
+    for (const [, selector = "", declarations = ""] of source.matchAll(
       /([^{}]+)\{([^{}]*)\}/g,
     )) {
       if (
@@ -198,7 +216,7 @@ export function ruleRootScroll(file, text, ext) {
   }
 }
 
-function frontendPackage(file) {
+function frontendPackage(file: string): string {
   let dir = dirname(join(targetDir, file));
   while (dir !== targetDir && !existsSync(join(dir, "package.json")))
     dir = dirname(dir);
@@ -206,9 +224,11 @@ function frontendPackage(file) {
   return rel === "" ? "." : rel;
 }
 
-export function ruleBaseStyles(sources) {
-  const react = new Set();
-  const styled = new Set();
+export function ruleBaseStyles(
+  sources: Iterable<readonly [string, string]>,
+): void {
+  const react = new Set<string>();
+  const styled = new Set<string>();
   for (const [file, text] of sources) {
     if (
       /(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*)["']@shcallaway\/gui["']/.test(
@@ -234,27 +254,21 @@ export function ruleBaseStyles(sources) {
 }
 
 // E4 only make sense inside the gui repo (they read src/ and baselines/).
-/** @param {string} n */
-const isHelper = (n) =>
+const isHelper = (n: string): boolean =>
   n.endsWith("Variants") ||
   /^use[A-Z]/.test(n) ||
   ["cn", "syncSystemTheme"].includes(n);
 
-export function ruleSurface(root) {
+export function ruleSurface(root: string): void {
   const src = join(root, "src");
   const indexTs = readFileSync(join(src, "index.ts"), "utf8");
-  const names = new Set();
+  const names = new Set<string>();
   for (const m of indexTs.matchAll(/export\s*(type\s+)?\{([^}]*)\}/g)) {
-    if (m[1]) continue;
-    for (const raw of m[2].split(",")) {
+    if (m[1] !== undefined && m[1] !== "") continue;
+    for (const raw of (m[2] ?? "").split(",")) {
       const n = raw.trim();
-      if (!n || n.startsWith("type ")) continue;
-      names.add(
-        n
-          .split(/\s+as\s+/)
-          .pop()
-          .trim(),
-      );
+      if (n === "" || n.startsWith("type ")) continue;
+      names.add((n.split(/\s+as\s+/).pop() ?? n).trim());
     }
   }
   const stories = walkAll(src).filter((f) => f.endsWith(".stories.tsx"));
@@ -275,13 +289,13 @@ export function ruleSurface(root) {
   ]);
   for (const f of stories) {
     const text = readFileSync(f, "utf8");
-    const title = text.match(/title:\s*"([^"]+)"/)?.[1];
-    if (!title) continue;
-    if (!layers.has(title.split("/")[0]))
+    const title = /title:\s*"([^"]+)"/.exec(text)?.[1];
+    if (title === undefined || title === "") continue;
+    if (!layers.has(title.split("/")[0] ?? ""))
       hit("E4", "story outside the layer order", relative(root, f), title);
   }
 }
-function walkAll(dir, out = []) {
+function walkAll(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, entry.name);
     if (entry.isDirectory()) walkAll(p, out);

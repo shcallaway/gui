@@ -85,7 +85,6 @@ const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
     return (
       <div
         ref={ref}
-        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- Alert is a div by contract; role carries the live-region semantics
         role={liveRole(live)}
         aria-live={live}
         aria-atomic={live ? "true" : undefined}

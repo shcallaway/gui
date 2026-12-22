@@ -88,7 +88,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
   ({ className, selected, ...props }, ref) => (
     <tr
       ref={ref}
-      data-state={selected ? "selected" : undefined}
+      data-state={selected === true ? "selected" : undefined}
       className={cn(
         "border-t border-border-subtle transition-colors duration-fast hover:bg-muted data-[state=selected]:bg-accent data-[state=selected]:bg-primary/[0.08] data-[state=selected]:hover:bg-primary/[0.12]",
         className,

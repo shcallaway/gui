@@ -54,7 +54,14 @@ function useAction(
       setBusy(false);
     }
   }, [describe]);
-  return { run, busy, error, clear: () => setError(null) };
+  return {
+    run,
+    busy,
+    error,
+    clear: () => {
+      setError(null);
+    },
+  };
 }
 
 export { isUserCancel, messageOf, useAction };

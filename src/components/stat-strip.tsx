@@ -1,5 +1,7 @@
 import * as React from "react";
 
+import { positional } from "../lib/positional";
+import { hasNode } from "../lib/present";
 import { cn } from "../lib/utils";
 import { Stat, StatGrid, StatLabel, StatValue } from "./stat";
 
@@ -33,14 +35,11 @@ const StatStrip = React.forwardRef<HTMLDivElement, StatStripProps>(
       className={cn("grid-cols-2", className)}
       {...props}
     >
-      {items.map((item, index) => (
-        <Stat
-          // oxlint-disable-next-line react/no-array-index-key -- items have no id and the list is static per render
-          key={index}
-        >
+      {positional(items, (item) => (
+        <Stat>
           <StatValue>{item.value}</StatValue>
           <StatLabel>{item.label}</StatLabel>
-          {item.detail ? (
+          {hasNode(item.detail) ? (
             <div className="mt-1.5 min-w-0 text-xs text-faint tabular-nums [overflow-wrap:anywhere]">
               {item.detail}
             </div>
