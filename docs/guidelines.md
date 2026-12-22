@@ -81,7 +81,7 @@ The one published usage guide for `@shcallaway/gui`, in the form Vercel, Primer 
 - Do: every page of things is a `ResourceList` (Polaris ResourceList) through `ListPage`: data in (title, description, status, timestamp, one primary action, overflow menu items), layout out. Page long lists with `Pagination`.
 - Do: use `Table` only inside a `ReportPage` for ranked or numeric data; right-align numbers.
 - Do: a row is either a link (`href`/`to`/`onOpen`, always a chevron) or static (never one); gui decides from the data, so give every row of one list the same kind. Every row of one list has the same trailing layout: its one action (an outline button) if it has one, then the "…" menu, then the chevron (a row that opens something always has one). A row is the title with its `status` beside it, one truncated `description`, and one meta line (`meta` facts and `timestamps`, joined by "·"), at most three items (scope · last used · expires); the rest goes in the edit or detail view and a long value such as a URL is the `description`. A server's long text or error goes on its `DetailSheet`, not in the row. A whole-row link goes to a page, or for a sheet or dialog on the same page `onOpen` (Polaris, Atlassian); dates go in `timestamps` as Date or ISO values, and `<Timestamp value>` renders one elsewhere. gui formats every date the same way.
-- Do: a row with an on/off setting uses `toggle` (a labelled `Switch`, trailing, the same on every row); never mix a button on some rows and a "…" menu on others for the same setting (Primer ToggleSwitch). One request-like thing is one row shape wherever it appears.
+- Do: a row with an on/off setting uses `toggle` (a labelled `Switch`, trailing, the same on every row); never mix a button on some rows and a "…" menu on others for the same setting (Primer ToggleSwitch). The switch label is for screen readers; say once in the page description what the switches do, instead of repeating it on every row. One request-like thing is one row shape wherever it appears.
 - Don't: build a list from `Table` rows, cards or hand-made rows, format timestamps yourself, pass "Added Nov 7" strings, add a "Details" button, or put a second button in a row (extra actions go in the overflow menu).
 
 ### CodeBlock
@@ -97,7 +97,7 @@ The one published usage guide for `@shcallaway/gui`, in the form Vercel, Primer 
 
 ### Page widths and slots
 
-- Do: every page template has the same width (Polaris offers a default and a full width; gui only the default), so a list, a detail page, a settings page and a form page share left and right edges. The description is optional; the spacing is identical without one.
+- Do: every page template has the same width (Polaris offers a default and a full width; gui only the default), so a list, a detail page, a settings page and a form page share left and right edges. Fields and `FormActions` fill that width too, so the header's actions, the inputs and the buttons line up; the column starts at the sidebar's gutter, it is not centred. The description is optional; the spacing is identical without one.
 - Do: a detail page (`DetailPage`) is the one record layout: title, `state` (a StatusBadge), the body as flat sections, and a `Facts` properties column. The page's rare actions are its `menu`.
 - Don't: put a `Card` in a `Card` (an item with its arguments is a flat section: heading, `MetaLine`, `CodeBlock`), or pass a width.
 

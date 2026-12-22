@@ -7,12 +7,12 @@ interface TimestampProps {
 
 /**
  * A point in time in the one format every screen uses. Apps never format
- * dates themselves, so "Added Nov 7" and "Dec 22, 2026 at 8:28 AM" cannot both exist.
+ * dates themselves, so "Added Nov 7" and "4 hours ago" cannot both exist for one date.
  */
 function Timestamp({ value }: TimestampProps) {
   const stamp = formatTimestamp(value);
   return (
-    <time dateTime={stamp.iso} className="tabular-nums">
+    <time dateTime={stamp.iso} title={stamp.full} className="tabular-nums">
       {stamp.text}
     </time>
   );

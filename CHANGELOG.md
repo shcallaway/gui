@@ -1,5 +1,14 @@
 # @shcallaway/gui
 
+## 4.0.0-next.15
+
+Round 6 (Approvals usability): fewer widths, shorter rows. Exports and props: 1 token removed (`--gui-measure-form`), 0 added.
+
+- One content width: `Field` and `FormActions` fill the page column (the form measure token is removed), so header actions, inputs and buttons line up. `Page` is no longer centred; it starts at the sidebar's gutter.
+- `ResourceList` rows are shorter (one row height for every list) and vertically centre their trailing controls. The `toggle` label is read by screen readers only; name the switch once in the page description.
+- `DisclosureTrigger` uses a chevron icon, not a text triangle.
+- Timestamps in the last week read relative ("4 hours ago"), older ones dated; the dated form is the tooltip.
+
 ## 4.0.0-next.14
 
 Round 5 (gateway desktop leftovers): fewer ways for the same thing to look different.

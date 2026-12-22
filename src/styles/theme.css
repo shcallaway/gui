@@ -504,6 +504,5 @@
   /* Measures that components cap themselves at, inside any frame. */
   :root {
     --gui-measure-reading: 42rem;
-    --gui-measure-form: 32rem;
   }
 }

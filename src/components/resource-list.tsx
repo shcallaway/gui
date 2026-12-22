@@ -26,7 +26,7 @@ type ResourceMenuItem = OverflowMenuItem;
 
 /** A row's one on/off setting, applied at once (Primer ToggleSwitch). */
 interface ResourceToggle {
-  /** The setting's name, shown beside the switch ("Always ask"). */
+  /** The setting's name, read by screen readers. Name it once for sighted people in the page description or list header, not on every row. */
   label: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
@@ -196,7 +196,7 @@ function ResourceList({
           <li
             key={item.id}
             data-slot="resource-list-item"
-            className="relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 px-4 py-3 in-data-[slot=detail-sheet-body]:px-0"
+            className="relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-2 in-data-[slot=detail-sheet-body]:px-0"
           >
             <div className="min-w-0 space-y-1">
               <div className="flex min-w-0 items-center gap-2">
@@ -221,7 +221,9 @@ function ResourceList({
                       key={`${stamp.label ?? ""}${stamp.iso ?? stamp.text}`}
                     >
                       {hasText(stamp.label) ? `${stamp.label} ` : ""}
-                      <time dateTime={stamp.iso}>{stamp.text}</time>
+                      <time dateTime={stamp.iso} title={stamp.full}>
+                        {stamp.text}
+                      </time>
                     </span>
                   )),
                 ]}
@@ -231,13 +233,13 @@ function ResourceList({
             isPresent(item.toggle) ||
             hasMenu ||
             navigable ? (
-              <div className="relative z-10 -my-1 flex shrink-0 items-center gap-1 self-start">
+              <div className="relative z-10 flex shrink-0 items-center gap-1">
                 {isPresent(item.action) ? (
                   <RowAction action={item.action} linkAs={linkAs} />
                 ) : null}
                 {isPresent(item.toggle) ? (
                   <label className="flex items-center gap-2 text-sm text-muted-foreground">
-                    {item.toggle.label}
+                    <span className="sr-only">{item.toggle.label}</span>
                     <Switch
                       checked={item.toggle.checked}
                       disabled={item.toggle.disabled === true}

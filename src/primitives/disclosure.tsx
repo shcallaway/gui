@@ -1,3 +1,4 @@
+import { ChevronRight } from "lucide-react";
 import * as React from "react";
 
 import { cn } from "../lib/utils";
@@ -26,9 +27,10 @@ const DisclosureTrigger = React.forwardRef<
     )}
     {...props}
   >
-    <span aria-hidden="true" className="shrink-0 group-open:rotate-90">
-      ▸
-    </span>
+    <ChevronRight
+      aria-hidden="true"
+      className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-90"
+    />
     {children}
   </summary>
 ));
