@@ -30,5 +30,5 @@ function resolveStatus(value: StatusValue): { tone: Status; label: string } {
     : value;
 }
 
-export { resolveStatus, statusLabel };
+export { resolveStatus };
 export type { Status, StatusValue };
