@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { hasText } from "../lib/has-text";
 import { cn } from "../lib/utils";
 
 function nameToInitials(name: string): string {
@@ -32,13 +33,13 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
     ref,
   ) => {
     const initialsStyle: React.CSSProperties =
-      name && !src
+      hasText(name) && !hasText(src)
         ? {
             background: `hsl(${nameToHue(name)} 42% 90%)`,
             color: `hsl(${nameToHue(name)} 45% 32%)`,
           }
         : {};
-    const fallback = name ? nameToInitials(name) : children;
+    const fallback = hasText(name) ? nameToInitials(name) : children;
     return (
       <span
         ref={ref}
@@ -55,7 +56,7 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
         }}
         {...props}
       >
-        {src ? (
+        {hasText(src) ? (
           <img
             src={src}
             alt={alt ?? ""}

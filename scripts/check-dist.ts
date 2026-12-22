@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // Fails the build when a file named by package.json `exports` is missing from
 // dist/ (a `types` file that goes missing ships a package TypeScript cannot
 // resolve, and nothing else notices).
@@ -6,19 +6,21 @@ import { access, readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { isRecord, parseJson } from "./json";
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const pkg = JSON.parse(await readFile(resolve(root, "package.json"), "utf8"));
+const pkg = parseJson(await readFile(resolve(root, "package.json"), "utf8"));
+const pkgRecord = isRecord(pkg) ? pkg : {};
 
-const files = new Set();
-const collect = (value) => {
+const files = new Set<string>();
+const collect = (value: unknown): void => {
   if (typeof value === "string") files.add(value);
-  else if (value && typeof value === "object")
-    Object.values(value).forEach(collect);
+  else if (isRecord(value)) Object.values(value).forEach(collect);
 };
-collect(pkg.exports);
-collect(pkg.bin);
+collect(pkgRecord["exports"]);
+collect(pkgRecord["bin"]);
 
-const missing = [];
+const missing: string[] = [];
 for (const file of files) {
   try {
     await access(resolve(root, file));
@@ -26,7 +28,7 @@ for (const file of files) {
     missing.push(file);
   }
 }
-if (missing.length) {
+if (missing.length > 0) {
   console.error(
     `dist is missing files named by package.json:\n  ${missing.join("\n  ")}`,
   );
@@ -40,7 +42,7 @@ const html = await readFile(resolve(root, "dist/html.js"), "utf8");
 const imports = [
   ...html.matchAll(/^\s*(?:import|export)\b[^\n]*\bfrom\s*["']([^"']+)["']/gm),
 ];
-if (imports.length || /\bimport\s*\(/.test(html)) {
+if (imports.length > 0 || /\bimport\s*\(/.test(html)) {
   console.error(
     `dist/html.js must not import anything, found: ${imports.map((m) => m[1]).join(", ") || "dynamic import"}`,
   );

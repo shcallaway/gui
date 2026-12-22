@@ -1,3 +1,4 @@
+import { hasText } from "../lib/has-text";
 const HTML_ESCAPES: Record<string, string> = {
   "&": "&amp;",
   "<": "&lt;",
@@ -22,7 +23,7 @@ function safeHref(href: string): string | null {
 /** `href` attribute plus `rel` for links that leave the site. */
 export function linkAttrs(href: string): string {
   const safe = safeHref(href);
-  if (!safe) return "";
+  if (!hasText(safe)) return "";
   const external = /^https?:\/\//i.test(safe);
   return `href="${escapeHtml(safe)}"${external ? ' rel="noreferrer noopener"' : ""}`;
 }
@@ -33,9 +34,8 @@ export function linkAttrs(href: string): string {
  * web, same-site, anchor or mailto renders as its label, so a string from
  * data can never inject markup or a `javascript:` link.
  */
-export function renderInline(text: string): string {
-  // oxlint-disable-next-line typescript/no-unnecessary-type-conversion -- data from untyped JS callers may not be a string; coercing keeps the renderer from throwing
-  return String(text)
+export function renderInline(text: unknown): string {
+  return (typeof text === "string" ? text : String(text))
     .split(/(`[^`]*`)/)
     .map((part, index) => {
       if (index % 2 === 1)

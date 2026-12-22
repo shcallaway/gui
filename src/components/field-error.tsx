@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { hasNode } from "../lib/present";
 import { cn } from "../lib/utils";
 
 /**
@@ -10,7 +11,7 @@ const FieldError = React.forwardRef<
   HTMLParagraphElement,
   React.ComponentProps<"p">
 >(({ className, children, ...props }, ref) => {
-  if (!children) return null;
+  if (!hasNode(children)) return null;
   return (
     <p
       ref={ref}

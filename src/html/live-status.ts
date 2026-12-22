@@ -1,3 +1,4 @@
+import { hasText } from "../lib/has-text";
 import { escapeHtml } from "./escape";
 import { type HtmlTone, type HtmlToneInput, normalizeTone } from "./tone";
 
@@ -82,13 +83,14 @@ export function renderStatus(
 ): string {
   if (!status) return "";
   const state = status.state ?? UNKNOWN_STATE;
-  const live = status.live
-    ? ` data-live-status${field ? ` data-live-field="${escapeHtml(field)}"` : ""}`
-    : "";
+  const live =
+    status.live !== undefined
+      ? ` data-live-status${hasText(field) ? ` data-live-field="${escapeHtml(field)}"` : ""}`
+      : "";
   const badge = renderBadge(state, `role="status"${live}`);
   if (!detail) return badge;
-  const hasLine = Boolean(state.detail) || Boolean(status.live);
-  return `${badge}${hasLine ? `<span class="gui-status-detail" data-live-detail${state.detail ? "" : " hidden"}>${escapeHtml(state.detail ?? "")}</span>` : ""}`;
+  const hasLine = Boolean(state.detail) || status.live !== undefined;
+  return `${badge}${hasLine ? `<span class="gui-status-detail" data-live-detail${hasText(state.detail) ? "" : " hidden"}>${escapeHtml(state.detail ?? "")}</span>` : ""}`;
 }
 
 /** `<script>` JSON that cannot close its own tag or break a line. */
@@ -100,13 +102,13 @@ function jsonForScript(value: unknown): string {
 }
 
 function resolveLive(live: LiveStatusOptions | true | undefined) {
-  if (!live) return null;
+  if (live === undefined) return null;
   const o: LiveStatusOptions = live === true ? {} : live;
   const map: Record<string, { tone: HtmlTone; label?: string }> = {};
   for (const [key, value] of Object.entries(o.map ?? {})) {
     map[key.toLowerCase()] = {
       tone: normalizeTone(value.tone),
-      ...(value.label ? { label: value.label } : {}),
+      ...(hasText(value.label) ? { label: value.label } : {}),
     };
   }
   return {

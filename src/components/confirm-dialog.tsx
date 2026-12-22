@@ -37,7 +37,9 @@ function ConfirmDialog({
           <Button
             type="button"
             variant="ghost"
-            onClick={() => onOpenChange(false)}
+            onClick={() => {
+              onOpenChange(false);
+            }}
           >
             {cancelLabel}
           </Button>

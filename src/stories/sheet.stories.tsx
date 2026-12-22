@@ -18,12 +18,19 @@ function Demo({ side }: { side?: "right" | "left" | "top" | "bottom" }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="outline" onClick={() => setOpen(true)}>
+      <Button
+        variant="outline"
+        onClick={() => {
+          setOpen(true);
+        }}
+      >
         Open {side ?? "right"} sheet
       </Button>
       <Sheet
         open={open}
-        onClose={() => setOpen(false)}
+        onClose={() => {
+          setOpen(false);
+        }}
         side={side}
         title="Session detail"
         className="p-6"

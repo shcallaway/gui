@@ -1,7 +1,9 @@
 import { ChevronsUpDown, LogOut } from "lucide-react";
 import type * as React from "react";
 
-import { isPresent } from "../lib/present";
+import { hasText } from "../lib/has-text";
+import { positional } from "../lib/positional";
+import { hasNode, isPresent } from "../lib/present";
 import { cn } from "../lib/utils";
 import { Avatar } from "../primitives/avatar";
 import {
@@ -107,7 +109,7 @@ function renderLink(
   children: React.ReactNode,
   className?: string,
 ) {
-  if (!LinkAs)
+  if (LinkAs === undefined)
     return (
       <a href={target.href ?? target.to} className={className}>
         {children}
@@ -141,7 +143,7 @@ function ShellBrand({
               brand,
               linkAs,
               <>
-                {brand.icon ? (
+                {hasNode(brand.icon) ? (
                   <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground [&_svg]:size-4">
                     {brand.icon}
                   </div>
@@ -172,12 +174,9 @@ function ShellSidebar({
     <Sidebar>
       <ShellBrand brand={brand} linkAs={linkAs} />
       <SidebarContent>
-        {nav.map((group, groupIndex) => (
-          <SidebarGroup
-            // oxlint-disable-next-line react/no-array-index-key -- nav groups have no id; the list is static per render
-            key={groupIndex}
-          >
-            {group.label ? (
+        {positional(nav, (group) => (
+          <SidebarGroup>
+            {hasNode(group.label) ? (
               <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
             ) : null}
             <SidebarGroupContent>
@@ -189,8 +188,10 @@ function ShellSidebar({
                     <SidebarMenuButton
                       asChild
                       isActive={item.active ?? false}
-                      aria-disabled={item.disabled ? true : undefined}
-                      onClick={() => setOpenMobile(false)}
+                      aria-disabled={item.disabled === true ? true : undefined}
+                      onClick={() => {
+                        setOpenMobile(false);
+                      }}
                     >
                       {renderLink(
                         item,
@@ -229,7 +230,7 @@ function ShellSidebar({
                       <span className="truncate font-medium">
                         {user.name ?? user.email}
                       </span>
-                      {user.name && user.email ? (
+                      {hasText(user.name) && hasText(user.email) ? (
                         <span className="truncate text-xs text-muted-foreground">
                           {user.email}
                         </span>
@@ -244,7 +245,7 @@ function ShellSidebar({
                   align="end"
                   sideOffset={4}
                 >
-                  {user.email ? (
+                  {hasText(user.email) ? (
                     <DropdownMenuLabel className="truncate font-normal text-muted-foreground">
                       {user.email}
                     </DropdownMenuLabel>
@@ -252,7 +253,7 @@ function ShellSidebar({
                   {user.menu}
                   {user.onSignOut ? (
                     <>
-                      {user.email || user.menu ? (
+                      {hasText(user.email) || hasNode(user.menu) ? (
                         <DropdownMenuSeparator />
                       ) : null}
                       <DropdownMenuItem onSelect={() => user.onSignOut?.()}>
@@ -280,7 +281,7 @@ function CrumbLink({
   target: string;
   linkAs?: React.ElementType | undefined;
 }) {
-  if (LinkAs) {
+  if (LinkAs !== undefined) {
     return (
       <TextLink asChild muted className="font-normal">
         <LinkAs to={crumb.to} href={crumb.href}>
@@ -306,16 +307,12 @@ function ShellBreadcrumb({
   return (
     <Breadcrumbs>
       <BreadcrumbList>
-        {items.map((crumb, index) => {
+        {positional(items, (crumb, index) => {
           const last = index === items.length - 1;
           const target = crumb.to ?? crumb.href;
           return (
-            <BreadcrumbItem
-              // oxlint-disable-next-line react/no-array-index-key -- crumb labels can repeat and crumbs have no id
-              key={index}
-              className={last ? "" : "shrink-0"}
-            >
-              {last || !target ? (
+            <BreadcrumbItem className={last ? "" : "shrink-0"}>
+              {last || !hasText(target) ? (
                 <BreadcrumbCurrent>{crumb.label}</BreadcrumbCurrent>
               ) : (
                 <CrumbLink crumb={crumb} target={target} linkAs={LinkAs} />
@@ -352,7 +349,7 @@ function AppShell({
         <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
           <SidebarTrigger className="-ml-1" />
           <Separator orientation="vertical" className="mr-2 h-4" />
-          {breadcrumb?.length ? (
+          {breadcrumb !== undefined && breadcrumb.length > 0 ? (
             <ShellBreadcrumb items={breadcrumb} linkAs={linkAs} />
           ) : null}
         </header>

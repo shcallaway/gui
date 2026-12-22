@@ -13,7 +13,7 @@ const ignoredDirectories = new Set([
   "storybook-static",
 ]);
 
-async function collectFiles(path) {
+async function collectFiles(path: string): Promise<string[]> {
   const info = await stat(path);
   if (info.isFile()) return extensions.has(extname(path)) ? [path] : [];
 
@@ -30,63 +30,74 @@ async function collectFiles(path) {
   return files.flat();
 }
 
-function centeredWidthViolations(source) {
+interface ClassViolation {
+  index: number;
+  classes: string;
+}
+
+/** The class list captured by group 1 of a match, trimmed and on one line. */
+function classesOf(match: RegExpMatchArray): string {
+  return (match[1] ?? "").trim().replace(/\s+/g, " ");
+}
+
+function centeredWidthViolations(source: string): ClassViolation[] {
   const attributes = source.matchAll(
     /className\s*=\s*(?:\{\s*)?["'`]([^"'`]*)["'`](?:\s*\})?/g,
   );
 
   return [...attributes]
-    .filter((match) => /(?:^|\s)mx-auto(?:\s|$)/.test(match[1]))
-    .filter((match) => /(?:^|\s)(?:[a-z]+:)*max-w-/.test(match[1]))
+    .filter((match) => /(?:^|\s)mx-auto(?:\s|$)/.test(classesOf(match)))
+    .filter((match) => /(?:^|\s)(?:[a-z]+:)*max-w-/.test(classesOf(match)))
     .map((match) => ({
-      index: match.index ?? 0,
-      classes: match[1].trim().replace(/\s+/g, " "),
+      index: match.index,
+      classes: classesOf(match),
     }));
 }
 
-function pageRhythmViolations(source) {
+function pageRhythmViolations(source: string): ClassViolation[] {
   const openings = source.matchAll(
     /<(?:AppPage|MarketingPage|Page)\b[^>]*className\s*=\s*(?:\{\s*)?["'`]([^"'`]*)["'`](?:\s*\})?[^>]*>/g,
   );
 
   return [...openings]
-    .filter((match) => /(?:^|\s)(?:[a-z]+:)*space-y-/.test(match[1]))
+    .filter((match) => /(?:^|\s)(?:[a-z]+:)*space-y-/.test(classesOf(match)))
     .map((match) => ({
-      index: match.index ?? 0,
-      classes: match[1].trim().replace(/\s+/g, " "),
+      index: match.index,
+      classes: classesOf(match),
     }));
 }
 
-function pageHeaderMarginViolations(source) {
+function pageHeaderMarginViolations(source: string): ClassViolation[] {
   const openings = source.matchAll(
     /<PageHeader\b[^>]*className\s*=\s*(?:\{\s*)?["'`]([^"'`]*)["'`](?:\s*\})?[^>]*>/g,
   );
 
   return [...openings]
-    .filter((match) => /(?:^|\s)(?:[a-z]+:)*m[bt]-/.test(match[1]))
+    .filter((match) => /(?:^|\s)(?:[a-z]+:)*m[bt]-/.test(classesOf(match)))
     .map((match) => ({
-      index: match.index ?? 0,
-      classes: match[1].trim().replace(/\s+/g, " "),
+      index: match.index,
+      classes: classesOf(match),
     }));
 }
 
-function headerlessCardContentViolations(source) {
+function headerlessCardContentViolations(source: string): { index: number }[] {
   const tokens = source.matchAll(
     /<\/Card\s*>|<Card(?:\s|>)|<CardHeader(?:\s|>)|<CardContent\b[^>]*>/g,
   );
-  const cards = [];
-  const violations = [];
+  const cards: { hasHeader: boolean }[] = [];
+  const violations: { index: number }[] = [];
 
   for (const token of tokens) {
     const value = token[0];
     if (value.startsWith("</Card")) {
       cards.pop();
     } else if (value.startsWith("<CardHeader")) {
-      if (cards.length > 0) cards[cards.length - 1].hasHeader = true;
+      const open = cards.at(-1);
+      if (open) open.hasHeader = true;
     } else if (value.startsWith("<CardContent")) {
       const card = cards.at(-1);
-      if (card && !card.hasHeader) {
-        violations.push({ index: token.index ?? 0 });
+      if (card !== undefined && !card.hasHeader) {
+        violations.push({ index: token.index });
       }
     } else {
       cards.push({ hasHeader: false });
@@ -96,7 +107,7 @@ function headerlessCardContentViolations(source) {
   return violations;
 }
 
-function rawControlGroupViolations(source) {
+function rawControlGroupViolations(source: string): ClassViolation[] {
   const groups = source.matchAll(
     /<(?:div|form)\b[^>]*className\s*=\s*(?:\{\s*)?["'`]([^"'`]*(?:flex|grid)[^"'`]*gap-[^"'`]*)["'`](?:\s*\})?[^>]*>\s*<(?:Input|Select)\b[\s\S]{0,800}?\/>\s*<Button\b/g,
   );
@@ -104,12 +115,12 @@ function rawControlGroupViolations(source) {
   return [...groups]
     .filter(
       (match) =>
-        !/(?:^|\s)flex-col(?:\s|$)/.test(match[1]) ||
-        /(?:^|\s)(?:sm|md|lg):flex-row(?:\s|$)/.test(match[1]),
+        !/(?:^|\s)flex-col(?:\s|$)/.test(classesOf(match)) ||
+        /(?:^|\s)(?:sm|md|lg):flex-row(?:\s|$)/.test(classesOf(match)),
     )
     .map((match) => ({
-      index: match.index ?? 0,
-      classes: match[1].trim().replace(/\s+/g, " "),
+      index: match.index,
+      classes: classesOf(match),
     }));
 }
 

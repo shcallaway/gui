@@ -6,5 +6,7 @@ export function syncSystemTheme(
   const apply = () => root.classList.toggle("dark", query.matches);
   apply();
   query.addEventListener("change", apply);
-  return () => query.removeEventListener("change", apply);
+  return () => {
+    query.removeEventListener("change", apply);
+  };
 }

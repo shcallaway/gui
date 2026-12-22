@@ -11,6 +11,8 @@ import {
   ListRowTitle,
 } from "../components/list-row";
 import { isUserCancel, messageOf } from "../lib/action";
+import { hasText } from "../lib/has-text";
+import { hasNode } from "../lib/present";
 import { cn } from "../lib/utils";
 import { Button } from "../primitives/button";
 import { Checkbox } from "../primitives/checkbox";
@@ -76,8 +78,8 @@ type Busy = { decision: string; ids: string[] } | null;
 
 function orderDecisions(decisions: QueueDecision[]) {
   return [
-    ...decisions.filter((d) => !d.primary),
-    ...decisions.filter((d) => d.primary),
+    ...decisions.filter((d) => d.primary !== true),
+    ...decisions.filter((d) => d.primary === true),
   ];
 }
 
@@ -107,12 +109,12 @@ function ItemTitle({
   item: QueueItem;
   linkAs: React.ElementType | undefined;
 }) {
-  if (!item.href) {
+  if (!hasText(item.href)) {
     return (
       <span className="min-w-0 break-words font-medium">{item.title}</span>
     );
   }
-  if (LinkAs) {
+  if (LinkAs !== undefined) {
     return (
       <LinkAs to={item.href} href={item.href} className={itemLinkClass}>
         {item.title}
@@ -157,13 +159,13 @@ function SelectionBar({
         <Checkbox
           aria-label={selectAllLabel(total, maxSelection)}
           checked={selectAllState(allPicked, selected.length)}
-          onCheckedChange={(value) =>
+          onCheckedChange={(value) => {
             setPicked(
               value === true
                 ? new Set(selectable.map((item) => item.id))
                 : new Set(),
-            )
-          }
+            );
+          }}
         />
         {selected.length > 0
           ? `${selected.length} selected`
@@ -175,7 +177,7 @@ function SelectionBar({
             <Button
               key={decision.id}
               size="sm"
-              variant={decision.primary ? "default" : "outline"}
+              variant={decision.primary === true ? "default" : "outline"}
               loading={busy?.decision === decision.id && busy.ids.length > 1}
               disabled={
                 busy !== null || (decision.primary === true && selectionBlocked)
@@ -244,7 +246,9 @@ function QueueRow({
             <Checkbox
               checked={checked}
               disabled={!checked && pickedCount >= maxSelection}
-              onCheckedChange={(value) => toggle(item.id, value === true)}
+              onCheckedChange={(value) => {
+                toggle(item.id, value === true);
+              }}
               aria-labelledby={`${selectId} ${titleId}`}
               className="row-span-2 self-start mt-0.5 sm:row-span-1 sm:self-center sm:mt-0"
             />
@@ -257,7 +261,7 @@ function QueueRow({
             </span>
             {item.badges}
           </ListRowTitle>
-          {item.meta ? (
+          {hasNode(item.meta) ? (
             <ListRowMeta className="whitespace-normal break-words">
               {item.meta}
             </ListRowMeta>
@@ -270,7 +274,7 @@ function QueueRow({
             bulk && "col-start-2 sm:col-start-auto",
           )}
         >
-          {item.blockedReason ? (
+          {hasNode(item.blockedReason) ? (
             <span
               id={reasonId}
               className="min-w-0 text-xs text-muted-foreground"
@@ -284,10 +288,12 @@ function QueueRow({
               id={`${titleId}-${decision.id}`}
               aria-labelledby={`${titleId}-${decision.id} ${titleId}`}
               aria-describedby={
-                decision.primary && item.blockedReason ? reasonId : undefined
+                decision.primary === true && hasNode(item.blockedReason)
+                  ? reasonId
+                  : undefined
               }
               size="sm"
-              variant={decision.primary ? "default" : "outline"}
+              variant={decision.primary === true ? "default" : "outline"}
               loading={
                 rowBusy &&
                 busy?.decision === decision.id &&
@@ -346,7 +352,7 @@ function DecisionQueue({
     setNotice(null);
     try {
       const outcome = await onDecide(decision, ids);
-      if (outcome) setNotice(outcome);
+      if (hasNode(outcome)) setNotice(outcome);
       setPicked((current) => {
         const next = new Set(current);
         for (const id of ids) next.delete(id);
@@ -359,13 +365,14 @@ function DecisionQueue({
     }
   }
 
-  const toggle = (id: string, on: boolean) =>
+  const toggle = (id: string, on: boolean) => {
     setPicked((current) => {
       const next = new Set(current);
       if (on) next.add(id);
       else next.delete(id);
       return next;
     });
+  };
 
   return (
     <section
@@ -374,7 +381,9 @@ function DecisionQueue({
       className={cn("flex min-w-0 flex-col gap-3", className)}
       {...props}
     >
-      {status ? <div data-slot="decision-queue-status">{status}</div> : null}
+      {hasNode(status) ? (
+        <div data-slot="decision-queue-status">{status}</div>
+      ) : null}
       {items.length === 0 ? (
         empty
       ) : (

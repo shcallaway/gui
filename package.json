@@ -4,6 +4,7 @@
   "description": "React components, design tokens, and page templates",
   "type": "module",
   "license": "MIT",
+  "packageManager": "bun@1.4.4",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/shcallaway/gui.git"
@@ -46,15 +47,15 @@
     "**/*.css"
   ],
   "scripts": {
-    "build": "shcallaway-lint check && node scripts/gen-tokens.mjs --check && tsup && tsup --config tsup.tokens.config.ts && cp src/styles/theme.css src/styles/prose.css src/styles/fonts.css scripts/check-layout.mjs dist/ && tsup --config tsup.check.config.ts && cp scripts/codemod.mjs dist/codemod.mjs && cp docs/guidelines.md dist/guidelines.md && node scripts/gen-tokens.mjs --json dist/tokens.json && chmod +x dist/check-layout.mjs dist/check.mjs dist/codemod.mjs && node scripts/check-dist.mjs",
+    "build": "shcallaway-lint check && bun scripts/gen-tokens.ts --check && tsup && tsup --config tsup.tokens.config.ts && cp src/styles/theme.css src/styles/prose.css src/styles/fonts.css dist/ && tsup --config tsup.check.config.ts && cp docs/guidelines.md dist/guidelines.md && bun scripts/gen-tokens.ts --json dist/tokens.json && chmod +x dist/check-layout.mjs dist/check.mjs dist/codemod.mjs && bun scripts/check-dist.ts",
     "dev": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "typecheck": "tsc --noEmit",
     "lint": "shcallaway-lint check",
-    "tokens": "node scripts/gen-tokens.mjs",
-    "tokens:check": "node scripts/gen-tokens.mjs --check",
-    "check:ratchet": "node scripts/gui-check.mjs --ratchet",
-    "gui-check": "node scripts/gui-check.mjs",
+    "tokens": "bun scripts/gen-tokens.ts",
+    "tokens:check": "bun scripts/gen-tokens.ts --check",
+    "check:ratchet": "bun scripts/gui-check.ts --ratchet",
+    "gui-check": "bun scripts/gui-check.ts",
     "check": "shcallaway-lint check"
   },
   "peerDependencies": {
@@ -76,13 +77,13 @@
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
-    "@shcallaway/lint": "https://github.com/shcallaway/lint/releases/download/v0.1.7/shcallaway-lint-0.1.7.tgz",
+    "@shcallaway/lint": "https://github.com/shcallaway/lint/releases/download/v0.3.1/shcallaway-lint-0.3.1.tgz",
     "@storybook/addon-a11y": "^10.5.7",
     "@storybook/addon-docs": "^10.5.7",
     "@storybook/addon-themes": "^10.5.7",
     "@storybook/react-vite": "^10.5.7",
     "@tailwindcss/vite": "^4.3.3",
-    "@types/node": "12.20.55",
+    "@types/node": "^24",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "react": "^19.2.8",

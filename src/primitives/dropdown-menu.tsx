@@ -1,6 +1,7 @@
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import * as React from "react";
 
+import { positional } from "../lib/positional";
 import { isPresent } from "../lib/present";
 import { cn } from "../lib/utils";
 import { Kbd, KbdGroup } from "./kbd";
@@ -47,13 +48,8 @@ const DropdownMenuShortcut = ({
   >
     {keys ? (
       <KbdGroup>
-        {keys.map((key, i) => (
-          <Kbd
-            // oxlint-disable-next-line react/no-array-index-key -- keys are plain strings that may repeat; the list is static and order-significant
-            key={`${key}-${i}`}
-          >
-            {key}
-          </Kbd>
+        {positional(keys, (key) => (
+          <Kbd>{key}</Kbd>
         ))}
       </KbdGroup>
     ) : (

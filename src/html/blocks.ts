@@ -1,3 +1,4 @@
+import { hasText } from "../lib/has-text";
 import { escapeHtml, renderInline, slugify } from "./escape";
 import { type HtmlToneInput, normalizeTone } from "./tone";
 
@@ -42,9 +43,9 @@ const COPY_BUTTON =
   '<button type="button" class="gui-btn" data-variant="ghost" data-size="sm" data-copy>Copy</button>';
 
 function renderCode(block: Extract<Block, { kind: "code" }>): string {
-  const attrs = `class="gui-code" data-code${block.label ? "" : " data-bare"}${block.wrap ? " data-wrap" : ""}`;
+  const attrs = `class="gui-code" data-code${hasText(block.label) ? "" : " data-bare"}${block.wrap === true ? " data-wrap" : ""}`;
   const pre = `<pre tabindex="0"><code>${escapeHtml(block.code)}</code></pre>`;
-  return block.label
+  return hasText(block.label)
     ? `<figure ${attrs}><div class="gui-code-head"><span>${escapeHtml(block.label)}</span>${COPY_BUTTON}</div>${pre}</figure>`
     : `<figure ${attrs}>${pre}${COPY_BUTTON}</figure>`;
 }
@@ -66,7 +67,7 @@ export function renderBlocks(
           return `<h${level} id="${escapeHtml(id)}">${renderInline(block.text)}</h${level}>`;
         }
         case "list": {
-          const tag = block.ordered ? "ol" : "ul";
+          const tag = block.ordered === true ? "ol" : "ul";
           return `<${tag}>${block.items.map((item) => `<li>${renderInline(item)}</li>`).join("")}</${tag}>`;
         }
         case "code":
@@ -74,7 +75,7 @@ export function renderBlocks(
         case "callout": {
           const texts =
             typeof block.text === "string" ? [block.text] : block.text;
-          return `<div class="gui-callout" data-tone="${normalizeTone(block.tone)}">${block.title ? `<strong>${renderInline(block.title)}</strong>` : ""}${texts.map((t) => `<p>${renderInline(t)}</p>`).join("")}</div>`;
+          return `<div class="gui-callout" data-tone="${normalizeTone(block.tone)}">${hasText(block.title) ? `<strong>${renderInline(block.title)}</strong>` : ""}${texts.map((t) => `<p>${renderInline(t)}</p>`).join("")}</div>`;
         }
         case "table":
           return `<table><thead><tr>${block.head.map((h) => `<th scope="col">${renderInline(h)}</th>`).join("")}</tr></thead><tbody>${block.rows.map((row) => `<tr>${row.map((cell) => `<td>${renderInline(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;

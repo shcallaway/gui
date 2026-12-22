@@ -1,6 +1,7 @@
 import * as React from "react";
 
 import { EmptyState } from "../compositions/empty-state";
+import { hasNode } from "../lib/present";
 import { Button } from "../primitives/button";
 import { Page, type PageProps } from "./page";
 
@@ -72,7 +73,7 @@ const ListPage = React.forwardRef<HTMLDivElement, ListPageProps>(
     return (
       <Page ref={ref} status={pageStatus} {...props}>
         <div data-slot="list" className="flex min-w-0 flex-col gap-4">
-          {filters && status !== "empty" ? filters : null}
+          {hasNode(filters) && status !== "empty" ? filters : null}
           {body}
           {status === "ready" ? pagination : null}
         </div>

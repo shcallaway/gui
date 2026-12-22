@@ -116,12 +116,13 @@ function SelectableTable() {
   });
   const headerSort = (key: SortKey): TableSortDirection =>
     sort.key === key ? sort.dir : "none";
-  const toggleSort = (key: SortKey) =>
+  const toggleSort = (key: SortKey) => {
     setSort((s) =>
       s.key === key
         ? { key, dir: s.dir === "asc" ? "desc" : "asc" }
         : { key, dir: key === "tool" ? "asc" : "desc" },
     );
+  };
   const all = selected.size === rows.length;
   const some = selected.size > 0 && !all;
 
@@ -144,14 +145,18 @@ function SelectableTable() {
               <Checkbox
                 aria-label="Select all rows"
                 checked={selectAllState(all, some)}
-                onCheckedChange={(v) =>
-                  setSelected(v ? new Set(rows.map((r) => r.tool)) : new Set())
-                }
+                onCheckedChange={(v) => {
+                  setSelected(
+                    v !== false ? new Set(rows.map((r) => r.tool)) : new Set(),
+                  );
+                }}
               />
             </TableHead>
             <TableHead
               sort={headerSort("tool")}
-              onSort={() => toggleSort("tool")}
+              onSort={() => {
+                toggleSort("tool");
+              }}
             >
               Tool
             </TableHead>
@@ -159,14 +164,18 @@ function SelectableTable() {
             <TableHead
               numeric
               sort={headerSort("uses")}
-              onSort={() => toggleSort("uses")}
+              onSort={() => {
+                toggleSort("uses");
+              }}
             >
               Uses
             </TableHead>
             <TableHead
               numeric
               sort={headerSort("failRate")}
-              onSort={() => toggleSort("failRate")}
+              onSort={() => {
+                toggleSort("failRate");
+              }}
             >
               Fail rate
             </TableHead>
@@ -181,14 +190,14 @@ function SelectableTable() {
                   <Checkbox
                     aria-label={`Select ${r.tool}`}
                     checked={isSelected}
-                    onCheckedChange={(v) =>
+                    onCheckedChange={(v) => {
                       setSelected((prev) => {
                         const next = new Set(prev);
-                        if (v) next.add(r.tool);
+                        if (v !== false) next.add(r.tool);
                         else next.delete(r.tool);
                         return next;
-                      })
-                    }
+                      });
+                    }}
                   />
                 </TableCell>
                 <TableCell className="font-medium">{r.tool}</TableCell>

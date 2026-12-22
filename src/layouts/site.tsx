@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { hasNode } from "../lib/present";
 import { cn } from "../lib/utils";
 
 const gutter = "mx-auto w-full max-w-5xl px-4 sm:px-6";
@@ -37,7 +38,7 @@ const SiteHeader = React.forwardRef<HTMLElement, SiteHeaderProps>(
         >
           {children}
         </nav>
-        {actions ? <div className="shrink-0">{actions}</div> : null}
+        {hasNode(actions) ? <div className="shrink-0">{actions}</div> : null}
       </div>
     </header>
   ),

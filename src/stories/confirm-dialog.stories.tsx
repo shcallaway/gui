@@ -49,14 +49,21 @@ function ControlledDemo() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="outline" onClick={() => setOpen(true)}>
+      <Button
+        variant="outline"
+        onClick={() => {
+          setOpen(true);
+        }}
+      >
         Open
       </Button>
       <ConfirmDialog
         open={open}
         onOpenChange={setOpen}
         title="Discard changes?"
-        onConfirm={() => setOpen(false)}
+        onConfirm={() => {
+          setOpen(false);
+        }}
       />
     </>
   );

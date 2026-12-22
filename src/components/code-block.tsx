@@ -52,7 +52,9 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
             size="sm"
             variant="ghost"
             aria-label={`${copyLabel} ${typeof label === "string" ? label : "code"}`}
-            onClick={() => copy(value)}
+            onClick={() => {
+              copy(value);
+            }}
           >
             {copied ? (
               <Check aria-hidden="true" className="size-3.5" />

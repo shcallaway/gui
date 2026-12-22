@@ -1,6 +1,7 @@
 import { CircleAlert } from "lucide-react";
 import * as React from "react";
 
+import { hasNode } from "../lib/present";
 import { cn } from "../lib/utils";
 
 interface ActionMessageProps extends React.ComponentProps<"p"> {
@@ -23,7 +24,7 @@ const ActionMessage = React.forwardRef<
   HTMLParagraphElement,
   ActionMessageProps
 >(({ tone, className, children, ...props }, ref) => {
-  if (!children) return null;
+  if (!hasNode(children)) return null;
   return (
     <p
       ref={ref}

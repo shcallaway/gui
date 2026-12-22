@@ -76,7 +76,7 @@ const ListRow = React.forwardRef<
     <Comp
       ref={ref}
       data-slot="list-row"
-      data-state={active ? "active" : undefined}
+      data-state={active === true ? "active" : undefined}
       className={cn(
         listRowVariants({ interactive, active }),
         asChild &&

@@ -1,3 +1,4 @@
+import { hasText } from "../lib/has-text";
 /**
  * Server-rendered one-screen messages in the house style, for backends with
  * no React frontend (OAuth callbacks, "connected, you can close this
@@ -70,12 +71,17 @@ export function renderStatusPage(options: StatusPageOptions): string {
   const messages = toMessages(options.message);
   const documentTitle =
     options.documentTitle ??
-    (options.brand ? `${options.title} · ${options.brand}` : options.title);
-  const nonce = options.nonce ? ` nonce="${escapeHtml(options.nonce)}"` : "";
-  const theme = options.theme ?? "system";
-  const live = options.status?.live
-    ? renderLiveConfig(options.status.live)
+    (hasText(options.brand)
+      ? `${options.title} · ${options.brand}`
+      : options.title);
+  const nonce = hasText(options.nonce)
+    ? ` nonce="${escapeHtml(options.nonce)}"`
     : "";
+  const theme = options.theme ?? "system";
+  const live =
+    options.status?.live !== undefined
+      ? renderLiveConfig(options.status.live)
+      : "";
   const hasScript = Boolean(live);
 
   return [
@@ -90,7 +96,7 @@ export function renderStatusPage(options: StatusPageOptions): string {
     "</head>",
     "<body>",
     '<div class="gui-page"><main class="gui-center"><div class="gui-message">',
-    options.brand
+    hasText(options.brand)
       ? `<div class="gui-brand-above">${escapeHtml(options.brand)}</div>`
       : "",
     `<div class="gui-card" data-tone="${tone}">`,
@@ -98,7 +104,7 @@ export function renderStatusPage(options: StatusPageOptions): string {
     `<h1>${escapeHtml(options.title)}</h1>`,
     '<div class="gui-body">',
     ...messages.map((m) => `<p>${escapeHtml(m)}</p>`),
-    options.items?.length
+    options.items !== undefined && options.items.length > 0
       ? `<ul>${options.items.map((i) => `<li>${renderInline(i)}</li>`).join("")}</ul>`
       : "",
     options.bodyHtml ?? "",

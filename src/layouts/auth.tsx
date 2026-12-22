@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { hasNode } from "../lib/present";
 import { cn } from "../lib/utils";
 import { Card, CardBody } from "../primitives/card";
 import { PageDescription, PageTitle } from "../primitives/typography";
@@ -66,20 +67,20 @@ const AuthScreen = React.forwardRef<HTMLElement, AuthScreenProps>(
     >
       <AuthCard className={cardClassName}>
         <AuthHeader>
-          {icon ? (
+          {hasNode(icon) ? (
             <div className="mx-auto flex size-9 items-center justify-center text-3xl [&>svg]:size-8">
               {icon}
             </div>
           ) : null}
           <PageTitle align="center">{title}</PageTitle>
-          {description ? (
+          {hasNode(description) ? (
             <PageDescription className="text-center">
               {description}
             </PageDescription>
           ) : null}
         </AuthHeader>
         {children}
-        {footer ? (
+        {hasNode(footer) ? (
           <div className="mt-5 text-center text-xs text-muted-foreground">
             {footer}
           </div>
@@ -100,7 +101,7 @@ const AuthStatus = React.forwardRef<HTMLElement, AuthStatusProps>(
   ({ actions, children, ...props }, ref) => (
     <AuthScreen ref={ref} {...props}>
       {children}
-      {actions ? (
+      {hasNode(actions) ? (
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           {actions}
         </div>

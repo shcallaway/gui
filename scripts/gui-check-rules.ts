@@ -8,7 +8,7 @@ import {
   isGenerated,
   pkgRoot,
   targetDir,
-} from "./gui-check-core.mjs";
+} from "./gui-check-core";
 
 // ---------------------------------------------------------------- helpers
 const AGENT_FILES = new Set([
@@ -19,12 +19,15 @@ const AGENT_FILES = new Set([
   "copilot-instructions.md",
 ]);
 // A1: agent instruction files are banned (match for walk).
-export const isAgentFile = (
-  /** @type {string} */ name,
-  /** @type {string} */ rel,
-) => AGENT_FILES.has(name) || rel.startsWith(".cursor/rules/");
+export const isAgentFile = (name: string, rel: string): boolean =>
+  AGENT_FILES.has(name) || rel.startsWith(".cursor/rules/");
 
-export function walk(dir, ignore, out = [], match) {
+export function walk(
+  dir: string,
+  ignore: readonly string[],
+  out: string[] = [],
+  match?: (name: string, rel: string) => boolean,
+): string[] {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
     const rel = relative(targetDir, path).split(sep).join("/");
@@ -32,16 +35,16 @@ export function walk(dir, ignore, out = [], match) {
     if (entry.isDirectory()) {
       if (!SKIP_DIRS.has(entry.name)) walk(path, ignore, out, match);
     } else if (
-      match
-        ? match(entry.name, rel)
-        : SOURCE_EXT.has(extname(entry.name)) && !isGenerated(entry.name)
+      match === undefined
+        ? SOURCE_EXT.has(extname(entry.name)) && !isGenerated(entry.name)
+        : match(entry.name, rel)
     )
       out.push(path);
   }
   return out;
 }
 
-export function stripComments(text, ext) {
+export function stripComments(text: string, ext: string): string {
   let out = text.replace(/\/\*[\s\S]*?\*\//g, " ");
   if (ext === ".html" || ext === ".mdx")
     out = out.replace(/<!--[\s\S]*?-->/g, " ");
@@ -52,70 +55,93 @@ export function stripComments(text, ext) {
 // Exports of the gui build that is running this script (the installed package
 // in a consumer, dist/ in the gui repo), so no list of component names is kept
 // by hand. Deprecated names come from the JSDoc `@deprecated` tags in the d.ts.
-function exportNames(dts) {
-  const names = new Set();
+function exportNames(dts: string): Set<string> {
+  const names = new Set<string>();
   for (const m of dts.matchAll(/^export\s*\{([^}]*)\}/gm)) {
-    for (const raw of m[1].split(",")) {
+    for (const raw of (m[1] ?? "").split(",")) {
       const name = raw.trim();
-      if (!name || name.startsWith("type ")) continue;
-      names.add(
-        name
-          .split(/\s+as\s+/)
-          .pop()
-          .trim(),
-      );
+      if (name === "" || name.startsWith("type ")) continue;
+      names.add((name.split(/\s+as\s+/).pop() ?? name).trim());
     }
   }
   return names;
 }
 
-export function guiSurface() {
+export interface GuiSurface {
+  exported: Set<string>;
+  deprecated: Set<string>;
+  html: Set<string>;
+  tokens: Set<string>;
+}
+
+export function guiSurface(): GuiSurface | null {
   const file = join(pkgRoot, "dist/index.d.ts");
   if (!existsSync(file)) return null;
   const dts = readFileSync(file, "utf8");
   const exported = exportNames(dts);
-  const deprecated = new Set();
+  const deprecated = new Set<string>();
   for (const m of dts.matchAll(
     /\/\*\*((?:(?!\*\/)[\s\S])*?)@deprecated((?:(?!\*\/)[\s\S])*?)\*\/\s*(?:declare\s+)?(?:const|function|class)\s+([A-Za-z_$][\w$]*)/g,
   )) {
-    if (exported.has(m[3])) deprecated.add(m[3]);
+    const name = m[3];
+    if (name !== undefined && exported.has(name)) deprecated.add(name);
   }
   const htmlFile = join(pkgRoot, "dist/html.d.ts");
   const html = existsSync(htmlFile)
     ? exportNames(readFileSync(htmlFile, "utf8"))
-    : new Set();
+    : new Set<string>();
   const themeFile = join(pkgRoot, "dist/theme.css");
-  const tokens = new Set();
+  const tokens = new Set<string>();
   if (existsSync(themeFile)) {
     for (const m of readFileSync(themeFile, "utf8").matchAll(
       /^\s*(--[\w-]+)\s*:/gm,
     ))
-      tokens.add(m[1]);
+      if (m[1] !== undefined) tokens.add(m[1]);
   }
   return { exported, deprecated, html, tokens };
 }
 
 // ---------------------------------------------------------------- results
-export const results = new Map();
-export function rule(id, title) {
-  if (!results.has(id))
-    results.set(id, {
-      id,
-      title,
-      kinds: {},
-      files: {},
-      notes: [],
-      samples: {},
-    });
-  return results.get(id);
+export interface RuleResult {
+  id: string;
+  title: string;
+  kinds: Record<string, number>;
+  files: Record<string, number>;
+  notes: string[];
+  samples: Record<string, Set<string>>;
+  unknown?: boolean;
 }
-export function hit(id, kind, file, sample) {
+export const results = new Map<string, RuleResult>();
+export function rule(id: string, title: string): RuleResult {
+  const existing = results.get(id);
+  if (existing !== undefined) return existing;
+  const created: RuleResult = {
+    id,
+    title,
+    kinds: {},
+    files: {},
+    notes: [],
+    samples: {},
+  };
+  results.set(id, created);
+  return created;
+}
+export function hit(
+  id: string,
+  kind: string,
+  file: string,
+  sample?: string,
+): void {
   const r = results.get(id);
+  if (r === undefined)
+    throw new Error(`gui-check: rule ${id} was never registered`);
   r.kinds[kind] = (r.kinds[kind] ?? 0) + 1;
   r.files[file] = (r.files[file] ?? 0) + 1;
-  if (sample) (r.samples[kind] ??= new Set()).add(sample);
+  if (sample !== undefined && sample !== "")
+    (r.samples[kind] ??= new Set()).add(sample);
 }
-export const total = (r) => Object.values(r.kinds).reduce((a, b) => a + b, 0);
+export const total = (r: RuleResult): number =>
+  Object.values(r.kinds).reduce((a, b) => a + b, 0);
 
 // ---------------------------------------------------------------- rules
 const PALETTE =
@@ -123,7 +149,7 @@ const PALETTE =
 const UTIL =
   "bg|text|border|ring|fill|stroke|from|to|via|divide|outline|shadow|accent|caret|decoration";
 
-const LITERALS = [
+const LITERALS: readonly (readonly [string, RegExp, string[]?])[] = [
   [
     "hex colour",
     /(?<![\w&(])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g,
@@ -151,36 +177,53 @@ const LITERALS = [
   ["duration-<n>", /\bduration-\d+\b/g],
 ];
 
-export function ruleLiterals(file, text, ext) {
+export function ruleLiterals(file: string, text: string, ext: string): void {
   for (const [kind, re, only] of LITERALS) {
-    if (only && !only.includes(ext)) continue;
+    if (only !== undefined && !only.includes(ext)) continue;
     for (const m of text.matchAll(re)) hit("E1", kind, file, m[0]);
   }
 }
 
-export function ruleTheme({ file, text, ext, surface, selfMode }) {
+export function ruleTheme({
+  file,
+  text,
+  ext,
+  surface,
+  selfMode,
+}: {
+  file: string;
+  text: string;
+  ext: string;
+  surface: GuiSurface | null;
+  selfMode: boolean;
+}): void {
   if (ext !== ".css") {
     for (const _match of text.matchAll(/(?<![\w-])dark:[\w[(!-]/g))
       hit("E3", "dark: utility", file, "dark:");
   }
   if (ext === ".css" && !selfMode) {
     for (const m of text.matchAll(/^\s*(--[\w-]+)\s*:/gm)) {
-      if (surface?.tokens.has(m[1]))
-        hit("E3", "gui token redeclared", file, m[1]);
+      const token = m[1];
+      if (token !== undefined && surface?.tokens.has(token) === true)
+        hit("E3", "gui token redeclared", file, token);
     }
     for (const _match of text.matchAll(/(?<![\w-])color-scheme\s*:/g))
       hit("E3", "color-scheme set", file, "color-scheme");
   }
 }
 
-export function ruleLegibility(file, text, ext) {
+function pxOf(amount: string | undefined, unit: string | undefined): number {
+  return unit === "px" ? Number(amount) : Number(amount) * 16;
+}
+
+export function ruleLegibility(file: string, text: string, ext: string): void {
   for (const m of text.matchAll(/\btext-\[(\d*\.?\d+)(px|rem)\]/g)) {
-    const px = m[2] === "px" ? Number(m[1]) : Number(m[1]) * 16;
+    const px = pxOf(m[1], m[2]);
     if (px < 11) hit("E5", "text below 11px", file, m[0]);
   }
   if (ext === ".css") {
     for (const m of text.matchAll(/font-size\s*:\s*(\d*\.?\d+)(px|rem)/g)) {
-      const px = m[2] === "px" ? Number(m[1]) : Number(m[1]) * 16;
+      const px = pxOf(m[1], m[2]);
       if (px < 11) hit("E5", "text below 11px", file, m[0]);
     }
   }
@@ -189,21 +232,35 @@ export function ruleLegibility(file, text, ext) {
 const IMPORT_RE =
   /import\s+(?:type\s+)?(?:[\w$]+\s*,\s*)?(?:\{([^}]*)\})?\s*(?:[\w$*\s]*)from\s*["'](@shcallaway\/gui[^"']*)["']/g;
 const ROLE_EXEMPT = new Set(["Page", "Provider", "Context", "Props"]);
-const lastWord = (name) => name.match(/[A-Z][a-z0-9]*$/)?.[0] ?? name;
+const lastWord = (name: string): string =>
+  /[A-Z][a-z0-9]*$/.exec(name)?.[0] ?? name;
 
-// oxlint-disable-next-line eslint/complexity -- one flat list of independent duplicate checks; splitting it would scatter one rule across helpers
-export function ruleDuplicates({ file, raw, text, ext, surface }) {
+export function ruleDuplicates({
+  file,
+  raw,
+  text,
+  ext,
+  surface,
+}: {
+  file: string;
+  raw: string;
+  text: string;
+  ext: string;
+  surface: GuiSurface;
+}): void {
   for (const m of text.matchAll(IMPORT_RE)) {
-    const from = m[2];
+    const from = m[2] ?? "";
     if (/^@shcallaway\/gui\/(?:dist|src)\b/.test(from))
       hit("E2", "deep import into the package", file, from);
-    if (from === "@shcallaway/gui" && m[1]) {
-      for (const part of m[1].split(",")) {
-        const name = part
-          .trim()
-          .replace(/^type\s+/, "")
-          .split(/\s+as\s+/)[0]
-          .trim();
+    const named = m[1];
+    if (from === "@shcallaway/gui" && named !== undefined && named !== "") {
+      for (const part of named.split(",")) {
+        const name = (
+          part
+            .trim()
+            .replace(/^type\s+/, "")
+            .split(/\s+as\s+/)[0] ?? ""
+        ).trim();
         if (surface.deprecated.has(name))
           hit("E2", "deprecated gui import", file, name);
       }
@@ -213,22 +270,23 @@ export function ruleDuplicates({ file, raw, text, ext, surface }) {
   const head = raw.split("\n").slice(0, 12).join("\n");
   if (/(?:copied|vendored|synced|ported)\s+from[^\n]*\bgui\b/i.test(head))
     hit("E2", "copied from gui header", file, "header");
-  const imported = new Set();
+  const imported = new Set<string>();
   for (const m of text.matchAll(IMPORT_RE)) {
     for (const part of (m[1] ?? "").split(","))
       imported.add(
-        part
-          .trim()
-          .split(/\s+as\s+/)
-          .pop()
-          .trim(),
+        (
+          part
+            .trim()
+            .split(/\s+as\s+/)
+            .pop() ?? ""
+        ).trim(),
       );
   }
   const defRe =
     /(?:^|[\s;])(?:function|class)\s+([A-Za-z_$][\w$]*)|(?:^|[\s;])(?:const|let)\s+([A-Za-z_$][\w$]*)\s*(?::[^=\n]+)?=\s*(?:React\.)?(?:memo\(|forwardRef\(|function\b|\([^)]*\)\s*(?::[^=\n]+)?=>|[a-z_$][\w$]*\s*=>)/gm;
   for (const m of text.matchAll(defRe)) {
     const name = m[1] ?? m[2];
-    if (!name) continue;
+    if (name === undefined || name === "") continue;
     if (
       surface.html.has(name) &&
       /^(?:render|escape|html|statusPage)/.test(name)
@@ -256,13 +314,12 @@ const ARCHETYPES =
   /<(?:AppShell|DocsPage|ListPage|ReportPage|DetailPage|SettingsPage|FormPage|AuthScreen|AuthStatus|SitePage|Page)\b/;
 const ROUTE_DIRS = new Set(["routes", "pages", "screens", "views"]);
 
-/**
- * @param {string} file
- * @param {string} rel
- * @param {string} text
- * @param {string} ext
- */
-export function ruleArchetype(file, rel, text, ext) {
+export function ruleArchetype(
+  file: string,
+  rel: string,
+  text: string,
+  ext: string,
+): void {
   if (ext !== ".tsx" && ext !== ".jsx") return;
   const parts = rel.split("/");
   const inRoutes =
@@ -284,12 +341,11 @@ export function ruleArchetype(file, rel, text, ext) {
 
 // Match literal class strings on page landmarks/templates and raw route roots.
 // Do not scan arbitrary descendants: centered dialogs, cards and illustrations are valid.
-/**
- * @param {string} file
- * @param {string} text
- * @param {string} ext
- */
-export function rulePageAlignment(file, text, ext) {
+export function rulePageAlignment(
+  file: string,
+  text: string,
+  ext: string,
+): void {
   const js = ext === ".tsx" || ext === ".jsx";
   if (!js && ext !== ".html") return;
   const route =
@@ -300,7 +356,9 @@ export function rulePageAlignment(file, text, ext) {
     /(?:^|\/)app\/(?:.*\/)?page\.[jt]sx$/.test(file);
   const tags =
     /<(main|Page|DocsPage|ListPage|ReportPage|DetailPage|SettingsPage|FormPage|div|section)\b([^<>]*)/g;
-  for (const { 0: opening, 1: tag, 2: attrs, index } of text.matchAll(tags)) {
+  for (const match of text.matchAll(tags)) {
+    const [opening = "", tag, attrs = ""] = match;
+    const index = match.index;
     if (
       (tag === "div" || tag === "section") &&
       (!js || !route || !/(?:\breturn|=>)\s*\(?\s*$/.test(text.slice(0, index)))
@@ -310,10 +368,10 @@ export function rulePageAlignment(file, text, ext) {
       /\sclass(?:Name)?\s*=\s*(?:\{\s*(?:cn|clsx|twMerge)\(\s*|\{\s*)?(["'`])([\s\S]*?)\1/.exec(
         attrs,
       )?.[2];
-    if (!classes) continue;
+    if (classes === undefined || classes === "") continue;
     const utilities = classes
       .split(/\s+/)
-      .map((part) => part.split(/:(?![^[]*\])/).at(-1));
+      .map((part) => part.split(/:(?![^[]*\])/).at(-1) ?? "");
     if (
       utilities.some((part) => /^!?mx-auto!?$/.test(part)) &&
       utilities.some((part) => /^!?max-w-(?!none!?$)/.test(part))
@@ -322,7 +380,7 @@ export function rulePageAlignment(file, text, ext) {
         "E11",
         "page root sets a centered width; use a GUI page layout",
         file,
-        opening.trim().split("\n")[0],
+        opening.trim().split("\n")[0] ?? "",
       );
     }
   }

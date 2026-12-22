@@ -22,7 +22,9 @@ function SegmentedDemo() {
         type="single"
         aria-label="View"
         value={view}
-        onValueChange={(v) => v && setView(v)}
+        onValueChange={(v) => {
+          if (v !== "") setView(v);
+        }}
       >
         <ToggleGroupItem value="list">
           <List aria-hidden="true" />
@@ -41,7 +43,9 @@ function SegmentedDemo() {
         type="single"
         aria-label="Alignment"
         value={value}
-        onValueChange={(v) => v && setValue(v)}
+        onValueChange={(v) => {
+          if (v !== "") setValue(v);
+        }}
         className="w-48"
       >
         <ToggleGroupItem value="left">L</ToggleGroupItem>

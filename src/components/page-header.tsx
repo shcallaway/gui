@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { isPresent } from "../lib/present";
+import { hasNode, isPresent } from "../lib/present";
 import { cn } from "../lib/utils";
 import { PageDescription, PageTitle } from "../primitives/typography";
 
@@ -26,7 +26,7 @@ type PageHeaderFrameProps = React.ComponentProps<"div"> & {
  */
 const PageHeaderFrame = React.forwardRef<HTMLDivElement, PageHeaderFrameProps>(
   ({ className, actions, children, ...props }, ref) =>
-    actions ? (
+    hasNode(actions) ? (
       <div
         ref={ref}
         data-slot="page-header"
@@ -39,7 +39,7 @@ const PageHeaderFrame = React.forwardRef<HTMLDivElement, PageHeaderFrameProps>(
         <div data-slot="page-header-text" className="min-w-0 space-y-1">
           {children}
         </div>
-        {actions ? (
+        {hasNode(actions) ? (
           <div
             data-slot="page-header-actions"
             className="flex shrink-0 flex-wrap items-center gap-2"

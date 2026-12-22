@@ -2,6 +2,7 @@ import * as React from "react";
 
 import { Facts, type FactItem } from "../components/facts";
 import { SectionHeader } from "../compositions/section-header";
+import { hasNode } from "../lib/present";
 import { Page, type PageProps } from "./page";
 
 interface DetailPageProps extends PageProps {
@@ -24,7 +25,7 @@ const DetailPage = React.forwardRef<HTMLDivElement, DetailPageProps>(
       <div
         data-slot="detail-body"
         className={
-          facts?.length
+          facts !== undefined && facts.length > 0
             ? "grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-12"
             : "min-w-0"
         }
@@ -32,7 +33,7 @@ const DetailPage = React.forwardRef<HTMLDivElement, DetailPageProps>(
         <div data-slot="detail-main" className="min-w-0 space-y-8">
           {children}
         </div>
-        {facts?.length ? (
+        {facts !== undefined && facts.length > 0 ? (
           <aside
             data-slot="detail-facts"
             aria-label="Properties"
@@ -42,7 +43,7 @@ const DetailPage = React.forwardRef<HTMLDivElement, DetailPageProps>(
           </aside>
         ) : null}
       </div>
-      {related ? (
+      {hasNode(related) ? (
         <section data-slot="detail-related" className="min-w-0 space-y-3">
           <SectionHeader title={relatedTitle} />
           {related}
