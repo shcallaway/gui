@@ -50,9 +50,7 @@ export const isGenerated = (/** @type {string} */ name) =>
 
 // ---------------------------------------------------------------- args
 const argv = process.argv.slice(2);
-export const command = argv[0] === "fleet"
-  ? argv.shift()
-  : "report";
+export const command = argv[0] === "fleet" ? argv.shift() : "report";
 export const flag = (name) => argv.includes(`--${name}`);
 export const option = (name, fallback) => {
   const i = argv.indexOf(`--${name}`);

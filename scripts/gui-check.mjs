@@ -44,7 +44,6 @@ import {
   flag,
   kitVersion,
   option,
-  pkgRoot,
   readJson,
   targetDir,
 } from "./gui-check-core.mjs";
