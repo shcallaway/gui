@@ -92,8 +92,6 @@ bunx gui-codemod [dir] [--write]     # 1.x -> 2.0 renames (dry run unless --writ
 bunx gui-check --write-baseline      # record the counts in .gui-check-baseline.json; commit it
 bunx gui-check --ratchet             # exit 1 only if a count is above the baseline
 bunx gui-check --rules E1,E3 --top 10 --json
-bunx gui-check agents                # is the AGENTS.md block current?
-bunx gui-check agents --install      # write or update it (only between the gui:agents markers)
 bunx gui-check fleet --owner example-org  # E6 across one GitHub user or organization
 bunx gui-check fleet --config ./fleet.json # E6 across configured repositories
 ```
@@ -116,11 +114,9 @@ account, or add a repository list to `.gui-check.json` (or a file passed to
 | E5 legibility | text below 11px | everywhere |
 | E6 pin | `@shcallaway/gui` pins that are a major, or on 0.x more than one minor, behind the latest published version (never gates `--ratchet`; it moves when gui publishes) | consumers |
 | E7 archetype | route files (`routes/`, `pages/`, `screens/`, `views/`, `app/**/page.tsx`) that render no page template;  | consumers |
-| A1 agents | `AGENTS.md` without the current gui block | consumers |
+| A1 agents | agent instruction files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.cursorrules`, `.cursor/rules`, `copilot-instructions.md`); banned | consumers |
 
 `.gui-check.json` can list `{ "ignore": ["path/prefix"] }` for a documented exception (for example, generated code); say why in the PR. A consumer starts with `bunx gui-check --write-baseline`, commits the file and runs `bunx gui-check --ratchet` in CI: counts may only fall. After removing violations run `--write-baseline` again and commit it so the gain is locked in.
-
-**Agent instructions.** `AGENTS.md` (with `CLAUDE.md` importing it) tells coding agents how to work in this repo. `docs/consumer-agents.md` is the same for every app: canonical imports, nearest-template rule, forbidden raw literals, where tokens live, screenshots at 390 and 1440 in both themes for UI changes, no unit tests, how to bump gui. It ships as `@shcallaway/gui/consumer-agents.md`; `gui-check agents --install` copies it into a consumer's `AGENTS.md` between markers so a bump refreshes it.
 
 ## Where a new thing goes
 

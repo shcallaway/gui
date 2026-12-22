@@ -1,5 +1,9 @@
 # @shcallaway/gui
 
+## 4.0.0-next.8
+
+- Agent instruction files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.cursorrules`, `.cursor/rules`, `copilot-instructions.md`) are banned. `gui-check` rule A1 now fails when one exists in the target repo. Removed `gui-check agents` (`--install`) and the `consumer-agents.md` template and package export.
+
 ## 4.0.0-next.7
 
 - One release method: a `v<version>` tag runs the shared `package-release.yml` from

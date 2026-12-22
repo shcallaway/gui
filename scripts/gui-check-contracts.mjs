@@ -5,7 +5,7 @@ import { targetDir } from "./gui-check-core.mjs";
 import { hit } from "./gui-check-rules.mjs";
 
 // ---------------------------------------------------------------- structural contracts (E12-E17)
-// Each rule matches one documented contract in consumer-agents.md. They read
+// Each rule matches one documented contract in guidelines.md. They read
 // JSX as text (no parser), so each is written to miss rather than over-match.
 
 const PAGE_TEMPLATES =
