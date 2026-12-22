@@ -45,7 +45,7 @@ The theme follows the OS by default. Add `dark` or `light` to the document root 
 ```tsx
 import { Button } from "@shcallaway/gui";
 
-<Button variant="outline" size="sm">Click me</Button>
+<Button variant="outline">Click me</Button>
 ```
 
 ### Server-rendered pages

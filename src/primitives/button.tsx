@@ -2,15 +2,8 @@ import { Slot, Slottable } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
-import { warnDeprecated } from "../lib/deprecated";
 import { cn } from "../lib/utils";
 import { Spinner } from "./spinner";
-
-/** Variants kept until the next major; declared apart so the deprecation tag sits on the declaration. */
-const deprecatedVariants = {
-  /** @deprecated Use `ghost` with a `text-destructive` class. Removed in 5.0. */
-  "ghost-destructive": "text-destructive hover:bg-destructive/10",
-};
 
 const buttonVariants = cva(
   "relative inline-flex max-w-full items-center justify-center gap-2 rounded-md text-center text-sm font-medium transition-all outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
@@ -24,7 +17,6 @@ const buttonVariants = cva(
         outline:
           "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground",
         ghost: "hover:bg-accent hover:text-accent-foreground",
-        ...deprecatedVariants,
         destructive:
           "bg-destructive-solid text-destructive-foreground shadow-xs hover:bg-destructive-solid-hover",
         link: "text-primary underline-offset-4 hover:underline",
@@ -48,7 +40,7 @@ const buttonVariants = cva(
   },
 );
 
-export interface ButtonProps
+interface BaseButtonProps
   extends
     React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
@@ -56,16 +48,7 @@ export interface ButtonProps
   loading?: boolean;
 }
 
-function warnIfDeprecatedVariant(variant: string | null | undefined) {
-  if (variant !== "ghost-destructive") return;
-  warnDeprecated(
-    'Button variant="ghost-destructive"',
-    'variant="ghost" with a text-destructive class',
-    "5.0.0",
-  );
-}
-
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+const BaseButton = React.forwardRef<HTMLButtonElement, BaseButtonProps>(
   (
     {
       className,
@@ -84,7 +67,6 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref,
   ) => {
-    warnIfDeprecatedVariant(variant);
     const Comp = asChild ? Slot : "button";
     const spinnerSize = size === "sm" ? "sm" : "default";
     const isDisabled = disabled === true || loading === true;
@@ -127,6 +109,27 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     );
   },
 );
+BaseButton.displayName = "BaseButton";
+
+/**
+ * The page-level Button: two styles and nothing else (Primer's primary and
+ * secondary, shadcn's `default` and `outline`). There is no size, no
+ * className and no other variant; the one primary action of a page goes in the
+ * page template's `action` slot, row actions go in a ResourceList. The
+ * destructive style exists only inside ConfirmDialog.
+ */
+export interface ButtonProps extends Omit<
+  BaseButtonProps,
+  "variant" | "size" | "wrap" | "className"
+> {
+  variant?: "default" | "outline";
+}
+
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ variant = "default", ...props }, ref) => (
+    <BaseButton ref={ref} variant={variant} {...props} />
+  ),
+);
 Button.displayName = "Button";
 
-export { Button, buttonVariants };
+export { BaseButton, Button };

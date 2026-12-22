@@ -70,7 +70,7 @@ export const Pending: Story = {
       <p className="mt-2 text-sm text-muted-foreground">
         Escape and backdrop dismissal are disabled until the request finishes.
       </p>
-      <Button loading disabled className="mt-4">
+      <Button loading disabled>
         Saving
       </Button>
     </Sheet>

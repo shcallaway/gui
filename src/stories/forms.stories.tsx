@@ -100,7 +100,7 @@ export const Settings: Story = {
         </div>
       </div>
       <div className="mt-5 flex justify-end gap-2">
-        <Button variant="ghost">Cancel</Button>
+        <Button variant="outline">Cancel</Button>
         <Button>Save changes</Button>
       </div>
     </Card>

@@ -4,7 +4,6 @@ import type * as React from "react";
 import { hasText } from "../lib/has-text";
 import { positional } from "../lib/positional";
 import { hasNode, isPresent } from "../lib/present";
-import { cn } from "../lib/utils";
 import { Avatar } from "../primitives/avatar";
 import {
   BreadcrumbCurrent,
@@ -74,9 +73,12 @@ interface AppShellBrand {
   href?: string;
 }
 
+/** The signed-in account. Name and email are required, so the avatar is never blank (initials of the name when there is no photo). */
 interface AppShellUser {
-  name?: string;
-  email?: string;
+  name: string;
+  email: string;
+  /** Photo; the avatar falls back to the initials of `name`. */
+  avatarUrl?: string;
   /** Adds a "Sign out" item to the account menu. */
   onSignOut?: () => void;
   /** Extra DropdownMenuItems above Sign out. */
@@ -93,13 +95,12 @@ interface AppShellCrumb {
 interface AppShellProps {
   brand: AppShellBrand;
   nav: AppNavGroup[];
-  user?: AppShellUser;
+  user: AppShellUser;
   /** The trail in the header, ending at the current page. */
   breadcrumb?: AppShellCrumb[];
   /** Component that renders every link, e.g. React Router's `Link`. Defaults to `<a>`. */
   linkAs?: React.ElementType;
   defaultOpen?: boolean;
-  className?: string;
   children?: React.ReactNode;
 }
 
@@ -166,7 +167,7 @@ function ShellSidebar({
 }: {
   brand: AppShellBrand;
   nav: AppNavGroup[];
-  user: AppShellUser | undefined;
+  user: AppShellUser;
   linkAs: React.ElementType | undefined;
 }) {
   const { isMobile, setOpenMobile } = useSidebar();
@@ -212,62 +213,55 @@ function ShellSidebar({
           </SidebarGroup>
         ))}
       </SidebarContent>
-      {user ? (
-        <SidebarFooter>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <SidebarMenuButton
-                    size="lg"
-                    className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
-                  >
-                    <Avatar
-                      name={user.name ?? user.email ?? "Account"}
-                      size={32}
-                    />
-                    <div className="grid flex-1 text-left text-sm leading-tight">
-                      <span className="truncate font-medium">
-                        {user.name ?? user.email}
-                      </span>
-                      {hasText(user.name) && hasText(user.email) ? (
-                        <span className="truncate text-xs text-muted-foreground">
-                          {user.email}
-                        </span>
-                      ) : null}
-                    </div>
-                    <ChevronsUpDown className="ml-auto size-4" />
-                  </SidebarMenuButton>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  className="min-w-56 max-w-72"
-                  side={isMobile ? "bottom" : "right"}
-                  align="end"
-                  sideOffset={4}
+      <SidebarFooter>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <SidebarMenuButton
+                  size="lg"
+                  className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
                 >
-                  {hasText(user.email) ? (
-                    <DropdownMenuLabel className="truncate font-normal text-muted-foreground">
+                  <Avatar
+                    name={user.name}
+                    {...(hasText(user.avatarUrl)
+                      ? { src: user.avatarUrl, alt: "" }
+                      : {})}
+                    size={32}
+                  />
+                  <div className="grid flex-1 text-left text-sm leading-tight">
+                    <span className="truncate font-medium">{user.name}</span>
+                    <span className="truncate text-xs text-muted-foreground">
                       {user.email}
-                    </DropdownMenuLabel>
-                  ) : null}
-                  {user.menu}
-                  {user.onSignOut ? (
-                    <>
-                      {hasText(user.email) || hasNode(user.menu) ? (
-                        <DropdownMenuSeparator />
-                      ) : null}
-                      <DropdownMenuItem onSelect={() => user.onSignOut?.()}>
-                        <LogOut />
-                        Sign out
-                      </DropdownMenuItem>
-                    </>
-                  ) : null}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarFooter>
-      ) : null}
+                    </span>
+                  </div>
+                  <ChevronsUpDown className="ml-auto size-4" />
+                </SidebarMenuButton>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                className="min-w-56 max-w-72"
+                side={isMobile ? "bottom" : "right"}
+                align="end"
+                sideOffset={4}
+              >
+                <DropdownMenuLabel className="truncate font-normal text-muted-foreground">
+                  {user.email}
+                </DropdownMenuLabel>
+                {user.menu}
+                {user.onSignOut ? (
+                  <>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onSelect={() => user.onSignOut?.()}>
+                      <LogOut />
+                      Sign out
+                    </DropdownMenuItem>
+                  </>
+                ) : null}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
     </Sidebar>
   );
 }
@@ -339,13 +333,12 @@ function AppShell({
   breadcrumb,
   linkAs,
   defaultOpen,
-  className,
   children,
 }: AppShellProps) {
   return (
     <SidebarProvider defaultOpen={defaultOpen}>
       <ShellSidebar brand={brand} nav={nav} user={user} linkAs={linkAs} />
-      <SidebarInset className={cn("min-w-0", className)}>
+      <SidebarInset className="min-w-0">
         <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
           <SidebarTrigger className="-ml-1" />
           <Separator orientation="vertical" className="mr-2 h-4" />

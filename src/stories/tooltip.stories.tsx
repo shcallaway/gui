@@ -24,7 +24,7 @@ export const Default: Story = {
     <div className="p-10">
       <Tooltip defaultOpen>
         <TooltipTrigger asChild>
-          <Button variant="outline" size="sm">
+          <Button variant="outline">
             <Search aria-hidden="true" />
             Search
           </Button>
@@ -47,7 +47,7 @@ export const IconToolbar: Story = {
         ].map((b) => (
           <Tooltip key={b.label}>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" aria-label={b.label}>
+              <Button variant="outline" aria-label={b.label}>
                 {b.icon}
               </Button>
             </TooltipTrigger>

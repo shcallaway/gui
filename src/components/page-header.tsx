@@ -1,23 +1,25 @@
 import * as React from "react";
 
 import { hasNode, isPresent } from "../lib/present";
-import { cn } from "../lib/utils";
 import { PageDescription, PageTitle } from "../primitives/typography";
 
 /**
  * Title block with optional actions: the first thing on a page. Pass
  * `title` and `description` for the common case, or compose PageTitle and
- * PageDescription as children. `actions` sit to the right from `sm` up and
+ * PageDescription as children. `action` sits to the right from `sm` up and
  * wrap below the text on a phone.
  */
-interface PageHeaderProps extends Omit<React.ComponentProps<"div">, "title"> {
+interface PageHeaderProps extends Omit<
+  React.ComponentProps<"div">,
+  "title" | "className" | "style"
+> {
   title?: React.ReactNode;
   description?: React.ReactNode;
-  actions?: React.ReactNode;
+  action?: React.ReactNode;
 }
 
-type PageHeaderFrameProps = React.ComponentProps<"div"> & {
-  actions?: React.ReactNode;
+type PageHeaderFrameProps = Omit<React.ComponentProps<"div">, "className"> & {
+  action?: React.ReactNode;
 };
 
 /**
@@ -25,26 +27,23 @@ type PageHeaderFrameProps = React.ComponentProps<"div"> & {
  * `actions` is set. Not exported from the package; PageHeader renders it.
  */
 const PageHeaderFrame = React.forwardRef<HTMLDivElement, PageHeaderFrameProps>(
-  ({ className, actions, children, ...props }, ref) =>
-    hasNode(actions) ? (
+  ({ action, children, ...props }, ref) =>
+    hasNode(action) ? (
       <div
         ref={ref}
         data-slot="page-header"
-        className={cn(
-          "flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between",
-          className,
-        )}
+        className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between"
         {...props}
       >
         <div data-slot="page-header-text" className="min-w-0 space-y-1">
           {children}
         </div>
-        {hasNode(actions) ? (
+        {hasNode(action) ? (
           <div
             data-slot="page-header-actions"
             className="flex shrink-0 flex-wrap items-center gap-2"
           >
-            {actions}
+            {action}
           </div>
         ) : null}
       </div>
@@ -52,7 +51,7 @@ const PageHeaderFrame = React.forwardRef<HTMLDivElement, PageHeaderFrameProps>(
       <div
         ref={ref}
         data-slot="page-header"
-        className={cn("min-w-0 space-y-1", className)}
+        className="min-w-0 space-y-1"
         {...props}
       >
         {children}
@@ -75,4 +74,3 @@ const PageHeader = React.forwardRef<HTMLDivElement, PageHeaderProps>(
 PageHeader.displayName = "PageHeader";
 
 export { PageHeader };
-export type { PageHeaderProps };

@@ -5,7 +5,10 @@ import { hasNode } from "../lib/present";
 import { cn } from "../lib/utils";
 import { Input } from "../primitives/input";
 
-interface FilterBarProps extends React.ComponentProps<"div"> {
+interface FilterBarProps extends Omit<
+  React.ComponentProps<"div">,
+  "className" | "style"
+> {
   /**
    * The search field. Omit it for a bar of filters only. `aria-label` defaults
    * to "Search"; pass `value` and `onChange` to control it.
@@ -21,15 +24,12 @@ interface FilterBarProps extends React.ComponentProps<"div"> {
  * Search sits immediately above what it searches.
  */
 const FilterBar = React.forwardRef<HTMLDivElement, FilterBarProps>(
-  ({ className, search, trailing, children, ...props }, ref) => (
+  ({ search, trailing, children, ...props }, ref) => (
     <div
       ref={ref}
       role="search"
       data-slot="filter-bar"
-      className={cn(
-        "flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center",
-        className,
-      )}
+      className="flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center"
       {...props}
     >
       {search ? (
@@ -75,4 +75,3 @@ const FilterBar = React.forwardRef<HTMLDivElement, FilterBarProps>(
 FilterBar.displayName = "FilterBar";
 
 export { FilterBar };
-export type { FilterBarProps };

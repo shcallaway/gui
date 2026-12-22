@@ -1,46 +1,56 @@
 import * as React from "react";
 
-import { hasNode } from "../lib/present";
-import type { Tone } from "../lib/tone";
-import { cn } from "../lib/utils";
+import { hasText } from "../lib/has-text";
+import type { Status } from "../lib/status";
 import { StatusDot } from "../primitives/status-dot";
 
-interface StatusLineProps extends React.ComponentProps<"div"> {
-  /** `neutral` for the normal state; `info` for a deliberate temporary mode; `warning`/`danger` only when it needs attention. */
-  tone?: Tone;
+interface StatusLineProps {
+  /** The shared status set; the same keys as StatusBadge. */
+  status: Status;
+  /** The sentence about the state ("Approvals are on until 5 PM"). */
+  children: React.ReactNode;
   /**
-   * The one action that changes this state ("Turn off", "Change"), as a
-   * `Button variant="link" size="sm"` or a TextLink. It sits on the line it
-   * acts on, never in the page's action slot.
+   * The one action that changes this state ("Turn off", "Change"), shown as a
+   * link on the line it acts on. Give `onClick`, or `href` for navigation.
    */
-  action?: React.ReactNode;
+  action?: { label: string; onClick?: () => void; href?: string };
 }
 
 /**
  * One line that says what state something is in: a mode, a connection, a
  * running window. Persistent states are a StatusLine, not an Alert: an Alert
- * is for something that needs attention now. Use it in a page's `meta` slot
- * for the page's own state, or a DecisionQueue's `status` for the queue's.
+ * is for something that needs attention now. Use it in a page's `meta` slot.
  */
 const StatusLine = React.forwardRef<HTMLDivElement, StatusLineProps>(
-  ({ tone = "neutral", action, className, children, ...props }, ref) => (
+  ({ status, action, children }, ref) => (
     <div
       ref={ref}
       data-slot="status-line"
-      data-tone={tone}
-      className={cn(
-        "flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-ui text-muted-foreground",
-        className,
-      )}
-      {...props}
+      data-status={status}
+      className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-ui text-muted-foreground"
     >
-      <StatusDot tone={tone} className="tabular-nums">
+      <StatusDot status={status}>
         <span className="text-foreground">{children}</span>
       </StatusDot>
-      {hasNode(action) ? (
+      {action ? (
         <>
           <span aria-hidden="true">·</span>
-          <span className="inline-flex items-center">{action}</span>
+          {hasText(action.href) ? (
+            <a
+              href={action.href}
+              className="text-primary underline-offset-4 hover:underline"
+            >
+              {action.label}
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={action.onClick}
+              className="text-primary underline-offset-4 hover:underline"
+            >
+              {action.label}
+            </button>
+          )}
         </>
       ) : null}
     </div>

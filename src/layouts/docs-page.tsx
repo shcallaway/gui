@@ -70,7 +70,7 @@ const DocsPage = React.forwardRef<HTMLDivElement, DocsPageProps>(
           <PageHeader
             title={title}
             description={description}
-            actions={actions}
+            action={actions}
           />
           {hasNode(meta) ? (
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-ui text-muted-foreground">

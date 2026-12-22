@@ -1,6 +1,6 @@
 import type * as React from "react";
 
-import { Button } from "../primitives/button";
+import { BaseButton } from "../primitives/button";
 import { Dialog } from "../primitives/dialog";
 
 export interface ConfirmDialogProps {
@@ -34,7 +34,7 @@ function ConfirmDialog({
       description={description}
       footer={
         <>
-          <Button
+          <BaseButton
             type="button"
             variant="ghost"
             onClick={() => {
@@ -42,15 +42,15 @@ function ConfirmDialog({
             }}
           >
             {cancelLabel}
-          </Button>
-          <Button
+          </BaseButton>
+          <BaseButton
             type="button"
             variant={destructive ? "destructive" : "default"}
             loading={loading}
             onClick={onConfirm}
           >
             {confirmLabel}
-          </Button>
+          </BaseButton>
         </>
       }
     />

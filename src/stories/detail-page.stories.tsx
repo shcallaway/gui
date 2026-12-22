@@ -7,8 +7,8 @@ import {
   ListRowContent,
   ListRowTitle,
 } from "../components/list-row";
+import { StatusBadge } from "../components/status-badge";
 import { DetailPage } from "../layouts/detail-page";
-import { Badge } from "../primitives/badge";
 import { Button } from "../primitives/button";
 import { Card, CardBody } from "../primitives/card";
 import { phone390, noop } from "./_helpers";
@@ -28,7 +28,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const facts = [
-  { label: "Status", value: <Badge tone="warning">Pending</Badge> },
+  { label: "Status", value: <StatusBadge status="attention" /> },
   { label: "Requested by", value: "Hermes" },
   { label: "Created", value: "Nov 22, 2026, 9:14 AM" },
   { label: "Expires", value: "In 3 hours" },

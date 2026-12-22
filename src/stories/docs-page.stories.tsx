@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { CodeBlock } from "../components/code-block";
+import { StatusBadge } from "../components/status-badge";
 import { ProseCallout } from "../compositions/prose";
 import { DocsPage } from "../layouts/docs-page";
 import { Alert, AlertDescription } from "../primitives/alert";
-import { Badge } from "../primitives/badge";
 import { Button } from "../primitives/button";
 import { phone390 } from "./_helpers";
 
@@ -136,7 +136,7 @@ export const Empty: Story = {
 export const ErrorState: Story = {
   args: {
     ...header,
-    meta: <Badge tone="danger">Unreachable</Badge>,
+    meta: <StatusBadge status="failing" />,
     prose: false,
     children: (
       <Alert tone="danger">

@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import {
-  Badge,
   Button,
   CodeBlock,
   CopyField,
@@ -9,6 +8,7 @@ import {
   ProseCallout,
   ProseStep,
   ProseSteps,
+  StatusBadge,
 } from "../index";
 import { phone390 } from "./_helpers";
 
@@ -53,13 +53,9 @@ function Setup({
       }
       meta={
         connection === "connected" ? (
-          <Badge tone="success" dot>
-            Server connected
-          </Badge>
+          <StatusBadge status="ok" />
         ) : (
-          <Badge tone="danger" dot>
-            Server unreachable
-          </Badge>
+          <StatusBadge status="failing" />
         )
       }
       toc={toc}

@@ -4,7 +4,7 @@ import * as React from "react";
 import { hasText } from "../lib/has-text";
 import { useCopy } from "../lib/use-copy";
 import { cn } from "../lib/utils";
-import { Button } from "../primitives/button";
+import { BaseButton } from "../primitives/button";
 import { Input } from "../primitives/input";
 
 interface CopyFieldProps extends Omit<
@@ -62,7 +62,7 @@ const CopyField = React.forwardRef<HTMLDivElement, CopyFieldProps>(
           }}
           className="flex-1 font-mono"
         />
-        <Button
+        <BaseButton
           type="button"
           variant="outline"
           aria-label={`${copyLabel} ${label ?? "value"}`}
@@ -76,7 +76,7 @@ const CopyField = React.forwardRef<HTMLDivElement, CopyFieldProps>(
             <Copy aria-hidden="true" className="size-3.5" />
           )}
           {copied ? "Copied" : copyLabel}
-        </Button>
+        </BaseButton>
       </div>
     );
   },

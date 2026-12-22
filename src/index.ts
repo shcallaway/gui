@@ -30,7 +30,12 @@ export { Skeleton } from "./primitives/skeleton";
 export { Page } from "./layouts/page";
 export type { PageProps, PageStatus } from "./layouts/page";
 export { ListPage } from "./layouts/list-page";
-export type { ListPageProps, ListStatus } from "./layouts/list-page";
+export type {
+  ListFilter,
+  ListPageProps,
+  ListStatus,
+  ListTabs,
+} from "./layouts/list-page";
 export { DetailPage } from "./layouts/detail-page";
 export type { DetailPageProps } from "./layouts/detail-page";
 export { SettingsPage } from "./layouts/settings-page";
@@ -60,7 +65,6 @@ export {
   ConfirmDialog,
   type ConfirmDialogProps,
 } from "./components/confirm-dialog";
-export { PageHeader, type PageHeaderProps } from "./components/page-header";
 export { Stat, StatGrid, StatLabel, StatValue } from "./components/stat";
 export {
   StatStrip,
@@ -68,14 +72,9 @@ export {
   type StatStripProps,
 } from "./components/stat-strip";
 export { Facts, type FactItem, type FactsProps } from "./components/facts";
-export { FilterBar, type FilterBarProps } from "./components/filter-bar";
 export { Pagination, type PaginationProps } from "./components/pagination";
 export { Tabs, TabsContent, TabsList, TabsTrigger } from "./primitives/tabs";
-export {
-  StatusDot,
-  statusDotVariants,
-  type StatusDotProps,
-} from "./primitives/status-dot";
+export { StatusDot, type StatusDotProps } from "./primitives/status-dot";
 export {
   SecretReveal,
   type SecretRevealProps,
@@ -97,7 +96,7 @@ export {
   TextLink,
   type TextLinkProps,
 } from "./primitives/typography";
-export { Button, buttonVariants, type ButtonProps } from "./primitives/button";
+export { Button, type ButtonProps } from "./primitives/button";
 export { Input } from "./primitives/input";
 export { Label } from "./primitives/label";
 export {
@@ -121,7 +120,7 @@ export {
   type AlertProps,
 } from "./primitives/alert";
 export { Select, selectVariants } from "./primitives/select";
-export { Badge, badgeVariants, type BadgeProps } from "./primitives/badge";
+export { Badge, type BadgeProps } from "./primitives/badge";
 export { Kbd, KbdGroup } from "./primitives/kbd";
 export { Avatar, type AvatarProps } from "./primitives/avatar";
 export {
@@ -141,17 +140,14 @@ export {
   type TableSortDirection,
 } from "./components/table";
 export {
-  DataList,
-  DataListItem,
-  ListRow,
-  ListRowActions,
-  ListRowContent,
-  ListRowDescription,
-  ListRowMeta,
-  ListRowTitle,
-  ListRowTrailing,
-  listRowVariants,
-} from "./components/list-row";
+  ResourceList,
+  type ResourceAction,
+  type ResourceListItem,
+  type ResourceListProps,
+  type ResourceMenuItem,
+} from "./components/resource-list";
+export { StatusBadge, type StatusBadgeProps } from "./components/status-badge";
+export type { Status } from "./lib/status";
 export { ActionBar, type ActionBarProps } from "./components/action-bar";
 export {
   ActionMessage,

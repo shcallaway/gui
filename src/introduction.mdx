@@ -33,13 +33,14 @@ Overlapping components were merged in 1.0 and the old names were removed in 2.0.
 
 | Use | Instead of (removed) | How |
 |---|---|---|
-| `PageHeader` (`title`, `description`, `actions`) | `PageHeading` | Children still compose a custom header; the two-level markup renders only with `actions`. |
+| Page templates (`title`, `description`, `action`) | `PageHeader`, `PageHeading` | The header is the template's; apps pass data. |
 | `SectionHeader` (`title`) | `SectionTitle` | One sans heading; there is no mono variant. |
 | `Dialog` with `title`, `description`, `footer` | `Modal` | Without `title`, `Dialog` is still the Radix root. `ConfirmDialog` is a recipe on it. |
 | `Toast` with `variant="pill"` | `StatusToast` | Same markup, live region included. |
 | `AppShell` with `brand`, `nav`, `user`, `breadcrumb` | `AppFrame`, `AppHeader`, a per-app Shell | One sidebar shell; no frame widths. |
 | `Page` and its templates | `AppPage`, `MarketingPage`, `Page archetype` | One fixed-width page. |
-| `tone` (`neutral`, `info`, `success`, `warning`, `danger`) | `muted` and `destructive` on StatusDot | One vocabulary on Badge, Alert, StatusDot and Toast; `variant` still works on Badge and Alert. |
+| `StatusBadge status` (`ok`, `attention`, `failing`, `off`, `pending`) | `Badge tone`, `StatusDot tone` | One fixed status set for resources; `tone` remains on Alert and Toast. |
+| `ResourceList` through `ListPage` | `DataList`, `ListRow*`, `FilterBar`, page-level `Table` | One list for every page of things. |
 
 Deleted in 2.0.0 because no app used them: `CommandPalette`, `CommandMenu`, `Popover`, `Switch`, `RadioGroup`. `Skeleton` returned in 4.0 as the stock shadcn one. Add one back only when an app needs it, with a story, in the layer that matches its job.
 
@@ -53,7 +54,7 @@ Pick the template by the page's job, then compose sections inside it; do not bui
 | a signed-in page, any kind | inside `AppShell` | sidebar, breadcrumb, account menu |
 | settings | `SettingsPage` | stacked `SettingsSection`s |
 | a create or edit screen | `FormPage` | `Field`s, one primary action |
-| a list of entities (files, links, releases) | `ListPage` | `FilterBar`, `Table` or `DataList`, `Pagination`, empty / no-results / loading / error states |
+| a list of entities (files, links, releases) | `ListPage` | `ResourceList`, tabs, search and filters, `Pagination`, empty / no-results / loading / error states |
 | a dashboard or report | `ReportPage` | window line, `StatStrip`, ranked tables and paged lists |
 | one entity | `DetailPage` | header, body, `Facts` column, related section |
 | prose (docs, setup) | `DocsPage` | `Prose`, `ProseSteps`, `CopyField` |
@@ -148,13 +149,13 @@ Each slot and tone has one meaning, and gui-check enforces the mechanical part:
 
 | Contract | Component | Check |
 |---|---|---|
-| A page's `actions` hold only things you press; its state goes in `meta` | `Page` via the templates, `SectionHeader` | E13 |
+| A page's `action` is its one primary button; its state goes in `meta` | `Page` via the templates, `SectionHeader` | E13 |
 | A persistent state (a mode, a connection) is one line with its own action, not an alert | `StatusLine` | E16 (advisory) |
 | An `Alert` warning names the fix | `Alert` + `AlertActions` | E16 (advisory) |
 | Validation belongs to its field; action results sit under the control; a cancelled prompt shows nothing | `Field error`, `ActionMessage`, `useAction`, `isUserCancel` | E14 |
-| A list row has two lines at most; status/time trail; no raw ids | `ListRow*`, `ListRowTrailing` | E15 |
+| Apps do not style gui: no `className` or `style` on a gui component | every gui part | E18 |
 | A yes/no queue has per-item decisions, bulk only from two items, a thumb-zone bar on phones | `DecisionQueue`, `ActionBar` | E17 |
 | Settings are stacked sections, one anatomy | `SettingsSection` | none |
 | Code shows in full; only logs scroll | `CodeBlock scroll` | none |
 
-E16 is advisory (reported, never failing `--ratchet`): its fleet measurement found warnings whose fix lives outside the app (reply START by SMS, browser settings), which the text names correctly. When the rules were added, E12-E14 matched only real violations across the 30 consumers, E15 matched one debatable case (portfolio project rows with a description and a year), and E17 was narrowed to files that decide (Approve, Deny, Accept, Reject) after it matched a multi-select picker.
+E16 is advisory (reported, never failing `--ratchet`): its fleet measurement found warnings whose fix lives outside the app (reply START by SMS, browser settings), which the text names correctly. When the rules were added, E12-E14 matched only real violations across the 30 consumers, and E17 was narrowed to files that decide (Approve, Deny, Accept, Reject) after it matched a multi-select picker.

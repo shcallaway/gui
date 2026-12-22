@@ -79,7 +79,7 @@ export function ruleWidthProps(file: string, text: string, ext: string): void {
   }
 }
 
-// E13: a status is not an action. `actions` holds things you press.
+// E13: a status is not an action. `action` holds the page's one thing you press.
 const STATUS_TAG =
   /<(Badge|StatusDot|StatusLine|[A-Z]\w*(?:Indicator|Status|Badge))\b/;
 export function ruleStatusInActions(
@@ -89,16 +89,16 @@ export function ruleStatusInActions(
 ): void {
   if (ext !== ".tsx" && ext !== ".jsx") return;
   if (!text.includes("@shcallaway/gui")) return;
-  for (const m of text.matchAll(/\bactions\s*=\s*\{/g)) {
+  for (const m of text.matchAll(/\bactions?\s*=\s*\{/g)) {
     const expr = attrExpression(text, at(m));
     if (expr === null || expr === "") continue;
     const found = STATUS_TAG.exec(expr);
     if (found !== null)
       hit(
         "E13",
-        "status in an actions slot; put it in meta (or the queue's status)",
+        "status in the action slot; put it in meta (or the queue's status)",
         file,
-        `actions={<${found[1] ?? ""} ...`,
+        `action={<${found[1] ?? ""} ...`,
       );
   }
 }
@@ -120,20 +120,66 @@ export function ruleFieldError(file: string, text: string, ext: string): void {
   }
 }
 
-// E15: a list row has at most two lines: title, then description OR meta.
-export function ruleRowDensity(file: string, text: string, ext: string): void {
-  if (ext !== ".tsx" && ext !== ".jsx") return;
-  if (!text.includes("@shcallaway/gui")) return;
-  for (const m of text.matchAll(/<ListRowContent\b/g)) {
-    const body = elementBody(text, at(m), "ListRowContent");
-    if (/<ListRowDescription\b/.test(body) && /<ListRowMeta\b/.test(body)) {
-      hit(
-        "E15",
-        "list row with description and meta (3 lines); keep one, move status/time to ListRowTrailing",
-        file,
-        "ListRowContent",
-      );
+// E18: apps do not style gui. No `className` or `style` on a gui component:
+// Polaris and Base UI restrict styling on composed parts, and every override
+// is a place two apps can drift apart. Change the app's layout, not the part.
+function attributeNames(tag: string): string[] {
+  const names: string[] = [];
+  let depth = 0;
+  let quote = "";
+  for (let i = 1; i < tag.length; i += 1) {
+    const c = tag[i] ?? "";
+    if (quote !== "") {
+      if (c === quote) quote = "";
+    } else if (depth > 0) {
+      if (c === "{") depth += 1;
+      else if (c === "}") depth -= 1;
+      else if (c === '"' || c === "'" || c === "`") quote = c;
+    } else if (c === "{") depth += 1;
+    else if (c === '"' || c === "'") quote = c;
+    else if (/\s/.test(tag[i - 1] ?? "") && /[A-Za-z_]/.test(c)) {
+      const name = /^[\w:-]+/.exec(tag.slice(i))?.[0] ?? "";
+      names.push(name);
+      i += name.length - 1;
     }
+  }
+  return names;
+}
+
+export function ruleNoAppStyling(
+  file: string,
+  text: string,
+  ext: string,
+): void {
+  if (ext !== ".tsx" && ext !== ".jsx") return;
+  const imported = new Set<string>();
+  for (const m of text.matchAll(
+    /import\s+(?:type\s+)?\{([^}]*)\}\s+from\s*["']@shcallaway\/gui["']/g,
+  )) {
+    for (const raw of (m[1] ?? "").split(",")) {
+      const name = (
+        raw
+          .trim()
+          .split(/\s+as\s+/)
+          .pop() ?? ""
+      ).trim();
+      if (/^[A-Z]/.test(name)) imported.add(name);
+    }
+  }
+  if (imported.size === 0) return;
+  const tags = new RegExp(`<(${[...imported].join("|")})\\b`, "g");
+  for (const m of text.matchAll(tags)) {
+    const tag = openingTag(text, at(m));
+    const bad = attributeNames(tag).find(
+      (n) => n === "className" || n === "style",
+    );
+    if (bad !== undefined)
+      hit(
+        "E18",
+        `${bad} on a gui component; apps do not style gui, change the app's layout instead`,
+        file,
+        firstLine(tag),
+      );
   }
 }
 

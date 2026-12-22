@@ -32,7 +32,7 @@ Render an outline button. [See the outline variant in Storybook](https://gui.she
 ```tsx
 import { Button } from "@shcallaway/gui";
 
-<Button variant="outline" size="sm">Click me</Button>
+<Button variant="outline">Click me</Button>
 ```
 
 For a complete page, compare the [usage report story](https://gui.sherwoodcallaway.com/?path=/story/examples-usage-report--default) with its [source](src/stories/example-report.stories.tsx). For pages that do not use React, see the [HTML renderers](docs/usage.md#server-rendered-pages).

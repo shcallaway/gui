@@ -31,7 +31,7 @@ import {
   ruleFieldError,
   ruleHandBuiltQueue,
   ruleRootScroll,
-  ruleRowDensity,
+  ruleNoAppStyling,
   ruleStatusInActions,
   ruleSurface,
   ruleWarningWithoutFix,
@@ -206,7 +206,7 @@ const RULES: Record<string, string> = {
   E12: "page width props (pages have one fixed width)",
   E13: "status passed as an action",
   E14: "FieldError used outside Field",
-  E15: "list rows with more than two lines",
+  E18: "className or style on a gui component (apps do not style gui)",
   E16: "warning alerts that name no fix (advisory)",
   E17: "hand-built bulk selection instead of DecisionQueue",
   A1: "agent instruction files are banned; enforce the rule in lint/types/tests instead",
@@ -223,7 +223,7 @@ const CONSUMER_ONLY = new Set([
   "E12",
   "E13",
   "E14",
-  "E15",
+  "E18",
   "E16",
   "E17",
 ]);
@@ -308,7 +308,7 @@ function runRules(
     if (on("E12")) ruleWidthProps(rel, text, ext);
     if (on("E13")) ruleStatusInActions(rel, text, ext);
     if (on("E14")) ruleFieldError(rel, text, ext);
-    if (on("E15")) ruleRowDensity(rel, text, ext);
+    if (on("E18")) ruleNoAppStyling(rel, text, ext);
     if (on("E16")) ruleWarningWithoutFix(rel, text, ext);
     if (on("E17")) ruleHandBuiltQueue(rel, text, ext);
     if (on("E9")) ruleRootScroll(rel, text, ext);

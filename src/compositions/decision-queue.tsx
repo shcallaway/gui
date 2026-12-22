@@ -14,7 +14,7 @@ import { isUserCancel, messageOf } from "../lib/action";
 import { hasText } from "../lib/has-text";
 import { hasNode } from "../lib/present";
 import { cn } from "../lib/utils";
-import { Button } from "../primitives/button";
+import { BaseButton } from "../primitives/button";
 import { Checkbox } from "../primitives/checkbox";
 
 /** One decision a person can make on a queued item, e.g. Deny or Approve. */
@@ -174,7 +174,7 @@ function SelectionBar({
       {selected.length > 0 ? (
         <ActionBar pinned className="sm:justify-end">
           {ordered.map((decision) => (
-            <Button
+            <BaseButton
               key={decision.id}
               size="sm"
               variant={decision.primary === true ? "default" : "outline"}
@@ -191,7 +191,7 @@ function SelectionBar({
             >
               {decision.bulkLabel?.(selected.length) ??
                 `${decision.label} ${selected.length}`}
-            </Button>
+            </BaseButton>
           ))}
         </ActionBar>
       ) : null}
@@ -283,7 +283,7 @@ function QueueRow({
             </span>
           ) : null}
           {ordered.map((decision) => (
-            <Button
+            <BaseButton
               key={decision.id}
               id={`${titleId}-${decision.id}`}
               aria-labelledby={`${titleId}-${decision.id} ${titleId}`}
@@ -306,7 +306,7 @@ function QueueRow({
               onClick={() => void decide(decision.id, [item.id])}
             >
               {decision.label}
-            </Button>
+            </BaseButton>
           ))}
         </div>
       </ListRow>
