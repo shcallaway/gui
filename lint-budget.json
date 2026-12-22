@@ -14,10 +14,10 @@
   "typedTierC": {
     "no-confusing-void-expression": 32,
     "no-unsafe-argument": 94,
-    "no-unsafe-assignment": 221,
-    "no-unsafe-call": 349,
-    "no-unsafe-member-access": 407,
-    "no-unsafe-return": 50,
+    "no-unsafe-assignment": 220,
+    "no-unsafe-call": 347,
+    "no-unsafe-member-access": 406,
+    "no-unsafe-return": 49,
     "no-unsafe-type-assertion": 1,
     "strict-boolean-expressions": 222
   }
