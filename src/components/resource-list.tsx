@@ -130,7 +130,7 @@ function RowTitle({
       "outline-none after:absolute after:inset-0 focus-visible:underline",
       item.title,
     );
-  return <>{item.title}</>;
+  return item.title;
 }
 
 /**
