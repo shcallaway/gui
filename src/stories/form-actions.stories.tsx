@@ -3,6 +3,8 @@ import * as React from "react";
 
 import { ChoiceGroup } from "../components/choice-group";
 import { FormActions } from "../components/form-actions";
+import { OverflowMenu } from "../components/overflow-menu";
+import { Timestamp } from "../components/timestamp";
 import { noop } from "./_helpers";
 
 /**
@@ -69,4 +71,17 @@ export const ChoiceGroupExample: Story = {
       </div>
     );
   },
+};
+
+export const TimestampExample: Story = {
+  render: () => <Timestamp value="2026-12-22T16:28:00Z" />,
+};
+
+export const OverflowMenuExample: Story = {
+  render: () => (
+    <OverflowMenu
+      label="this item"
+      items={[{ label: "Archive", onSelect: noop }]}
+    />
+  ),
 };

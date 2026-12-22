@@ -9,8 +9,8 @@ const sheetVariants = cva(
   {
     variants: {
       side: {
-        right: "inset-y-0 right-0 w-full border-l sm:w-96 sm:max-w-[90vw]",
-        left: "inset-y-0 left-0 w-full border-r sm:w-96 sm:max-w-[90vw]",
+        right: "inset-y-0 right-0 w-full border-l sm:w-96",
+        left: "inset-y-0 left-0 w-full border-r sm:w-96",
         top: "inset-x-0 top-0 max-h-[80dvh] border-b",
         bottom:
           "inset-x-0 bottom-0 max-h-[80dvh] border-t pb-[env(safe-area-inset-bottom)]",
