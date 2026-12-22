@@ -1,5 +1,4 @@
 import type { PlainProps } from "../lib/utils";
-
 import { cn } from "../lib/utils";
 
 /** shadcn/ui skeleton: a pulsing placeholder block. */

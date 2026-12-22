@@ -1,7 +1,7 @@
-import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
 import { hasNode } from "../lib/present";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 const gutter = "mx-auto w-full max-w-5xl px-4 sm:px-6";
@@ -46,26 +46,25 @@ const SiteHeader = React.forwardRef<HTMLElement, SiteHeaderProps>(
 SiteHeader.displayName = "SiteHeader";
 
 /** The content-site footer: one muted line of copy and links. */
-const SiteFooter = React.forwardRef<
-  HTMLElement,
-  PlainProps<"footer">
->(({ children, ...props }, ref) => (
-  <footer
-    ref={ref}
-    data-slot="site-footer"
-    className={cn("mt-auto border-t")}
-    {...props}
-  >
-    <div
-      className={cn(
-        gutter,
-        "flex flex-wrap items-center justify-between gap-2 py-6 text-sm text-muted-foreground",
-      )}
+const SiteFooter = React.forwardRef<HTMLElement, PlainProps<"footer">>(
+  ({ children, ...props }, ref) => (
+    <footer
+      ref={ref}
+      data-slot="site-footer"
+      className={cn("mt-auto border-t")}
+      {...props}
     >
-      {children}
-    </div>
-  </footer>
-));
+      <div
+        className={cn(
+          gutter,
+          "flex flex-wrap items-center justify-between gap-2 py-6 text-sm text-muted-foreground",
+        )}
+      >
+        {children}
+      </div>
+    </footer>
+  ),
+);
 SiteFooter.displayName = "SiteFooter";
 
 /**

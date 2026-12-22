@@ -1,8 +1,8 @@
-import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
 import { hasNode } from "../lib/present";
 import type { Tone } from "../lib/tone";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 interface ProseProps extends PlainProps<"div"> {
@@ -64,17 +64,11 @@ const ProseCallout = React.forwardRef<HTMLDivElement, ProseCalloutProps>(
 ProseCallout.displayName = "ProseCallout";
 
 /** An ordered procedure with numbered markers. Children are `ProseStep`s. */
-const ProseSteps = React.forwardRef<
-  HTMLOListElement,
-  PlainProps<"ol">
->((props, ref) => (
-  <ol
-    ref={ref}
-    data-slot="steps"
-    className={cn("gui-steps")}
-    {...props}
-  />
-));
+const ProseSteps = React.forwardRef<HTMLOListElement, PlainProps<"ol">>(
+  (props, ref) => (
+    <ol ref={ref} data-slot="steps" className={cn("gui-steps")} {...props} />
+  ),
+);
 ProseSteps.displayName = "ProseSteps";
 
 interface ProseStepProps extends Omit<PlainProps<"li">, "title"> {

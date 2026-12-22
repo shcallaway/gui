@@ -1,6 +1,6 @@
-import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 const StatGrid = React.forwardRef<
@@ -53,9 +53,7 @@ const StatLabel = React.forwardRef<HTMLDivElement, PlainProps<"div">>(
   (props, ref) => (
     <div
       ref={ref}
-      className={cn(
-        "mt-0.5 text-xs font-medium text-muted-foreground",
-      )}
+      className={cn("mt-0.5 text-xs font-medium text-muted-foreground")}
       {...props}
     />
   ),

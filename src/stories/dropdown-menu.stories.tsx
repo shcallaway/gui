@@ -87,7 +87,7 @@ export const WithShortcuts: Story = {
         <DropdownMenuTrigger asChild>
           <Button variant="outline">Actions</Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent className="w-60">
+        <DropdownMenuContent>
           <DropdownMenuLabel>Memory</DropdownMenuLabel>
           <DropdownMenuItem shortcut={["↵"]}>Open</DropdownMenuItem>
           <DropdownMenuItem shortcut={["R"]}>Rename…</DropdownMenuItem>

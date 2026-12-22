@@ -1,9 +1,9 @@
-import type { PlainProps } from "../lib/utils";
 import { cva } from "class-variance-authority";
 import * as React from "react";
 
 import { isPresent } from "../lib/present";
 import type { Status } from "../lib/status";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 const statusDotVariants = cva("inline-block size-2 shrink-0 rounded-full", {

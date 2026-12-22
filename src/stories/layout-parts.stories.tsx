@@ -44,11 +44,7 @@ export const ToolbarLongText: Story = {
 };
 
 export const CompactInset: Story = {
-  render: () => (
-    <CompactContent className="text-ui text-muted-foreground">
-      Nothing here yet.
-    </CompactContent>
-  ),
+  render: () => <CompactContent>Nothing here yet.</CompactContent>,
 };
 
 export const FormActions: Story = {

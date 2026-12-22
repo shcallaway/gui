@@ -1,7 +1,7 @@
-import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
 import { hasNode } from "../lib/present";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 /**

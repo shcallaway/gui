@@ -1,7 +1,7 @@
-import type { PlainProps } from "../lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 const badgeVariants = cva(

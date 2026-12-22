@@ -260,9 +260,7 @@ function ShellSidebar({
                 align="end"
                 sideOffset={4}
               >
-                <DropdownMenuLabel>
-                  {user.email}
-                </DropdownMenuLabel>
+                <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
                 {user.menu}
                 {user.onSignOut ? (
                   <>

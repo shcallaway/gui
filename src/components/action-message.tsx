@@ -1,8 +1,8 @@
-import type { PlainProps } from "../lib/utils";
 import { CircleAlert } from "lucide-react";
 import * as React from "react";
 
 import { hasNode } from "../lib/present";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 interface ActionMessageProps extends PlainProps<"p"> {

@@ -1,8 +1,8 @@
-import type { PlainProps, PlainPropsWithoutRef } from "../lib/utils";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import * as React from "react";
 
 import { positional } from "../lib/positional";
+import type { PlainProps, PlainPropsWithoutRef } from "../lib/utils";
 import { cn } from "../lib/utils";
 import { Kbd, KbdGroup } from "./kbd";
 

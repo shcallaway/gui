@@ -96,12 +96,7 @@ const BaseButton = React.forwardRef<HTMLButtonElement, BaseButtonProps>(
         }}
         {...props}
       >
-        {loading === true ? (
-          <Spinner
-            decorative
-            size={spinnerSize}
-          />
-        ) : null}
+        {loading === true ? <Spinner decorative size={spinnerSize} /> : null}
         <Slottable>{children}</Slottable>
       </Comp>
     );

@@ -36,7 +36,7 @@ function SettingRow({
 }) {
   return (
     <div className="flex items-center justify-between gap-6 py-2.5">
-      <Label htmlFor={id} className="grid gap-0.5">
+      <Label htmlFor={id}>
         <span className="text-foreground">{title}</span>
         <span className="text-xs font-normal">{hint}</span>
       </Label>
@@ -48,8 +48,8 @@ function SettingRow({
 /** Every form control at the same 32px height and indigo focus ring. */
 export const Settings: Story = {
   render: () => (
-    <Card className="w-[min(92vw,560px)] p-5">
-      <CardHeader className="mb-4 p-0 sm:p-0">
+    <Card>
+      <CardHeader>
         <CardTitle>Project settings</CardTitle>
         <CardDescription>
           Inputs, select, textarea and checkboxes together.
@@ -94,9 +94,7 @@ export const Settings: Story = {
         <Separator />
         <div className="flex items-center gap-2">
           <Checkbox id="f-agree" defaultChecked />
-          <Label htmlFor="f-agree" className="text-foreground">
-            Notify watchers about this change
-          </Label>
+          <Label htmlFor="f-agree">Notify watchers about this change</Label>
         </div>
       </div>
       <div className="mt-5 flex justify-end gap-2">

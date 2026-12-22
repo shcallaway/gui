@@ -1,7 +1,7 @@
-import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
 import { hasText } from "../lib/has-text";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 function nameToInitials(name: string): string {
@@ -30,10 +30,7 @@ export interface AvatarProps extends PlainProps<"span"> {
 }
 
 const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
-  (
-    { src, alt, size = 32, name, children, ...props },
-    ref,
-  ) => {
+  ({ src, alt, size = 32, name, children, ...props }, ref) => {
     const initialsStyle: React.CSSProperties =
       hasText(name) && !hasText(src)
         ? {

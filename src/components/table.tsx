@@ -1,7 +1,7 @@
-import type { PlainProps } from "../lib/utils";
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react";
 import * as React from "react";
 
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 export interface TableProps extends PlainProps<"table"> {
@@ -54,11 +54,7 @@ const TableBody = React.forwardRef<
   HTMLTableSectionElement,
   PlainProps<"tbody">
 >((props, ref) => (
-  <tbody
-    ref={ref}
-    className={cn("[&_tr:first-child]:border-t-0")}
-    {...props}
-  />
+  <tbody ref={ref} className={cn("[&_tr:first-child]:border-t-0")} {...props} />
 ));
 TableBody.displayName = "TableBody";
 
@@ -107,8 +103,7 @@ const checkboxColumn = "w-8 min-w-8 pr-0 [&>[role=checkbox]]:align-middle";
 
 export type TableSortDirection = "asc" | "desc" | "none";
 
-export interface TableHeadProps
-  extends PlainProps<"th">, NumericProp {
+export interface TableHeadProps extends PlainProps<"th">, NumericProp {
   /**
    * Current sort direction for this column. Passing `sort` or `onSort`
    * renders the label as a button with a direction affordance and sets
@@ -133,14 +128,7 @@ const SORT_ICONS = {
 
 const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
   (
-    {
-      numeric = false,
-      checkbox = false,
-      sort,
-      onSort,
-      children,
-      ...props
-    },
+    { numeric = false, checkbox = false, sort, onSort, children, ...props },
     ref,
   ) => {
     const sortable = sort !== undefined || onSort !== undefined;

@@ -1,6 +1,6 @@
-import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 interface ActionBarProps extends PlainProps<"div"> {

@@ -1,8 +1,8 @@
-import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
 import { positional } from "../lib/positional";
 import { hasNode } from "../lib/present";
+import type { PlainProps } from "../lib/utils";
 import { Stat, StatGrid, StatLabel, StatValue } from "./stat";
 
 interface StatStripItem {

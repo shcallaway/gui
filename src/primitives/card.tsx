@@ -1,7 +1,7 @@
-import type { PlainProps } from "../lib/utils";
 import { cva } from "class-variance-authority";
 import * as React from "react";
 
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 const cardVariants = cva(
@@ -22,27 +22,21 @@ const cardBodyVariants = cva("min-w-0", {
 
 const Card = React.forwardRef<HTMLDivElement, PlainProps<"div">>(
   (props, ref) => (
-    <div
-      ref={ref}
-      data-slot="card"
-      className={cn(cardVariants())}
-      {...props}
-    />
+    <div ref={ref} data-slot="card" className={cn(cardVariants())} {...props} />
   ),
 );
 Card.displayName = "Card";
 
-const CardHeader = React.forwardRef<
-  HTMLDivElement,
-  PlainProps<"div">
->((props, ref) => (
-  <div
-    ref={ref}
-    data-slot="card-header"
-    className={cn("flex min-w-0 flex-col space-y-1.5 p-4 sm:p-6")}
-    {...props}
-  />
-));
+const CardHeader = React.forwardRef<HTMLDivElement, PlainProps<"div">>(
+  (props, ref) => (
+    <div
+      ref={ref}
+      data-slot="card-header"
+      className={cn("flex min-w-0 flex-col space-y-1.5 p-4 sm:p-6")}
+      {...props}
+    />
+  ),
+);
 CardHeader.displayName = "CardHeader";
 
 const CardTitle = React.forwardRef<
@@ -63,32 +57,30 @@ const CardTitle = React.forwardRef<
 });
 CardTitle.displayName = "CardTitle";
 
-const CardDescription = React.forwardRef<
-  HTMLDivElement,
-  PlainProps<"div">
->((props, ref) => (
-  <div
-    ref={ref}
-    data-slot="card-description"
-    className={cn(
-      "min-w-0 text-sm text-muted-foreground [overflow-wrap:anywhere]",
-    )}
-    {...props}
-  />
-));
+const CardDescription = React.forwardRef<HTMLDivElement, PlainProps<"div">>(
+  (props, ref) => (
+    <div
+      ref={ref}
+      data-slot="card-description"
+      className={cn(
+        "min-w-0 text-sm text-muted-foreground [overflow-wrap:anywhere]",
+      )}
+      {...props}
+    />
+  ),
+);
 CardDescription.displayName = "CardDescription";
 
-const CardContent = React.forwardRef<
-  HTMLDivElement,
-  PlainProps<"div">
->((props, ref) => (
-  <div
-    ref={ref}
-    data-slot="card-content"
-    className={cn("min-w-0 p-4 pt-0 sm:p-6 sm:pt-0")}
-    {...props}
-  />
-));
+const CardContent = React.forwardRef<HTMLDivElement, PlainProps<"div">>(
+  (props, ref) => (
+    <div
+      ref={ref}
+      data-slot="card-content"
+      className={cn("min-w-0 p-4 pt-0 sm:p-6 sm:pt-0")}
+      {...props}
+    />
+  ),
+);
 CardContent.displayName = "CardContent";
 
 type CardBodyPadding = "none" | "compact" | "default" | "relaxed";
@@ -110,19 +102,16 @@ const CardBody = React.forwardRef<HTMLDivElement, CardBodyProps>(
 );
 CardBody.displayName = "CardBody";
 
-const CardFooter = React.forwardRef<
-  HTMLDivElement,
-  PlainProps<"div">
->((props, ref) => (
-  <div
-    ref={ref}
-    data-slot="card-footer"
-    className={cn(
-      "flex min-w-0 items-center p-4 pt-0 sm:p-6 sm:pt-0",
-    )}
-    {...props}
-  />
-));
+const CardFooter = React.forwardRef<HTMLDivElement, PlainProps<"div">>(
+  (props, ref) => (
+    <div
+      ref={ref}
+      data-slot="card-footer"
+      className={cn("flex min-w-0 items-center p-4 pt-0 sm:p-6 sm:pt-0")}
+      {...props}
+    />
+  ),
+);
 CardFooter.displayName = "CardFooter";
 
 export {

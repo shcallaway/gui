@@ -21,7 +21,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
-    <EmptyState className="w-96">
+    <EmptyState>
       <EmptyStateIcon>
         <Inbox />
       </EmptyStateIcon>
@@ -38,7 +38,7 @@ export const Default: Story = {
 
 export const LongContent: Story = {
   render: () => (
-    <EmptyState className="w-52">
+    <EmptyState>
       LongUnbrokenEmptyStateMessageThatMustStayInsideTheContainer
     </EmptyState>
   ),
@@ -52,7 +52,6 @@ export const Shorthand: Story = {
       title="No memories yet"
       description="Saved memories show up here."
       actions={<Button>New memory</Button>}
-      className="max-w-md"
     />
   ),
 };

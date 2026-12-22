@@ -1,7 +1,7 @@
-import type { PlainPropsWithoutRef } from "../lib/utils";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
 import * as React from "react";
 
+import type { PlainPropsWithoutRef } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 const Tabs = TabsPrimitive.Root;

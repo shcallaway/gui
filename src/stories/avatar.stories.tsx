@@ -24,15 +24,8 @@ export const Image: Story = {
 export const Tinted: Story = {
   render: () => (
     <div className="flex gap-2">
-      {["SH", "MI", "DE"].map((initials, i) => (
-        <Avatar
-          key={initials}
-          size={28}
-          style={{
-            background: `hsl(${i * 120} 42% 90%)`,
-            color: `hsl(${i * 120} 45% 32%)`,
-          }}
-        >
+      {["SH", "MI", "DE"].map((initials) => (
+        <Avatar key={initials} size={28}>
           {initials}
         </Avatar>
       ))}

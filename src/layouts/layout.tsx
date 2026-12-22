@@ -1,6 +1,6 @@
-import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 /** Responsive vertical rhythm for sections, cards, and page content. */
 const Stack = React.forwardRef<
@@ -45,33 +45,31 @@ const Inline = React.forwardRef<
 Inline.displayName = "Inline";
 
 /** A flexible field paired with a fixed action; stacks at narrow widths. */
-const ControlGroup = React.forwardRef<
-  HTMLDivElement,
-  PlainProps<"div">
->((props, ref) => (
-  <div
-    ref={ref}
-    className={cn(
-      "grid min-w-0 grid-cols-1 gap-2 [&>*]:min-w-0 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center",
-    )}
-    {...props}
-  />
-));
+const ControlGroup = React.forwardRef<HTMLDivElement, PlainProps<"div">>(
+  (props, ref) => (
+    <div
+      ref={ref}
+      className={cn(
+        "grid min-w-0 grid-cols-1 gap-2 [&>*]:min-w-0 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center",
+      )}
+      {...props}
+    />
+  ),
+);
 ControlGroup.displayName = "ControlGroup";
 
 /** Form layout that stacks on small screens and grows fields on wider screens. */
-const FormGrid = React.forwardRef<
-  HTMLFormElement,
-  PlainProps<"form">
->((props, ref) => (
-  <form
-    ref={ref}
-    className={cn(
-      "grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-12",
-    )}
-    {...props}
-  />
-));
+const FormGrid = React.forwardRef<HTMLFormElement, PlainProps<"form">>(
+  (props, ref) => (
+    <form
+      ref={ref}
+      className={cn(
+        "grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-12",
+      )}
+      {...props}
+    />
+  ),
+);
 FormGrid.displayName = "FormGrid";
 
 const FormGridItem = React.forwardRef<
@@ -125,27 +123,21 @@ const CompactToolbar = React.forwardRef<
 CompactToolbar.displayName = "CompactToolbar";
 
 /** Horizontal inset shared by compact-panel states and messages. */
-const CompactContent = React.forwardRef<
-  HTMLDivElement,
-  PlainProps<"div">
->((props, ref) => (
-  <div ref={ref} className={cn("px-3")} {...props} />
-));
+const CompactContent = React.forwardRef<HTMLDivElement, PlainProps<"div">>(
+  (props, ref) => <div ref={ref} className={cn("px-3")} {...props} />,
+);
 CompactContent.displayName = "CompactContent";
 
 /** Scrollable divided list sized for compact panels and browser popups. */
-const CompactList = React.forwardRef<
-  HTMLUListElement,
-  PlainProps<"ul">
->((props, ref) => (
-  <ul
-    ref={ref}
-    className={cn(
-      "max-h-[400px] divide-y divide-border/50 overflow-y-auto",
-    )}
-    {...props}
-  />
-));
+const CompactList = React.forwardRef<HTMLUListElement, PlainProps<"ul">>(
+  (props, ref) => (
+    <ul
+      ref={ref}
+      className={cn("max-h-[400px] divide-y divide-border/50 overflow-y-auto")}
+      {...props}
+    />
+  ),
+);
 CompactList.displayName = "CompactList";
 
 export {

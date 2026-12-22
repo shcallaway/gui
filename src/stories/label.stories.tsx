@@ -14,16 +14,8 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-export const Muted: Story = {
-  args: {
-    className: "text-muted-foreground text-xs",
-    children: "Optional field",
-  },
-};
-
 export const LongContent: Story = {
   args: {
-    className: "block w-40",
     children: "LongUnbrokenFieldLabelThatMustWrapInsideTheContainer",
   },
 };

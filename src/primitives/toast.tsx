@@ -1,4 +1,3 @@
-import type { PlainProps } from "../lib/utils";
 import { Slot } from "@radix-ui/react-slot";
 import { cva } from "class-variance-authority";
 import * as React from "react";
@@ -6,6 +5,7 @@ import * as React from "react";
 import { hasNode } from "../lib/present";
 import type { Status } from "../lib/status";
 import type { Tone } from "../lib/tone";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 import { StatusDot } from "./status-dot";
 
@@ -17,21 +17,20 @@ const toneStatus = {
   danger: "failing",
 } as const satisfies Record<Tone, Status>;
 
-const ToastViewport = React.forwardRef<
-  HTMLDivElement,
-  PlainProps<"div">
->((props, ref) => (
-  <div
-    ref={ref}
-    role="region"
-    aria-label="Notifications"
-    data-slot="toast-viewport"
-    className={cn(
-      "pointer-events-none fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex w-[min(22rem,calc(100vw-2rem))] flex-col gap-2 sm:right-5",
-    )}
-    {...props}
-  />
-));
+const ToastViewport = React.forwardRef<HTMLDivElement, PlainProps<"div">>(
+  (props, ref) => (
+    <div
+      ref={ref}
+      role="region"
+      aria-label="Notifications"
+      data-slot="toast-viewport"
+      className={cn(
+        "pointer-events-none fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex w-[min(22rem,calc(100vw-2rem))] flex-col gap-2 sm:right-5",
+      )}
+      {...props}
+    />
+  ),
+);
 ToastViewport.displayName = "ToastViewport";
 
 const toastVariants = cva("", {
@@ -136,74 +135,68 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
 );
 Toast.displayName = "Toast";
 
-const ToastTitle = React.forwardRef<
-  HTMLDivElement,
-  PlainProps<"div">
->((props, ref) => (
-  <div ref={ref} className={cn("font-medium")} {...props} />
-));
+const ToastTitle = React.forwardRef<HTMLDivElement, PlainProps<"div">>(
+  (props, ref) => <div ref={ref} className={cn("font-medium")} {...props} />,
+);
 ToastTitle.displayName = "ToastTitle";
 
-const ToastDescription = React.forwardRef<
-  HTMLDivElement,
-  PlainProps<"div">
->((props, ref) => (
-  <div
-    ref={ref}
-    className={cn("mt-0.5 text-xs text-muted-foreground")}
-    {...props}
-  />
-));
+const ToastDescription = React.forwardRef<HTMLDivElement, PlainProps<"div">>(
+  (props, ref) => (
+    <div
+      ref={ref}
+      className={cn("mt-0.5 text-xs text-muted-foreground")}
+      {...props}
+    />
+  ),
+);
 ToastDescription.displayName = "ToastDescription";
 
 /** Compact inline action (e.g. Undo, View) placed after the description. */
-const ToastAction = React.forwardRef<
-  HTMLButtonElement,
-  PlainProps<"button">
->((props, ref) => (
-  <button
-    ref={ref}
-    type="button"
-    className={cn(
-      "relative mt-2 inline-flex h-6 touch:h-8 touch:tap-target items-center rounded-md border border-border bg-secondary px-2 text-xs font-medium text-secondary-foreground transition-colors duration-fast hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-    )}
-    {...props}
-  />
-));
+const ToastAction = React.forwardRef<HTMLButtonElement, PlainProps<"button">>(
+  (props, ref) => (
+    <button
+      ref={ref}
+      type="button"
+      className={cn(
+        "relative mt-2 inline-flex h-6 touch:h-8 touch:tap-target items-center rounded-md border border-border bg-secondary px-2 text-xs font-medium text-secondary-foreground transition-colors duration-fast hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+      )}
+      {...props}
+    />
+  ),
+);
 ToastAction.displayName = "ToastAction";
 
 /** Top-right dismiss button; the toast pads its right edge automatically. */
-const ToastClose = React.forwardRef<
-  HTMLButtonElement,
-  PlainProps<"button">
->(({ children, ...props }, ref) => (
-  <button
-    ref={ref}
-    type="button"
-    aria-label="Dismiss"
-    data-toast-close=""
-    className={cn(
-      "absolute top-2 right-2 flex size-6 touch:size-8 touch:tap-target items-center justify-center rounded-md text-muted-foreground transition-colors duration-fast hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-    )}
-    {...props}
-  >
-    {children ?? (
-      <svg
-        viewBox="0 0 12 12"
-        fill="none"
-        aria-hidden="true"
-        className="size-3"
-      >
-        <path
-          d="M3 3l6 6M9 3l-6 6"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-      </svg>
-    )}
-  </button>
-));
+const ToastClose = React.forwardRef<HTMLButtonElement, PlainProps<"button">>(
+  ({ children, ...props }, ref) => (
+    <button
+      ref={ref}
+      type="button"
+      aria-label="Dismiss"
+      data-toast-close=""
+      className={cn(
+        "absolute top-2 right-2 flex size-6 touch:size-8 touch:tap-target items-center justify-center rounded-md text-muted-foreground transition-colors duration-fast hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+      )}
+      {...props}
+    >
+      {children ?? (
+        <svg
+          viewBox="0 0 12 12"
+          fill="none"
+          aria-hidden="true"
+          className="size-3"
+        >
+          <path
+            d="M3 3l6 6M9 3l-6 6"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+        </svg>
+      )}
+    </button>
+  ),
+);
 ToastClose.displayName = "ToastClose";
 
 export type { ToastProps };

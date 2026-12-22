@@ -1,7 +1,7 @@
-import type { PlainPropsWithoutRef } from "../lib/utils";
 import * as SwitchPrimitive from "@radix-ui/react-switch";
 import * as React from "react";
 
+import type { PlainPropsWithoutRef } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 /**
@@ -10,10 +10,7 @@ import { cn } from "../lib/utils";
  */
 const Switch = React.forwardRef<
   React.ComponentRef<typeof SwitchPrimitive.Root>,
-  Omit<
-    PlainPropsWithoutRef<typeof SwitchPrimitive.Root>,
-    "className" | "style"
-  >
+  Omit<PlainPropsWithoutRef<typeof SwitchPrimitive.Root>, "className" | "style">
 >((props, ref) => (
   <SwitchPrimitive.Root
     ref={ref}

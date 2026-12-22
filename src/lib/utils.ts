@@ -1,5 +1,5 @@
-import type * as React from "react";
 import { clsx, type ClassValue } from "clsx";
+import type * as React from "react";
 import { extendTailwindMerge } from "tailwind-merge";
 
 /**

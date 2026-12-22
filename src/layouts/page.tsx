@@ -1,4 +1,3 @@
-import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
 import { LoadingState } from "../components/loading-state";
@@ -8,6 +7,7 @@ import {
 } from "../components/overflow-menu";
 import { PageHeader } from "../components/page-header";
 import { hasNode, isPresent } from "../lib/present";
+import type { PlainProps } from "../lib/utils";
 import {
   Alert,
   AlertActions,

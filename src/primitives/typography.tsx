@@ -1,7 +1,7 @@
-import type { PlainProps } from "../lib/utils";
 import { Slot } from "@radix-ui/react-slot";
 import * as React from "react";
 
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 const PageTitle = React.forwardRef<
@@ -43,10 +43,7 @@ interface TextLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
 }
 
 const TextLink = React.forwardRef<HTMLAnchorElement, TextLinkProps>(
-  (
-    { asChild = false, muted = false, mono = false, ...props },
-    ref,
-  ) => {
+  ({ asChild = false, muted = false, mono = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "a";
     return (
       <Comp
@@ -63,11 +60,9 @@ const TextLink = React.forwardRef<HTMLAnchorElement, TextLinkProps>(
 );
 TextLink.displayName = "TextLink";
 
-const Code = React.forwardRef<HTMLElement, PlainProps<"code">>(
-  (props, ref) => (
-    <code ref={ref} className={cn("font-mono")} {...props} />
-  ),
-);
+const Code = React.forwardRef<HTMLElement, PlainProps<"code">>((props, ref) => (
+  <code ref={ref} className={cn("font-mono")} {...props} />
+));
 Code.displayName = "Code";
 
 export { Code, PageDescription, PageTitle, TextLink };

@@ -63,14 +63,12 @@ export const Default: Story = {
         <TableBody>
           {rows.map((r) => (
             <TableRow key={r.tool}>
-              <TableCell className="font-medium">{r.tool}</TableCell>
+              <TableCell>{r.tool}</TableCell>
               <TableCell>
                 <StatusBadge status={STATUS[r.status].status} />
               </TableCell>
               <TableCell numeric>{r.uses.toLocaleString("en-US")}</TableCell>
-              <TableCell numeric className="text-muted-foreground">
-                {r.p50}
-              </TableCell>
+              <TableCell numeric>{r.p50}</TableCell>
               <TableCell numeric>{r.failRate}</TableCell>
             </TableRow>
           ))}
@@ -198,7 +196,7 @@ function SelectableTable() {
                     }}
                   />
                 </TableCell>
-                <TableCell className="font-medium">{r.tool}</TableCell>
+                <TableCell>{r.tool}</TableCell>
                 <TableCell>
                   <StatusBadge status={STATUS[r.status].status} />
                 </TableCell>
@@ -239,8 +237,8 @@ export const StickyHeader: Story = {
         <TableBody>
           {manyRows.map((r) => (
             <TableRow key={r.id}>
-              <TableCell className="font-mono text-xs">{r.id}</TableCell>
-              <TableCell className="text-muted-foreground">{r.kind}</TableCell>
+              <TableCell>{r.id}</TableCell>
+              <TableCell>{r.kind}</TableCell>
               <TableCell numeric>{r.ms} ms</TableCell>
             </TableRow>
           ))}

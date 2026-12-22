@@ -22,7 +22,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
-    <Card className="w-96">
+    <Card>
       <CardHeader>
         <CardTitle>Create link</CardTitle>
         <CardDescription>Add a new go-link to your namespace.</CardDescription>
@@ -39,7 +39,7 @@ export const Default: Story = {
 
 export const Plain: Story = {
   render: () => (
-    <Card className="w-96">
+    <Card>
       <CardBody>
         <p className="text-sm">
           A bare card with full padding — no header/footer structure.
@@ -67,7 +67,7 @@ export const PlainPaddingOptions: Story = {
 
 export const LongContent: Story = {
   render: () => (
-    <Card className="w-64">
+    <Card>
       <CardHeader>
         <CardTitle>
           an-extremely-long-unbroken-organization-name-that-must-wrap

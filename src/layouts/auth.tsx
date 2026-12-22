@@ -1,7 +1,7 @@
-import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
 import { hasNode } from "../lib/present";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 import { Card, CardBody } from "../primitives/card";
 import { PageDescription, PageTitle } from "../primitives/typography";
@@ -17,34 +17,28 @@ const AuthCard = React.forwardRef<HTMLDivElement, PlainProps<"div">>(
 );
 AuthCard.displayName = "AuthCard";
 
-const AuthHeader = React.forwardRef<
-  HTMLDivElement,
-  PlainProps<"div">
->((props, ref) => (
-  <div
-    ref={ref}
-    className={cn("mb-6 space-y-1 text-center")}
-    {...props}
-  />
-));
+const AuthHeader = React.forwardRef<HTMLDivElement, PlainProps<"div">>(
+  (props, ref) => (
+    <div ref={ref} className={cn("mb-6 space-y-1 text-center")} {...props} />
+  ),
+);
 AuthHeader.displayName = "AuthHeader";
 
-const AuthDivider = React.forwardRef<
-  HTMLDivElement,
-  PlainProps<"div">
->(({ children = "or", ...props }, ref) => (
-  <div
-    ref={ref}
-    className={cn(
-      "my-4 flex items-center gap-3 text-xs text-muted-foreground",
-    )}
-    {...props}
-  >
-    <span className="h-px flex-1 bg-border" />
-    <span>{children}</span>
-    <span className="h-px flex-1 bg-border" />
-  </div>
-));
+const AuthDivider = React.forwardRef<HTMLDivElement, PlainProps<"div">>(
+  ({ children = "or", ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn(
+        "my-4 flex items-center gap-3 text-xs text-muted-foreground",
+      )}
+      {...props}
+    >
+      <span className="h-px flex-1 bg-border" />
+      <span>{children}</span>
+      <span className="h-px flex-1 bg-border" />
+    </div>
+  ),
+);
 AuthDivider.displayName = "AuthDivider";
 
 interface AuthScreenProps extends Omit<PlainProps<"main">, "title"> {
@@ -56,10 +50,7 @@ interface AuthScreenProps extends Omit<PlainProps<"main">, "title"> {
 
 /** The auth template (shadcn's login block): a centred card on the page background. */
 const AuthScreen = React.forwardRef<HTMLElement, AuthScreenProps>(
-  (
-    { title, description, icon, footer, children, ...props },
-    ref,
-  ) => (
+  ({ title, description, icon, footer, children, ...props }, ref) => (
     <main
       ref={ref}
       data-slot="auth-screen"
@@ -75,9 +66,7 @@ const AuthScreen = React.forwardRef<HTMLElement, AuthScreenProps>(
           ) : null}
           <PageTitle align="center">{title}</PageTitle>
           {hasNode(description) ? (
-            <PageDescription>
-              {description}
-            </PageDescription>
+            <PageDescription>{description}</PageDescription>
           ) : null}
         </AuthHeader>
         <div

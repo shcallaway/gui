@@ -1,8 +1,8 @@
-import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
 import { CodeBlock } from "../components/code-block";
 import { hasNode } from "../lib/present";
+import type { PlainProps } from "../lib/utils";
 import { Alert, AlertDescription, AlertTitle } from "../primitives/alert";
 
 interface SecretRevealProps extends Omit<
@@ -34,17 +34,11 @@ const SecretReveal = React.forwardRef<HTMLDivElement, SecretRevealProps>(
     },
     ref,
   ) => (
-    <Alert
-      ref={ref}
-      variant="success"
-      {...props}
-    >
+    <Alert ref={ref} variant="success" {...props}>
       <div>
         <AlertTitle>{title}</AlertTitle>
         {hasNode(description) ? (
-          <AlertDescription>
-            {description}
-          </AlertDescription>
+          <AlertDescription>{description}</AlertDescription>
         ) : null}
       </div>
       <CodeBlock label={label} value={value} />

@@ -1,10 +1,10 @@
-import type { PlainProps } from "../lib/utils";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { PanelLeftIcon } from "lucide-react";
 import * as React from "react";
 
 import { useIsMobile } from "../lib/use-mobile";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 import { BaseButton } from "./button";
 import { Sheet } from "./sheet";
@@ -239,10 +239,7 @@ function Sidebar({
   );
 }
 
-function SidebarTrigger({
-  onClick,
-  ...props
-}: PlainProps<typeof BaseButton>) {
+function SidebarTrigger({ onClick, ...props }: PlainProps<typeof BaseButton>) {
   const { toggleSidebar } = useSidebar();
 
   return (
@@ -342,9 +339,7 @@ function SidebarGroupLabel({
   );
 }
 
-function SidebarGroupContent({
-  ...props
-}: PlainProps<"div">) {
+function SidebarGroupContent({ ...props }: PlainProps<"div">) {
   return (
     <div
       data-slot="sidebar-group-content"
@@ -445,9 +440,7 @@ function SidebarMenuButton({
   );
 }
 
-function SidebarMenuBadge({
-  ...props
-}: PlainProps<"div">) {
+function SidebarMenuBadge({ ...props }: PlainProps<"div">) {
   return (
     <div
       data-slot="sidebar-menu-badge"

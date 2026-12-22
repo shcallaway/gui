@@ -1,9 +1,9 @@
-import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
 import { PageHeader } from "../components/page-header";
 import { Prose } from "../compositions/prose";
 import { hasNode } from "../lib/present";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 import { SitePage } from "./site";
 

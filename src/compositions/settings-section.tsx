@@ -1,13 +1,10 @@
-import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 import { SectionHeader } from "./section-header";
 
-interface SettingsSectionProps extends Omit<
-  PlainProps<"section">,
-  "title"
-> {
+interface SettingsSectionProps extends Omit<PlainProps<"section">, "title"> {
   title: React.ReactNode;
   /** Only when it says what the heading does not. */
   description?: React.ReactNode;

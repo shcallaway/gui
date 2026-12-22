@@ -1,9 +1,9 @@
-import type { PlainProps } from "../lib/utils";
 import { Check, Copy } from "lucide-react";
 import * as React from "react";
 
 import { hasText } from "../lib/has-text";
 import { useCopy } from "../lib/use-copy";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 import { BaseButton } from "../primitives/button";
 import { Input } from "../primitives/input";
@@ -47,7 +47,9 @@ const CopyField = React.forwardRef<HTMLDivElement, CopyFieldProps>(
         ref={ref}
         data-slot="copy-field"
         data-state={copied ? "copied" : "idle"}
-        className={cn("flex min-w-0 items-center gap-2 [&>input]:flex-1 [&>input]:font-mono")}
+        className={cn(
+          "flex min-w-0 items-center gap-2 [&>input]:flex-1 [&>input]:font-mono",
+        )}
         {...props}
       >
         <Input

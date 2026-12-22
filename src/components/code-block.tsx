@@ -1,15 +1,12 @@
-import type { PlainProps } from "../lib/utils";
 import { Check, Copy } from "lucide-react";
 import * as React from "react";
 
 import { useCopy } from "../lib/use-copy";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 import { BaseButton } from "../primitives/button";
 
-export interface CodeBlockProps extends Omit<
-  PlainProps<"div">,
-  "children"
-> {
+export interface CodeBlockProps extends Omit<PlainProps<"div">, "children"> {
   value: string;
   label?: React.ReactNode;
   copyLabel?: string;
@@ -23,10 +20,7 @@ export interface CodeBlockProps extends Omit<
 }
 
 const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
-  (
-    { value, label, copyLabel = "Copy", scroll = false, ...props },
-    ref,
-  ) => {
+  ({ value, label, copyLabel = "Copy", scroll = false, ...props }, ref) => {
     const { copied, copy } = useCopy();
 
     return (

@@ -1,4 +1,3 @@
-import type { PlainProps } from "../lib/utils";
 import * as React from "react";
 
 import { ActionBar } from "../components/action-bar";
@@ -14,6 +13,7 @@ import {
 import { isUserCancel, messageOf } from "../lib/action";
 import { hasText } from "../lib/has-text";
 import { hasNode } from "../lib/present";
+import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 import { BaseButton } from "../primitives/button";
 import { Checkbox } from "../primitives/checkbox";
@@ -49,10 +49,7 @@ interface QueueItem {
   blockedReason?: React.ReactNode;
 }
 
-interface DecisionQueueProps extends Omit<
-  PlainProps<"section">,
-  "children"
-> {
+interface DecisionQueueProps extends Omit<PlainProps<"section">, "children"> {
   /** Accessible name of the queue, e.g. "Waiting for you". */
   label: string;
   items: QueueItem[];
