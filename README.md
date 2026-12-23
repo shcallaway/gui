@@ -7,13 +7,13 @@ GUI is a React design system for developers building dashboards and web apps.
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ```sh
-npm install https://github.com/shcallaway/gui/releases/download/v2.0.1/shcallaway-gui-2.0.1.tgz
+npm install https://github.com/shcallaway/gui/releases/download/v3.0.1/shcallaway-gui-3.0.1.tgz
 ```
 
 ## Install
 
 ```sh
-npm install https://github.com/shcallaway/gui/releases/download/v2.0.1/shcallaway-gui-2.0.1.tgz
+npm install https://github.com/shcallaway/gui/releases/download/v3.0.1/shcallaway-gui-3.0.1.tgz
 ```
 
 The tarball pins the version. There is no registry install: pin the release tarball. Browse the [live Storybook](https://gui.sherwoodcallaway.com) for components, layouts and design guidelines.
@@ -57,6 +57,10 @@ PRs welcome; open an issue first for big changes.
 
 Run `bun run dev` to open Storybook locally.
 
+## Visual review
+
+Component stories are reviewed in Chromatic: a person accepts each change and a visual change never fails the build (`exit-zero-on-changes`, `auto-accept-changes main`). The workflow in `.github/workflows/chromatic.yml` stays off until the `CHROMATIC_ENABLED` repository variable is `true` and a `CHROMATIC_PROJECT_TOKEN` secret exists. Accessibility checks run through the Storybook a11y addon.
+
 ## Status
 
 Actively maintained
@@ -64,7 +68,3 @@ Actively maintained
 ---
 
 Built by [Sherwood Callaway](https://sherwoodcallaway.com). [MIT licensed](LICENSE).
-
-## Visual review
-
-Component stories are reviewed in Chromatic: a person accepts each change and a visual change never fails the build (`exit-zero-on-changes`, `auto-accept-changes main`). The workflow in `.github/workflows/chromatic.yml` stays off until the `CHROMATIC_ENABLED` repository variable is `true` and a `CHROMATIC_PROJECT_TOKEN` secret exists. Accessibility checks run through the Storybook a11y addon.

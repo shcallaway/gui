@@ -5,7 +5,7 @@ import type { PlainProps } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 function nameToInitials(name: string): string {
-  // Letters only: "s.h.callaway@gmail.com" reads "SH", never "S.".
+  // Letters only: "s.h.smith@example.com" reads "SH", never "S.".
   const parts = name.split(/[^\p{L}]+/u).filter((part) => part.length > 0);
   const first = parts[0] ?? "";
   const last = parts.at(-1) ?? first;
