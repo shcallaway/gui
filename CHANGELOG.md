@@ -1,5 +1,9 @@
 # @shcallaway/gui
 
+## 4.0.0-next.20
+
+Base style for a raw `<canvas>` (fits the column, touches draw instead of scrolling), so an app with an editor canvas ships no CSS. Exports and props: 0 removed, 0 added.
+
 ## 4.0.0-next.19
 
 Apps ship no CSS of their own. Exports: 0 removed, 0 added. Props: none added.
