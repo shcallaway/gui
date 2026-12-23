@@ -169,11 +169,7 @@ function RowTitle({
  * menu and always confirm (Primer). Dates are data (Date or ISO), formatted
  * here. Inside a `DetailSheet` the list is flat (no border or card around it). It takes no className and no row renderer, so two apps' lists cannot differ.
  */
-function ResourceList({
-  items,
-  linkAs,
-  "aria-label": ariaLabel,
-}: ResourceListProps) {
+function ResourceList({ items, linkAs, "aria-label": ariaLabel }: ResourceListProps) {
   return (
     <ul
       data-slot="resource-list"
@@ -197,9 +193,7 @@ function ResourceList({
                 <div className="min-w-0 truncate text-sm font-medium">
                   <RowTitle item={item} linkAs={linkAs} />
                 </div>
-                {isPresent(item.status) ? (
-                  <StatusBadge status={item.status} />
-                ) : null}
+                {isPresent(item.status) ? <StatusBadge status={item.status} /> : null}
               </div>
               {hasText(item.description) ? (
                 <p className="line-clamp-2 text-sm break-words text-muted-foreground">
@@ -210,9 +204,7 @@ function ResourceList({
                 items={[
                   ...(item.meta ?? []),
                   ...stamps.map((stamp) => (
-                    <span
-                      key={`${stamp.label ?? ""}${stamp.iso ?? stamp.text}`}
-                    >
+                    <span key={`${stamp.label ?? ""}${stamp.iso ?? stamp.text}`}>
                       {hasText(stamp.label) ? `${stamp.label} ` : ""}
                       <time dateTime={stamp.iso} title={stamp.full}>
                         {stamp.text}
@@ -222,13 +214,9 @@ function ResourceList({
                 ]}
               />
             </div>
-            {isPresent(item.action) ||
-            isPresent(item.toggle) ||
-            hasMenu ? (
+            {isPresent(item.action) || isPresent(item.toggle) || hasMenu ? (
               <div className="relative z-10 flex shrink-0 items-center gap-1">
-                {isPresent(item.action) ? (
-                  <RowAction action={item.action} linkAs={linkAs} />
-                ) : null}
+                {isPresent(item.action) ? <RowAction action={item.action} linkAs={linkAs} /> : null}
                 {isPresent(item.toggle) ? (
                   <label className="flex items-center gap-2 text-sm text-muted-foreground">
                     <span className="sr-only">{item.toggle.label}</span>
@@ -239,9 +227,7 @@ function ResourceList({
                     />
                   </label>
                 ) : null}
-                {hasMenu ? (
-                  <OverflowMenu label={item.title} items={item.menu ?? []} />
-                ) : null}
+                {hasMenu ? <OverflowMenu label={item.title} items={item.menu ?? []} /> : null}
               </div>
             ) : null}
           </li>
