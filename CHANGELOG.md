@@ -1,5 +1,12 @@
 # @shcallaway/gui
 
+## 4.0.0-next.19
+
+Apps ship no CSS of their own. Exports: 0 removed, 0 added. Props: none added.
+
+- `gui-check` rule E19 fails an app stylesheet with its own rules, a `<style>` tag or a CSS-in-JS import. `--ratchet` now fails on any count above zero and on any baseline entry above zero.
+- Fixes so apps can drop their own copies: the `/html` renderers hide `[hidden]` elements, and `Prose` switches Shiki's dual-theme code colours with the theme.
+
 ## 4.0.0-next.18
 
 Parts can't be restyled (Polaris model). Exports: 0 removed, 0 added. Props removed: `className` and `style` from every exported part (types; shadcn-derived parts included), plus `AuthScreen cardClassName`, `Dialog className`, `Table containerClassName`. Added: none. `Table stickyHeader` now scrolls inside a fixed 70svh region.

@@ -2,8 +2,9 @@
 // gui-check: the enforcement kit for @shcallaway/gui and every app that uses it.
 // One zero-dependency file, shipped in the package (`gui-check` bin), so no
 // consumer keeps its own copy of a rule. Report-only by default: it prints
-// counts and never fails. `--ratchet` fails only when a count grew above the
-// repo's committed baseline (.gui-check-baseline.json).
+// counts and never fails. `--ratchet` fails on any count above zero (E6 and
+// advisory rules aside) and on any baseline entry above zero: there are no
+// exceptions to record (.gui-check-baseline.json stays all zeros).
 //
 //   gui-check [dir]                    run every rule, print counts (exit 0)
 //   gui-check --write-baseline         record the counts as the baseline
@@ -22,6 +23,7 @@
 //   E5 legibility  text below 11px
 //   E6 pin         the repo's gui pin versus the latest published version
 //   E7 archetype   route files without a page template
+//   E19 app CSS    any stylesheet, <style> tag or CSS-in-JS an app owns
 //   A1 agents      agent instruction files (CLAUDE.md, AGENTS.md, ...) are banned
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, extname, join, relative, resolve, sep } from "node:path";
@@ -31,6 +33,7 @@ import {
   ruleFieldError,
   ruleHandBuiltQueue,
   ruleRootScroll,
+  ruleNoAppCss,
   ruleNoAppStyling,
   ruleStatusInActions,
   ruleSurface,
@@ -207,6 +210,7 @@ const RULES: Record<string, string> = {
   E13: "status passed as an action",
   E14: "FieldError used outside Field",
   E18: "className or style on a gui component (apps do not style gui)",
+  E19: "app-owned CSS (apps ship no stylesheet of their own)",
   E16: "warning alerts that name no fix (advisory)",
   E17: "hand-built bulk selection instead of DecisionQueue",
   A1: "agent instruction files are banned; enforce the rule in lint/types/tests instead",
@@ -224,6 +228,7 @@ const CONSUMER_ONLY = new Set([
   "E13",
   "E14",
   "E18",
+  "E19",
   "E16",
   "E17",
 ]);
@@ -377,6 +382,7 @@ function numberRecord(value: unknown): Record<string, number> {
 function compareBaseline(
   baselinePath: string,
   counts: Record<string, number>,
+  strict: boolean,
 ): void {
   const base = numberRecord(recordField(readJson(baselinePath), "counts"));
   // E6 depends on what was published last, not on this repo's code, so it is
@@ -387,9 +393,19 @@ function compareBaseline(
       ([key, n]) =>
         !key.startsWith("E6") &&
         !ADVISORY.has(key.split("/")[0] ?? key) &&
-        n > (base[key] ?? 0),
+        n > (strict ? 0 : (base[key] ?? 0)),
     )
-    .map(([key, n]) => `${key}: ${base[key] ?? 0} -> ${n}`);
+    .map(
+      ([key, n]) =>
+        `${key}: ${n}${strict ? " (no exceptions are allowed)" : ""}`,
+    );
+  // A baseline may no longer carry exceptions: every recorded count must be 0.
+  const excepted = Object.entries(base).filter(
+    ([key, n]) =>
+      !key.startsWith("E6") && !ADVISORY.has(key.split("/")[0] ?? key) && n > 0,
+  );
+  for (const [key, n] of strict ? excepted : [])
+    grew.push(`${key}: baseline records ${n}; baselines must be empty`);
   const shrank = Object.entries(base).filter(
     ([key, n]) => (counts[key] ?? 0) < n,
   ).length;
@@ -441,6 +457,7 @@ async function runReport(): Promise<void> {
     if (!results.has("E4")) rule("E4", ruleTitle("E4"));
     ruleSurface(targetDir);
   }
+  if (on("E19") && !selfMode) ruleNoAppCss(ignore);
   if (on("E6")) await ruleVersionPin(ignore);
   if (on("A1") && !selfMode) {
     for (const file of walk(targetDir, [], [], isAgentFile))
@@ -470,7 +487,7 @@ async function runReport(): Promise<void> {
   if (flag("write-baseline")) {
     writeBaseline(baselinePath, counts);
   } else if (existsSync(baselinePath)) {
-    compareBaseline(baselinePath, counts);
+    compareBaseline(baselinePath, counts, !selfMode);
   } else if (flag("ratchet")) {
     console.error(
       `\ngui-check --ratchet: no baseline at ${baselinePath}; create one with --write-baseline`,
