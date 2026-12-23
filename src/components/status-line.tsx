@@ -27,7 +27,7 @@ interface StatusLineProps {
 }
 
 const linkClass =
-  "text-primary underline-offset-4 hover:underline disabled:pointer-events-none disabled:opacity-50";
+  "text-[color-mix(in_oklab,var(--primary)_65%,var(--foreground))] underline-offset-4 hover:underline disabled:pointer-events-none disabled:opacity-50";
 
 /**
  * One line that says what state something is in: a mode, a connection, a

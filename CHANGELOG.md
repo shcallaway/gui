@@ -1,5 +1,14 @@
 # @shcallaway/gui
 
+## 4.0.0-next.21
+
+Base theme refresh, values only. Exports and props: 0 removed, 0 added; no new tokens.
+
+- One accent: the blue of the app icons is the primary colour (buttons, links, focus ring, checked controls, selected nav item) in both themes; white text on it is 5.2:1.
+- Surfaces: the dark canvas is a dark grey (not near-black) with cards one step lighter; the light canvas is off-white with white cards; borders are a touch more visible.
+- Type: page titles are larger and bold (30px on wider screens), section headings 18px, body unchanged.
+- Width: pages are centred and up to 72rem wide (was 56rem, left-aligned); the `data` frame is 90rem and the `tool` frame 64rem.
+
 ## 4.0.0-next.20
 
 Base style for a raw `<canvas>` (fits the column, touches draw instead of scrolling), so an app with an editor canvas ships no CSS. Exports and props: 0 removed, 0 added.

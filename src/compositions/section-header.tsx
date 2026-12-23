@@ -8,7 +8,7 @@ import { SectionDescription } from "./section-description";
 
 /** The section heading's type. */
 const sectionTitleVariants = cva(
-  "min-w-0 text-base font-semibold tracking-tight [overflow-wrap:anywhere]",
+  "min-w-0 text-lg font-semibold tracking-tight [overflow-wrap:anywhere]",
 );
 
 type SectionHeaderProps = Omit<PlainProps<"div">, "title"> & {
@@ -74,7 +74,7 @@ const SectionHeader = React.forwardRef<HTMLDivElement, SectionHeaderProps>(
                   {...(isPresent(linkAs)
                     ? { to: link.to ?? link.href }
                     : { href: link.href ?? link.to })}
-                  className="text-primary underline-offset-4 hover:underline"
+                  className="text-[color-mix(in_oklab,var(--primary)_65%,var(--foreground))] underline-offset-4 hover:underline"
                 >
                   {link.label}
                 </Link>
