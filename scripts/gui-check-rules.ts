@@ -15,6 +15,7 @@ const AGENT_FILES = new Set([
   "CLAUDE.md",
   "AGENTS.md",
   "GEMINI.md",
+  "RULES.md",
   ".cursorrules",
   "copilot-instructions.md",
 ]);

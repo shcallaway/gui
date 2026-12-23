@@ -24,7 +24,7 @@
 //   E6 pin         the repo's gui pin versus the latest published version
 //   E7 archetype   route files without a page template
 //   E19 app CSS    any stylesheet, <style> tag or CSS-in-JS an app owns
-//   A1 agents      agent instruction files (CLAUDE.md, AGENTS.md, ...) are banned
+//   A1 agents      agent instruction files (CLAUDE.md, AGENTS.md, RULES.md, ...) are banned
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, extname, join, relative, resolve, sep } from "node:path";
 

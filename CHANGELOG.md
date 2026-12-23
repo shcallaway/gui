@@ -1,5 +1,11 @@
 # @shcallaway/gui
 
+## 4.0.0-next.23
+
+`gui-check` only. Exports and props: 0 removed, 0 added.
+
+- Rule A1 also fails on `RULES.md`, so agent rules cannot be renamed into it.
+
 ## 4.0.0-next.22
 
 List rows, internals only. Exports and props: 0 removed, 0 added.
