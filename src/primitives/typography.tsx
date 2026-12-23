@@ -11,7 +11,7 @@ const PageTitle = React.forwardRef<
   <h1
     ref={ref}
     className={cn(
-      "min-w-0 text-2xl font-semibold tracking-[-0.022em] [overflow-wrap:anywhere]",
+      "min-w-0 text-2xl font-bold tracking-[-0.022em] sm:text-3xl [overflow-wrap:anywhere]",
       align === "center" && "text-center",
     )}
     {...props}

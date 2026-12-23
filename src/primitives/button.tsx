@@ -19,7 +19,7 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         destructive:
           "bg-destructive-solid text-destructive-foreground shadow-xs hover:bg-destructive-solid-hover",
-        link: "text-primary underline-offset-4 hover:underline",
+        link: "text-[color-mix(in_oklab,var(--primary)_65%,var(--foreground))] underline-offset-4 hover:underline",
       },
       size: {
         default: "min-h-9 px-4 py-2 touch:min-h-10 touch:tap-target",

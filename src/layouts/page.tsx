@@ -113,7 +113,7 @@ const Page = React.forwardRef<HTMLDivElement, PageProps>(
       <div
         ref={ref}
         data-slot="page"
-        className="flex w-full min-w-0 max-w-4xl flex-col gap-6"
+        className="flex w-full min-w-0 mx-auto max-w-6xl flex-col gap-6"
         {...props}
       >
         {isPresent(title) ||

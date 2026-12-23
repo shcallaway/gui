@@ -11,8 +11,8 @@ const pageCss = `
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 [hidden]{display:none!important}
-:root{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--gui-frame-width:60rem;--gui-measure-reading:42rem}
-[data-frame=data]{--gui-frame-width:75rem}
+:root{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--gui-frame-width:64rem;--gui-measure-reading:42rem}
+[data-frame=data]{--gui-frame-width:90rem}
 body{margin:0;min-height:100dvh;background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:1rem;line-height:1.5rem;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 h1,h2,h3{margin:0;letter-spacing:-.012em;text-wrap:balance}
 h1{letter-spacing:-.022em}
@@ -39,7 +39,7 @@ p{margin:0}
 .gui-footer a:hover{color:var(--foreground)}
 @media(min-width:40rem){.gui-topbar-in,.gui-footer{padding-left:1.5rem;padding-right:1.5rem}.gui-main{padding:3rem 1.5rem 5rem}}
 .gui-head{display:flex;flex-direction:column;gap:.75rem;min-width:0}
-.gui-head h1{font-size:1.5rem;line-height:2rem;font-weight:600;overflow-wrap:anywhere}
+.gui-head h1{font-size:1.875rem;line-height:2.25rem;font-weight:700;overflow-wrap:anywhere}
 .gui-head p{max-width:40rem;color:var(--muted-foreground);font-size:1rem;line-height:1.5rem;overflow-wrap:anywhere}
 .gui-head-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem}
 .gui-meta{display:flex;flex-wrap:wrap;gap:.25rem 1rem;color:var(--muted-foreground);font-size:.875rem}
