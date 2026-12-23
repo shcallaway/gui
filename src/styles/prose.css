@@ -400,3 +400,18 @@ ol.gui-steps {
     line-height: 1.75rem;
   }
 }
+
+/* Syntax-highlighted code from Shiki's dual-theme output: inline light colours
+   plus --shiki-dark variables, switched by the page theme like every token. */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .gui-prose .shiki,
+  :root:not(.light) .gui-prose .shiki span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}
+.dark .gui-prose .shiki,
+.dark .gui-prose .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
