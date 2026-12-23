@@ -6,6 +6,8 @@ GUI is a React design system for developers building dashboards and web apps.
 [![Release](https://img.shields.io/github/v/release/shcallaway/gui)](https://github.com/shcallaway/gui/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
+![The GUI app shell with a usage report, rendered from the live Storybook](docs/storybook-app-shell.png)
+
 ```sh
 npm install https://github.com/shcallaway/gui/releases/download/v3.0.1/shcallaway-gui-3.0.1.tgz
 ```
@@ -35,7 +37,7 @@ import { Button } from "@shcallaway/gui";
 <Button variant="outline">Click me</Button>
 ```
 
-For a complete page, compare the [usage report story](https://gui.sherwoodcallaway.com/?path=/story/examples-usage-report--default) with its [source](src/stories/example-report.stories.tsx). For pages that do not use React, see the [HTML renderers](docs/usage.md#server-rendered-pages).
+For a complete page, compare the [report page story](https://gui.sherwoodcallaway.com/?path=/story/layouts-reportpage--dashboard) with its [source](src/stories/report-page.stories.tsx). For pages that do not use React, see the [HTML renderers](docs/usage.md#server-rendered-pages).
 
 ## How it works
 
