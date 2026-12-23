@@ -1,4 +1,3 @@
-import { ChevronRight } from "lucide-react";
 import * as React from "react";
 
 import { hasText } from "../lib/has-text";
@@ -54,14 +53,14 @@ interface ResourceListItem {
   /** Dates for the row, in the one format. Never pass a preformatted string. */
   timestamps?: ResourceTimestamp[];
   /**
-   * Makes the whole row a link with a chevron (Polaris, Atlassian). Use it to
+   * Makes the whole row a link (Polaris ResourceItem: no chevron). Use it to
    * open the thing; there is no "Details" button.
    */
   href?: string;
   to?: string;
   /**
    * Makes the whole row a button that opens something on the same page (a
-   * sheet or dialog) instead of navigating: same look as `href`, with a chevron.
+   * sheet or dialog) instead of navigating: same look as `href`.
    */
   onOpen?: () => void;
   /** A real action on the thing ("Approve", "Retry"), not navigation. */
@@ -161,11 +160,11 @@ function RowTitle({
 /**
  * The one list for a page of things (Polaris ResourceList): pass data, gui
  * decides the layout. Each row is a title with its status beside it, one
- * truncated description line and one meta line (facts and dates joined by
+ * description (clamped at two lines) and one meta line (facts and dates joined by
  * "·"), with trailing actions at every width. A row either opens something
- * (it has `href`, `to` or `onOpen`, so it always has a chevron) or it is
- * static (it never has one); gui decides from the data, so rows in one list
- * never differ. A row that opens something is a whole-row link, a row with a real action
+ * (it has `href`, `to` or `onOpen`) or it is static; no row has a chevron
+ * (Polaris ResourceItem, Primer), and gui decides from the data, so rows in
+ * one list never differ. A row that opens something is a whole-row link, a row with a real action
  * has one outline button, and extra or destructive actions live in the "…"
  * menu and always confirm (Primer). Dates are data (Date or ISO), formatted
  * here. Inside a `DetailSheet` the list is flat (no border or card around it). It takes no className and no row renderer, so two apps' lists cannot differ.
@@ -186,8 +185,6 @@ function ResourceList({
           label: stamp.label,
           ...formatTimestamp(stamp.at),
         }));
-        const linked = item.href !== undefined || item.to !== undefined;
-        const navigable = linked || item.onOpen !== undefined;
         const hasMenu = item.menu !== undefined && item.menu.length > 0;
         return (
           <li
@@ -205,7 +202,7 @@ function ResourceList({
                 ) : null}
               </div>
               {hasText(item.description) ? (
-                <p className="truncate text-sm text-muted-foreground">
+                <p className="line-clamp-2 text-sm break-words text-muted-foreground">
                   {item.description}
                 </p>
               ) : null}
@@ -225,10 +222,7 @@ function ResourceList({
                 ]}
               />
             </div>
-            {isPresent(item.action) ||
-            isPresent(item.toggle) ||
-            hasMenu ||
-            navigable ? (
+            {isPresent(item.action) || isPresent(item.toggle) || hasMenu ? (
               <div className="relative z-10 flex shrink-0 items-center gap-1">
                 {isPresent(item.action) ? (
                   <RowAction action={item.action} linkAs={linkAs} />
@@ -245,12 +239,6 @@ function ResourceList({
                 ) : null}
                 {hasMenu ? (
                   <OverflowMenu label={item.title} items={item.menu ?? []} />
-                ) : null}
-                {navigable ? (
-                  <ChevronRight
-                    aria-hidden="true"
-                    className="pointer-events-none size-4 text-muted-foreground"
-                  />
                 ) : null}
               </div>
             ) : null}
