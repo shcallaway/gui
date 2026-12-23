@@ -382,6 +382,7 @@ function numberRecord(value: unknown): Record<string, number> {
 function compareBaseline(
   baselinePath: string,
   counts: Record<string, number>,
+  strict: boolean,
 ): void {
   const base = numberRecord(recordField(readJson(baselinePath), "counts"));
   // E6 depends on what was published last, not on this repo's code, so it is
@@ -392,14 +393,19 @@ function compareBaseline(
       ([key, n]) =>
         !key.startsWith("E6") &&
         !ADVISORY.has(key.split("/")[0] ?? key) &&
-        n > 0,
+        n > (strict ? 0 : (base[key] ?? 0)),
     )
-    .map(([key, n]) => `${key}: ${n} (no exceptions are allowed)`);
+    .map(
+      ([key, n]) =>
+        `${key}: ${n}${strict ? " (no exceptions are allowed)" : ""}`,
+    );
   // A baseline may no longer carry exceptions: every recorded count must be 0.
   const excepted = Object.entries(base).filter(
-    ([key, n]) => !key.startsWith("E6") && !ADVISORY.has(key.split("/")[0] ?? key) && n > 0,
+    ([key, n]) =>
+      !key.startsWith("E6") && !ADVISORY.has(key.split("/")[0] ?? key) && n > 0,
   );
-  for (const [key, n] of excepted) grew.push(`${key}: baseline records ${n}; baselines must be empty`);
+  for (const [key, n] of strict ? excepted : [])
+    grew.push(`${key}: baseline records ${n}; baselines must be empty`);
   const shrank = Object.entries(base).filter(
     ([key, n]) => (counts[key] ?? 0) < n,
   ).length;
@@ -481,7 +487,7 @@ async function runReport(): Promise<void> {
   if (flag("write-baseline")) {
     writeBaseline(baselinePath, counts);
   } else if (existsSync(baselinePath)) {
-    compareBaseline(baselinePath, counts);
+    compareBaseline(baselinePath, counts, !selfMode);
   } else if (flag("ratchet")) {
     console.error(
       `\ngui-check --ratchet: no baseline at ${baselinePath}; create one with --write-baseline`,

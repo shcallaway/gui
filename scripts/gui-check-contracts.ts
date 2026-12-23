@@ -354,7 +354,15 @@ function walkAll(dir: string, out: string[] = []): string[] {
 // file that imports gui's (and Tailwind, plus `@source` paths for it); every
 // other rule, `<style>` tag, `@apply` or CSS-in-JS import is app styling.
 const STYLE_EXT = new Set([".css", ".scss", ".sass", ".less"]);
-const CODE_FILE = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".html"]);
+const CODE_FILE = new Set([
+  ".ts",
+  ".tsx",
+  ".js",
+  ".jsx",
+  ".mjs",
+  ".cjs",
+  ".html",
+]);
 const E19_SKIP = new Set([
   ".git",
   ".next",
@@ -373,7 +381,11 @@ const E19_SKIP = new Set([
 const ALLOWED_IMPORT =
   /^@import\s+(?:url\()?["'](?:tailwindcss|@shcallaway\/gui\/[\w./-]+\.css|@fontsource[\w./@-]*)["']\)?(?:\s+layer\([\w.-]+\))?\s*;?$/;
 
-function e19Files(dir: string, ignore: readonly string[], out: string[]): string[] {
+function e19Files(
+  dir: string,
+  ignore: readonly string[],
+  out: string[],
+): string[] {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
     const rel = relative(targetDir, path).split("/").join("/");
@@ -403,10 +415,16 @@ export function ruleNoAppCss(ignore: readonly string[]): void {
         .filter((l) => l !== "")
         .find(
           (l) =>
-            !ALLOWED_IMPORT.test(l) && !/^@source\s+(?:not\s+)?["'][^"']+["']$/.test(l),
+            !ALLOWED_IMPORT.test(l) &&
+            !/^@source\s+(?:not\s+)?["'][^"']+["']$/.test(l),
         );
       if (bad !== undefined)
-        hit("E19", "app stylesheet with its own rules; use gui parts", rel, bad.split("\n")[0]);
+        hit(
+          "E19",
+          "app stylesheet with its own rules; use gui parts",
+          rel,
+          bad.split("\n")[0],
+        );
       continue;
     }
     if (!CODE_FILE.has(ext) || /\.(?:min|generated)\./.test(path)) continue;
@@ -414,15 +432,21 @@ export function ruleNoAppCss(ignore: readonly string[]): void {
     const text =
       ext === ".html"
         ? raw.replace(/<!--[\s\S]*?-->/g, " ")
-        : raw.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/(^|[^:\\"'`])\/\/[^\n]*/g, "$1");
-    for (const m of text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>|<style\b[^>]*>\{/g)) {
+        : raw
+            .replace(/\/\*[\s\S]*?\*\//g, " ")
+            .replace(/(^|[^:\\"'`])\/\/[^\n]*/g, "$1");
+    for (const m of text.matchAll(
+      /<style\b[^>]*>([\s\S]*?)<\/style>|<style\b[^>]*>\{/g,
+    )) {
       // gui's own renderers inline its token sheet; that block is gui's.
       if ((m[1] ?? "").includes("--background:")) continue;
       hit("E19", "<style> tag; use gui parts", rel, "<style>");
       break;
     }
     if (
-      /from\s*["'](?:styled-components|@emotion\/[\w-]+|goober|@stitches\/[\w-]+|@linaria\/[\w-]+|@vanilla-extract\/css)["']/.test(text)
+      /from\s*["'](?:styled-components|@emotion\/[\w-]+|goober|@stitches\/[\w-]+|@linaria\/[\w-]+|@vanilla-extract\/css)["']/.test(
+        text,
+      )
     )
       hit("E19", "CSS-in-JS import; use gui parts", rel, "css-in-js");
   }

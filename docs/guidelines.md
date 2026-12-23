@@ -167,7 +167,7 @@ shadcn's own pattern is one sidebar block (sidebar-07) with pages inside it; gui
 | row Remove/Delete buttons                                                                    | `menu: [{ label, onSelect, confirm }]`                                                   |
 | `PageHeader`, `FilterBar`, `DataList`, `ListRow*`, `badgeVariants`, `statusDotVariants`      | not exported                                                                             |
 | `AppShell user` optional, `name`/`email` optional                                            | required                                                                                 |
-| `className` or `style` on gui parts                                                          | removed from every gui part (types and runtime)                                                  |
+| `className` or `style` on gui parts                                                          | removed from every gui part (types and runtime)                                          |
 
 ## Migrating to 4.0.0-next.10
 
