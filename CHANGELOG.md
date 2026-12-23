@@ -1,5 +1,12 @@
 # @shcallaway/gui
 
+## 4.0.0-next.22
+
+List rows, internals only. Exports and props: 0 removed, 0 added.
+
+- `ResourceList` rows no longer draw a chevron: a row that opens something is a whole-row link, as in Polaris ResourceItem and Primer. Trailing controls are one action (or the switch) plus the "…" menu.
+- Row descriptions clamp at two lines instead of cutting off mid-word on one.
+
 ## 4.0.0-next.21
 
 Base theme refresh, values only. Exports and props: 0 removed, 0 added; no new tokens.
